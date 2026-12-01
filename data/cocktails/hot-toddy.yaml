@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../../schemas/cocktail.schema.json
+name: Hot Toddy
+description: Scotch, honey and lemon in hot water, the classic cold-night cure.
+family: toddy
+method: heat
+glass: mug
+ice: none
+tags: [classic, hot, winter]
+ingredients:
+  - item: scotch
+    amount: 1 1/2 oz
+    alternatives: [bourbon, brandy]
+  - item: honey_syrup
+    amount: 3/4 oz
+  - item: lemon_juice
+    amount: 1/2 oz
+    prep: fresh
+  - item: water
+    amount: 4 oz
+    prep: just off the boil
+  - item: lemon
+    application: garnish
+    amount: 1 wheel
+    prep: studded with a few cloves
+  - item: cinnamon_stick
+    application: garnish
+    amount: 1
+    optional: true
+technique: Warm the mug with hot water first and pour it out. Build the drink in the warm mug and stir until the honey dissolves.
+notes: Blended Scotch keeps it mellow; a single malt (or a dash of something peated) makes it smokier. Adjust the honey and lemon to taste.

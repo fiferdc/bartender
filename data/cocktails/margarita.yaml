@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../../schemas/cocktail.schema.json
+name: Margarita
+description: Tequila, orange liqueur and lime, with an optional salt rim.
+family: sour
+method: shake
+glass: rocks
+ice: cubes
+tags: [classic]
+ingredients:
+  - item: salt
+    application: rim
+    prep: on half the rim
+    optional: true
+  - item: blanco_tequila
+    amount: 2 oz
+  - item: orange_liqueur
+    amount: 1 oz
+    bottle: cointreau
+  - item: lime_juice
+    amount: 1 oz
+    prep: fresh
+  - item: agave_syrup
+    amount: 0.25 oz
+    optional: true
+  - item: lime
+    application: garnish
+    amount: 1 wheel
+technique: To rim the glass, run a lime wedge around half the outside of the rim, then roll it in salt. Salt on half the rim lets each sip be salted or not.

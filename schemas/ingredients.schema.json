@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ingredients.schema.json",
+  "title": "Ingredient Catalog",
+  "description": "Every generic ingredient a recipe or bar bottle can refer to.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["kinds", "items"],
+  "properties": {
+    "kinds": {
+      "description": "Ingredient categories. shelf: true means bottles of this kind are tracked in bar.yaml and count toward 'can I make it'.",
+      "type": "object",
+      "propertyNames": { "pattern": "^[a-z0-9]+(_[a-z0-9]+)*$" },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "shelf"],
+        "properties": {
+          "name": { "type": "string" },
+          "shelf": { "type": "boolean" },
+          "role": { "$ref": "#/$defs/role" }
+        }
+      }
+    },
+    "items": {
+      "type": "object",
+      "propertyNames": { "pattern": "^[a-z0-9]+(_[a-z0-9]+)*$" },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "kind"],
+        "properties": {
+          "name": {
+            "description": "Generic display name, written as it reads mid-sentence (e.g. 'rye whiskey', 'Creole bitters').",
+            "type": "string"
+          },
+          "kind": { "type": "string" },
+          "parent": {
+            "description": "A broader ingredient this belongs to. A bottle of this item satisfies recipes that call for the parent, and items with the same parent count as close swaps.",
+            "type": "string"
+          },
+          "role": { "$ref": "#/$defs/role" },
+          "proprietary": {
+            "description": "A one-of-a-kind product with no generic equivalent. Only an exact match counts.",
+            "type": "boolean"
+          },
+          "examples": {
+            "description": "Example brands, shown as hints.",
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "role": {
+      "type": "string",
+      "enum": ["base", "sweet", "sour", "bitter", "modifier", "aromatic", "lengthener", "texture"]
+    }
+  }
+}

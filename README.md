@@ -1,0 +1,142 @@
+# Bartender
+
+A mobile-first static site for your home bar, hosted on GitHub Pages. It has two views:
+
+- **Cocktails** (the default): compact recipe cards with ingredients and instructions. Search by name, ingredient or brand. The filter button opens a sheet with a "Can make" switch and ingredient sections (spirits, liqueurs, …) where you can pick several ingredients; drinks using any of them are listed, most matches first. Tap a card for the full recipe sheet.
+- **Bar**: your bottles, grouped by category, with photos, details, your notes, rating links, and suggested cocktails for each bottle.
+
+All data is plain YAML. Edit it, push, and the site checks it and redeploys.
+
+```
+data/ingredients.yaml    ← every generic ingredient (ids, display names, categories)
+data/bar.yaml            ← your bottles, one entry each
+data/cocktails/*.yaml    ← one file per cocktail
+images/bottles/          ← bottle photos
+schemas/*.schema.json    ← JSON Schemas for the three file types
+```
+
+Each data file starts with a `# yaml-language-server: $schema=…` line. With the **YAML** extension (Red Hat) in VS Code, that gives you checking as you type, plus autocomplete for fields like `method`, `glass`, `ice` and `application`.
+
+## Cocktails
+
+```yaml
+# yaml-language-server: $schema=../../schemas/cocktail.schema.json
+name: Sazerac
+description: New Orleans' rye cocktail, with an absinthe rinse.
+family: old_fashioned
+method: stir                 # shake | dry_shake | reverse_dry_shake | stir | throw | build | swizzle | blend | heat
+glass: rocks
+ice: none                    # none (served up) | large_cube | cubes | crushed | pebble | spear
+ingredients:
+  - item: absinthe
+    application: rinse
+    bottle: Pernod Absinthe  # free text: something you don't own
+  - item: rye_whiskey
+    amount: 2 oz
+    bottle: sazerac-rye      # a bar.yaml id: links to your bottle
+    alternatives: [cognac]
+  - item: simple_syrup
+    amount: 0.25 oz
+  - item: peychauds_bitters
+    amount: 3 dashes
+  - item: lemon_peel
+    application: garnish
+    prep: expressed over the drink and discarded
+technique: Optional tips, shown under the steps.
+notes: Optional history or tasting notes.
+```
+
+**Steps are generated in the browser** from `method`, `ice`, `glass` and each ingredient's `application`. The order is: chill glass → rim → rinse → muddle → mix → strain → top → float → garnish. The example above becomes:
+
+1. Chill a rocks glass, then rinse it with absinthe and pour out the excess.
+2. Add rye whiskey (or Cognac), simple syrup and Peychaud's bitters to a mixing glass, fill with ice, and stir until well chilled, about 20–30 seconds.
+3. Strain into the rocks glass.
+4. Garnish with lemon peel, expressed over the drink and discarded.
+
+Ingredient fields:
+
+| field | |
+|---|---|
+| `item` | **required.** A generic ingredient id from `data/ingredients.yaml`. |
+| `amount` | Number plus unit, as written: `2 oz`, `3/4 oz`, `1 1/2 oz`, `30 ml`, `3 dashes`, `1 wheel`. A bare number is a count. Required for `mix`, `muddle` and `float`. |
+| `application` | `mix` (default), `muddle`, `rim`, `rinse`, `top`, `float`, `garnish`. |
+| `role` | `base`, `sweet`, `sour`, `bitter`, `modifier`, `aromatic`, `lengthener`, `texture`. Defaults from the ingredients file, so set it only to override. |
+| `bottle` | Your recommended bottle: a `bar.yaml` id, which links to it, or free text. |
+| `alternatives` | Other ingredient ids that also work, e.g. `[rye_whiskey]` on a bourbon line. |
+| `prep` | `fresh`, `expressed and discarded`, `on half the rim`… |
+| `optional` | `true` to leave it out of "can I make it". |
+
+For your own drinks or your own versions of classics, add `custom: true` and optionally `based_on: Paper Plane`. They get a "Custom" stamp, and searching "custom" finds them.
+
+`strain` and `chilled_glass` have sensible defaults (for example, shaken and served up means double strain and a chilled glass). Set them only to override.
+
+## Ingredients
+
+`data/ingredients.yaml` is the list of generic ingredients. Recipes and bottles refer to these ids, so the names stay consistent and brands never become ingredients.
+
+```yaml
+rye_whiskey:      { name: rye whiskey, kind: spirit, parent: american_whiskey }
+orange_liqueur:   { name: orange liqueur, kind: liqueur, role: sweet, examples: [Cointreau, Grand Marnier] }
+green_chartreuse: { name: green Chartreuse, kind: liqueur, proprietary: true }
+```
+
+- **`kind`** groups ingredients. Kinds marked `shelf: true` (spirits, liqueurs, amari, fortified wines, bitters) are what you track in `bar.yaml`. They decide "can I make it". Juices, syrups and garnishes aren't tracked. Set `shelf: false` on a kind to stop tracking it.
+- **`parent`** makes matching smarter. A London dry gin covers a recipe that asks for `gin`. Items with the same parent count as close swaps (bourbon for rye), shown as "Ready with a swap".
+- **`proprietary`** is for one-of-a-kind products with no generic equivalent (Chartreuse, Bénédictine, specific amari). They only match exactly.
+- **`examples`** is where brand names go. They show as hints and are searchable.
+
+To add an ingredient, add a line here, then use its id.
+
+## Bar
+
+```yaml
+  - id: sazerac-rye                 # unique slug that recipes use in "bottle:"
+    name: Sazerac Rye
+    manufacturer: Buffalo Trace Distillery
+    type: rye_whiskey               # an ingredient id
+    abv: 45
+    origin: Kentucky, USA
+    upc: "012345678905"             # barcode number, quoted
+    image: images/bottles/sazerac-rye.jpg
+    links:
+      Whiskybase: https://www.whiskybase.com/whiskies/whisky/12345
+    notes: |
+      Baking spice and orange peel.
+```
+
+## Bottle photos
+
+Photos live in `images/bottles/<bar id>.<ext>`. `data/image-sources.yaml` records where each one came from, as `bar id: image URL`. To fill gaps, run:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\sync-images.ps1
+```
+
+It adds a blank entry for every new bottle and downloads any URL whose photo is missing. It then sets `image:` in `bar.yaml` and lists the bottles that still need a photo, each with a Total Wine search link. To fill one in, open the product page, right-click the bottle photo, choose **Copy image address**, paste it after the bottle's id and run the script again. Your own photo works too: save it as `images/bottles/<id>.jpg` and leave the URL blank. Add `-Force` to download every image again.
+
+## Checking your data
+
+- **In the browser:** problems (unknown ingredient ids, unreadable amounts, missing fields) show in a banner at the top of the page.
+- **On GitHub:** every push and pull request runs `scripts/validate.mjs`. It checks all files against the schemas and cross-checks the ids. If anything is wrong, the deploy is blocked.
+
+## Previewing locally
+
+You don't need Node or Python:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\serve.ps1
+```
+
+Then open http://localhost:8080/ and refresh after editing.
+
+To try it on your phone, add `-Lan` and open the address it prints (e.g. `http://192.168.x.x:8080/`) on any device on the same network. The first time, run the two administrator commands listed at the top of `scripts/serve.ps1`; the script prints them if they're needed. Opening `index.html` directly from disk doesn't work, because browsers block `fetch` on `file://`.
+
+## Deploying to GitHub Pages
+
+1. Create a GitHub repo and push this folder to the `main` branch.
+2. In the repo, go to **Settings → Pages → Build and deployment → Source** and pick **GitHub Actions**.
+3. Each push to `main` validates the data, builds `data/cocktails/index.json` (static hosts can't list folders), and publishes to `https://<user>.github.io/<repo>/`.
+
+## Bottle identifiers and ratings
+
+Spirits have no universal ID that rating sites share. The **UPC/EAN barcode** (`upc`) is the closest thing, but rating sites don't offer public lookup by barcode. **Whiskybase** has stable IDs, but only for whisky. None of these sites offer an open API a static site can call. Instead, each bottle page has search links. Once you find the right page, paste it into `links:` so it's one click away.

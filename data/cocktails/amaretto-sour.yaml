@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../../schemas/cocktail.schema.json
+name: Amaretto Sour
+description: Amaretto backed with bourbon, lemon and a silky egg-white foam.
+family: sour
+method: dry_shake
+glass: rocks
+ice: cubes
+tags: [modern classic]
+ingredients:
+  - item: amaretto
+    amount: 1 1/2 oz
+  - item: bourbon
+    amount: 3/4 oz
+    prep: cask strength, if you have it
+  - item: lemon_juice
+    amount: 1 oz
+    prep: fresh
+  - item: rich_simple_syrup
+    amount: 1 tsp
+  - item: egg_white
+    amount: 1/2 oz
+  - item: lemon_peel
+    application: garnish
+  - item: cocktail_cherry
+    application: garnish
+technique: Shake hard without ice first to whip the egg white, then again with ice.
+source: Jeffrey Morgenthaler, Clyde Common, Portland

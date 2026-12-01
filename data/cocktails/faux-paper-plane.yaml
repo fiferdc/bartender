@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../../schemas/cocktail.schema.json
+name: Faux Paper Plane
+description: A Paper Plane riff with sweet vermouth in place of Amaro Nonino, and less of it.
+custom: true
+based_on: Paper Plane
+family: sour
+method: shake
+glass: coupe
+ice: none
+tags: [bitter]
+ingredients:
+  - item: bourbon
+    amount: 3/4 oz
+  - item: aperol
+    amount: 3/4 oz
+  - item: sweet_vermouth
+    amount: 1/2 oz
+  - item: lemon_juice
+    amount: 1/2 oz
+    prep: fresh

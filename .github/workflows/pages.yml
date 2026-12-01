@@ -1,0 +1,58 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Validate data against schemas
+        run: |
+          npm install --no-save --no-package-lock ajv@8.17.1 js-yaml@4.1.0
+          node scripts/validate.mjs
+
+  deploy:
+    needs: validate
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      # Static hosts can't list a directory, so write the list of cocktail files.
+      - name: Build cocktail index
+        run: |
+          cd data/cocktails
+          find . -maxdepth 1 -name '*.yaml' -printf '%f\n' | sort | jq -R . | jq -s . > index.json
+          echo "Indexed $(jq length index.json) cocktails"
+
+      - name: Stage site
+        run: |
+          mkdir _site
+          cp -r index.html css js data images schemas _site/
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4

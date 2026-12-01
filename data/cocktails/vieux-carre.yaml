@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../../schemas/cocktail.schema.json
+name: Vieux Carré
+description: Rye and Cognac with sweet vermouth, Bénédictine and two kinds of bitters.
+family: martini_manhattan
+method: stir
+glass: rocks
+ice: large_cube
+tags: [classic, spirit-forward]
+ingredients:
+  - item: rye_whiskey
+    amount: 3/4 oz
+    bottle: sazerac-rye
+  - item: cognac
+    amount: 3/4 oz
+    alternatives: [brandy]
+    bottle: hennessy-vsop
+  - item: sweet_vermouth
+    amount: 3/4 oz
+  - item: benedictine
+    amount: 1 tsp
+  - item: peychauds_bitters
+    amount: 2 dashes
+  - item: angostura_bitters
+    amount: 2 dashes
+  - item: lemon_peel
+    application: garnish
+    prep: expressed over the drink
+  - item: cocktail_cherry
+    application: garnish
+    optional: true
+notes: Created by Walter Bergeron at the Hotel Monteleone in New Orleans in the 1930s. The name is French for "Old Square," the French Quarter.

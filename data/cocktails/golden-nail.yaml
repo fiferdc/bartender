@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../../schemas/cocktail.schema.json
+name: Golden Nail
+description: A Rusty Nail shaken bright with elderflower and lemon.
+family: sour
+method: shake
+glass: martini
+ice: none
+tags: [modern]
+ingredients:
+  - item: blended_scotch
+    amount: 1 oz
+  - item: drambuie
+    amount: 1 oz
+  - item: elderflower_liqueur
+    amount: 1/2 oz
+  - item: lemon_juice
+    amount: 1/2 oz
+    prep: fresh
+  - item: lemon_peel
+    application: garnish
+    prep: expressed over the drink
+notes: Usually made with Dewar's White Label, but any blended Scotch works.

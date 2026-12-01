@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../../schemas/cocktail.schema.json
+name: Martini
+description: Gin and dry vermouth, stirred cold and served up.
+family: martini_manhattan
+method: stir
+glass: martini
+ice: none
+tags: [classic, spirit-forward]
+ingredients:
+  - item: london_dry_gin
+    amount: 2 1/2 oz
+    alternatives: [vodka]
+  - item: dry_vermouth
+    amount: 1/2 oz
+  - item: orange_bitters
+    amount: 1 dash
+    optional: true
+  - item: lemon_peel
+    application: garnish
+    alternatives: [olive]
+    prep: expressed over the drink
+technique: Keep the gin in the freezer and the glass ice-cold. A colder start means less dilution and a silkier drink.
+notes: Ratios vary by taste. 5:1 here; go 2:1 for a wetter, older style or rinse the glass with vermouth for a bone-dry one.

@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=../../schemas/cocktail.schema.json
+name: Rusty Nail
+description: Blended Scotch softened with honeyed, herbal Drambuie.
+family: old_fashioned
+method: build
+glass: rocks
+ice: large_cube
+tags: [classic, spirit-forward]
+ingredients:
+  - item: blended_scotch
+    amount: 1 1/2 oz
+  - item: drambuie
+    amount: 3/4 oz
+  - item: lemon_peel
+    application: garnish
+    prep: expressed over the drink
+notes: Stir briefly over the ice. Add more Drambuie for a sweeter drink, or less for a drier one.

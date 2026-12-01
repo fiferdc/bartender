@@ -1,0 +1,1011 @@
+// Bartender: reads data/*.yaml in the browser and renders the Cocktails and Bar views.
+// Recipe steps are generated here, client-side, from each recipe's method and the
+// application of each ingredient (see schemas/cocktail.schema.json).
+
+const state = {
+  kinds: {},
+  items: {},
+  bottles: [],
+  byId: new Map(),
+  cocktails: [],
+  bySlug: new Map(),
+  problems: [],
+};
+
+// UI state survives navigating into a detail page and back.
+const ui = { barQuery: '', drinkQuery: '', picks: new Set(), canMakeOnly: false, customOnly: false, barCollapsed: loadCollapsed() };
+
+// Which bar sections are collapsed is remembered on this device. Storage can be unavailable
+// (private browsing), so every access is guarded and the page works without it.
+function loadCollapsed() {
+  try {
+    return new Set(JSON.parse(localStorage.getItem('bar.collapsed') || '[]'));
+  } catch {
+    return new Set();
+  }
+}
+function saveCollapsed() {
+  try {
+    localStorage.setItem('bar.collapsed', JSON.stringify([...ui.barCollapsed]));
+  } catch {}
+}
+
+const app = document.getElementById('app');
+
+/* ---------- vocabulary ---------- */
+
+const GLASSES = {
+  rocks: 'rocks glass',
+  double_rocks: 'double rocks glass',
+  coupe: 'coupe',
+  nick_and_nora: 'Nick & Nora glass',
+  martini: 'martini glass',
+  highball: 'highball glass',
+  collins: 'Collins glass',
+  julep_cup: 'julep cup',
+  mug: 'mug',
+  flute: 'flute',
+  wine: 'wine glass',
+  tiki: 'tiki mug',
+  other: 'glass',
+};
+const METHODS = {
+  shake: 'Shaken',
+  dry_shake: 'Dry shaken',
+  reverse_dry_shake: 'Reverse dry shaken',
+  stir: 'Stirred',
+  throw: 'Thrown',
+  build: 'Built',
+  swizzle: 'Swizzled',
+  blend: 'Blended',
+  heat: 'Hot',
+};
+const FAMILIES = {
+  sour: 'Sour',
+  old_fashioned: 'Old fashioned',
+  martini_manhattan: 'Martini / Manhattan',
+  highball: 'Highball',
+  julep_smash: 'Julep / smash',
+  fizz_collins: 'Fizz / Collins',
+  flip_nog: 'Flip / nog',
+  tiki: 'Tiki',
+  spritz: 'Spritz',
+  toddy: 'Toddy',
+  cobbler: 'Cobbler',
+  punch: 'Punch',
+  other: 'Other',
+};
+const ICE_LABEL = { none: 'None (served up)', large_cube: 'Large cube', cubes: 'Cubes', crushed: 'Crushed', pebble: 'Pebble', spear: 'Spear' };
+const ICE_OVER = { large_cube: 'over a large ice cube', cubes: 'over fresh ice', crushed: 'over crushed ice', pebble: 'over pebble ice', spear: 'over an ice spear' };
+const ICE_FILL = { large_cube: 'a large ice cube', cubes: 'ice', crushed: 'crushed ice', pebble: 'pebble ice', spear: 'an ice spear' };
+const APPLICATIONS = new Set(['mix', 'muddle', 'rim', 'rinse', 'top', 'float', 'garnish']);
+const NEEDS_AMOUNT = new Set(['mix', 'muddle', 'float']);
+const SHAKEN = new Set(['shake', 'dry_shake', 'reverse_dry_shake']);
+const IN_GLASS = new Set(['build', 'swizzle', 'heat']);
+
+// Unit spellings accepted in amounts -> canonical singular. Plurals are applied for display.
+const UNIT_FORMS = {
+  oz: 'oz', ml: 'ml', cl: 'cl', tsp: 'tsp',
+  dash: 'dash', dashes: 'dash', drop: 'drop', drops: 'drop',
+  barspoon: 'barspoon', barspoons: 'barspoon', cube: 'cube', cubes: 'cube',
+  sprig: 'sprig', sprigs: 'sprig', leaf: 'leaf', leaves: 'leaf',
+  piece: 'piece', pieces: 'piece', wedge: 'wedge', wedges: 'wedge',
+  wheel: 'wheel', wheels: 'wheel', twist: 'twist', twists: 'twist',
+  slice: 'slice', slices: 'slice', pinch: 'pinch', pinches: 'pinch',
+  spritz: 'spritz', spritzes: 'spritz',
+};
+const UNIT_PLURAL = {
+  dash: 'dashes', drop: 'drops', barspoon: 'barspoons', cube: 'cubes', sprig: 'sprigs', leaf: 'leaves',
+  piece: 'pieces', wedge: 'wedges', wheel: 'wheels', twist: 'twists', slice: 'slices', pinch: 'pinches', spritz: 'spritzes',
+};
+// Units that read as "a lime wheel" / "3 mint leaves" in a garnish line.
+const COUNT_UNITS = new Set(['wheel', 'wedge', 'twist', 'slice', 'sprig', 'leaf', 'piece', 'cube']);
+
+/* ---------- helpers ---------- */
+
+const norm = (s) => String(s ?? '').trim().toLowerCase();
+const esc = (s) =>
+  String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const md = (s) => (s ? window.marked.parse(String(s), { breaks: true }) : '');
+const problem = (msg) => state.problems.push(msg);
+const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+const cap = (s) => (s ? s[0].toUpperCase() + s.slice(1) : '');
+const humanize = (id) => String(id).replace(/_/g, ' ');
+const withArticle = (w) => `${/^[aeiou]/i.test(w) ? 'an' : 'a'} ${w}`;
+const sentence = (s) => `${cap(s)}.`;
+function joinAnd(parts) {
+  if (parts.length <= 1) return parts[0] || '';
+  return `${parts.slice(0, -1).join(', ')} and ${parts[parts.length - 1]}`;
+}
+
+async function fetchText(url) {
+  const res = await fetch(url, { cache: 'no-cache' });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  return res.text();
+}
+
+const safeUrl = (url) => (/^https?:\/\//i.test(String(url)) ? String(url) : null);
+
+/** Parse "2 oz", "3/4 oz", "1 1/2 oz", "30 ml", "3 dashes", "1 wheel", or a bare count. */
+function parseAmount(raw) {
+  if (raw == null || raw === '') return null;
+  const text = String(raw).trim();
+  const m = text.match(/^(\d+\s+\d+\/\d+|\d+\/\d+|\d+(?:\.\d+)?)\s*([a-z]+)?$/i);
+  if (!m) return { invalid: true, text };
+  const num = m[1].replace(/\s+/, ' ');
+  const value = num.split(' ').reduce((sum, part) => {
+    const [a, b] = part.split('/').map(Number);
+    return sum + (b ? a / b : a);
+  }, 0);
+  let unit = null;
+  if (m[2]) {
+    unit = UNIT_FORMS[m[2].toLowerCase()];
+    if (!unit) return { invalid: true, text };
+  }
+  const unitText = unit ? (value > 1 ? UNIT_PLURAL[unit] || unit : unit) : '';
+  return { value, num, unit, text: unitText ? `${num} ${unitText}` : num };
+}
+
+/* ---------- ingredient catalog ---------- */
+
+const itemName = (id) => state.items[id]?.name ?? humanize(id);
+const kindOf = (id) => state.items[id]?.kind;
+const isShelf = (id) => !!state.kinds[kindOf(id)]?.shelf;
+const defaultRole = (id) => state.items[id]?.role || state.kinds[kindOf(id)]?.role || null;
+
+/** [id, parent, grandparent, ...] */
+function lineage(id) {
+  const out = [];
+  for (let cur = id; cur && !out.includes(cur) && out.length < 12; cur = state.items[cur]?.parent) out.push(cur);
+  return out;
+}
+
+/**
+ * Does a bottle of `type` cover a recipe asking for `want`?
+ * 'have'  = same item, or the bottle is a more specific kind of it (london_dry_gin for gin)
+ * 'close' = same parent (bourbon for rye), or the bottle is the direct parent. Never for proprietary items.
+ */
+function matchBottle(type, want) {
+  if (!type || !want) return null;
+  if (lineage(type).includes(want)) return 'have';
+  const t = state.items[type];
+  const w = state.items[want];
+  if (!t || !w || t.proprietary || w.proprietary) return null;
+  if (w.parent && (t.parent === w.parent || type === w.parent)) return 'close';
+  return null;
+}
+
+/** Find a bar bottle by id, or by exact (case-insensitive) name. */
+function resolveBottle(ref) {
+  if (ref == null || ref === '') return null;
+  return state.byId.get(String(ref)) || state.bottles.find((b) => norm(b.name) === norm(ref)) || null;
+}
+
+/* ---------- images ---------- */
+
+/** A generated bottle silhouette, tinted by type, used when there's no photo. */
+function placeholderImage(type) {
+  const hue = [...norm(type)].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 360, 17);
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 200">
+    <defs><linearGradient id="g" x1="0" x2="1">
+      <stop offset="0" stop-color="hsl(${hue} 45% 26%)"/><stop offset=".45" stop-color="hsl(${hue} 55% 44%)"/><stop offset="1" stop-color="hsl(${hue} 45% 22%)"/>
+    </linearGradient></defs>
+    <path d="M50 8h20v10h-2v34c0 10 22 20 22 44v92a6 6 0 0 1-6 6H36a6 6 0 0 1-6-6V96c0-24 22-34 22-44V18h-2z" fill="url(#g)"/>
+    <rect x="36" y="112" width="48" height="40" rx="3" fill="hsl(${hue} 30% 88%)" opacity=".8"/>
+  </svg>`;
+  return 'data:image/svg+xml,' + encodeURIComponent(svg);
+}
+
+/**
+ * Bottle photo. With `small`, local photos use the cropped display copy in images/bottles/sm/
+ * (made by scripts/sync-images.ps1); if that copy is missing, the original loads instead.
+ */
+function bottleImg(b, { small = false } = {}) {
+  if (!b.image) return `<img src="${placeholderImage(b.type)}" alt="${esc(b.name)}" data-type="${esc(b.type)}">`;
+  const m = small && /^images\/bottles\/([^/]+)$/.exec(b.image);
+  const src = m ? `images/bottles/sm/${m[1]}` : b.image;
+  const full = m ? ` data-full="${esc(b.image)}"` : '';
+  return `<img src="${esc(src)}"${full} alt="${esc(b.name)}" loading="lazy" decoding="async" data-type="${esc(b.type)}">`;
+}
+
+// A missing small copy falls back to the original; a wrong path falls back to the placeholder.
+document.addEventListener(
+  'error',
+  (e) => {
+    const img = e.target;
+    if (img.tagName === 'IMG' && img.dataset.full) {
+      img.src = img.dataset.full;
+      delete img.dataset.full;
+      return;
+    }
+    if (img.tagName === 'IMG' && img.dataset.type != null && !img.dataset.failed) {
+      img.dataset.failed = '1';
+      img.src = placeholderImage(img.dataset.type);
+    }
+  },
+  true,
+);
+
+/* ---------- loading ---------- */
+
+async function loadIngredients() {
+  const doc = window.jsyaml.load(await fetchText('data/ingredients.yaml')) || {};
+  state.kinds = doc.kinds || {};
+  state.items = doc.items || {};
+  for (const [id, it] of Object.entries(state.items)) {
+    if (!it || !it.name) problem(`ingredients.yaml: "${id}" needs a name.`);
+    else if (!state.kinds[it.kind]) problem(`ingredients.yaml: "${id}" has unknown kind "${it.kind}".`);
+    if (it?.parent && !state.items[it.parent]) problem(`ingredients.yaml: "${id}" has unknown parent "${it.parent}".`);
+  }
+}
+
+async function loadBar() {
+  const doc = window.jsyaml.load(await fetchText('data/bar.yaml')) || {};
+  const list = Array.isArray(doc) ? doc : doc.bottles || [];
+  list.forEach((b, i) => {
+    if (!b || !b.id || !b.name || !b.type) {
+      problem(`bar.yaml: bottle #${i + 1} needs at least an id, name, and type.`);
+      return;
+    }
+    b.id = String(b.id);
+    b.type = String(b.type);
+    if (state.byId.has(b.id)) return problem(`bar.yaml: duplicate bottle id "${b.id}".`);
+    if (!state.items[b.type]) problem(`bar.yaml: "${b.id}" has type "${b.type}", which isn't in ingredients.yaml.`);
+    state.bottles.push(b);
+    state.byId.set(b.id, b);
+  });
+  state.bottles.sort((a, b) => itemName(a.type).localeCompare(itemName(b.type)) || a.name.localeCompare(b.name));
+}
+
+function parseCocktail(file, text) {
+  const doc = window.jsyaml.load(text);
+  if (!doc || typeof doc !== 'object') throw new Error('file is empty or not a YAML mapping');
+  const slug = file.replace(/\.ya?ml$/i, '');
+
+  for (const key of ['name', 'method', 'glass']) if (!doc[key]) problem(`${file}: missing "${key}".`);
+  if (doc.method && !METHODS[doc.method]) problem(`${file}: unknown method "${doc.method}".`);
+  if (doc.glass && !GLASSES[doc.glass]) problem(`${file}: unknown glass "${doc.glass}".`);
+  if (doc.ice && !ICE_LABEL[doc.ice]) problem(`${file}: unknown ice "${doc.ice}".`);
+  if (!Array.isArray(doc.ingredients) || !doc.ingredients.length) problem(`${file}: needs at least one ingredient.`);
+
+  const ingredients = (Array.isArray(doc.ingredients) ? doc.ingredients : []).map((raw, n) => {
+    const ing = raw && typeof raw === 'object' ? raw : { item: raw };
+    const item = String(ing.item ?? '');
+    const label = `${file}: ingredient ${n + 1}${item ? ` (${item})` : ''}`;
+    if (!item) problem(`${label} needs an "item".`);
+    const alternatives = (Array.isArray(ing.alternatives) ? ing.alternatives : ing.alternatives ? [ing.alternatives] : []).map(String);
+    for (const id of [item, ...alternatives]) if (id && !state.items[id]) problem(`${label}: "${id}" isn't in ingredients.yaml.`);
+
+    const application = ing.application || 'mix';
+    if (!APPLICATIONS.has(application)) problem(`${label}: unknown application "${application}".`);
+    const amount = parseAmount(ing.amount);
+    if (amount?.invalid) problem(`${label}: can't read amount "${amount.text}" (try "0.75 oz", "30 ml", "2 dashes").`);
+    if (!amount && NEEDS_AMOUNT.has(application)) problem(`${label}: "${application}" needs an amount.`);
+
+    const bottleRef = ing.bottle != null ? String(ing.bottle) : null;
+    if (bottleRef && !resolveBottle(bottleRef) && /^[a-z0-9]+(-[a-z0-9]+)+$/.test(bottleRef)) {
+      problem(`${label}: bottle "${bottleRef}" looks like a bar id but isn't in bar.yaml (shown as plain text).`);
+    }
+    return {
+      item,
+      name: itemName(item),
+      alternatives,
+      application,
+      amount: amount?.invalid ? null : amount,
+      role: ing.role || defaultRole(item),
+      bottleRef,
+      prep: ing.prep ? String(ing.prep) : '',
+      optional: !!ing.optional,
+    };
+  });
+
+  const method = String(doc.method || '');
+  const ice = ICE_LABEL[doc.ice] ? doc.ice : 'none';
+  const hasMuddle = ingredients.some((i) => i.application === 'muddle');
+  const strain =
+    doc.strain ||
+    (SHAKEN.has(method) ? (ice === 'none' || hasMuddle ? 'double' : 'single') : ['stir', 'throw'].includes(method) ? 'single' : 'none');
+  const chilledGlass = doc.chilled_glass ?? (ice === 'none' && !IN_GLASS.has(method) && method !== 'blend');
+
+  return {
+    slug,
+    file,
+    name: doc.name ? String(doc.name) : slug,
+    description: doc.description ? String(doc.description) : '',
+    custom: doc.custom === true,
+    basedOn: doc.based_on ? String(doc.based_on) : '',
+    family: doc.family ? String(doc.family) : '',
+    method,
+    glass: String(doc.glass || 'other'),
+    ice,
+    strain,
+    chilledGlass,
+    technique: doc.technique ? String(doc.technique) : '',
+    notes: doc.notes ? String(doc.notes) : '',
+    source: doc.source ? String(doc.source) : '',
+    tags: Array.isArray(doc.tags) ? doc.tags.map(String) : doc.tags ? [String(doc.tags)] : [],
+    ingredients,
+  };
+}
+
+async function loadCocktails() {
+  const files = JSON.parse(await fetchText('data/cocktails/index.json'));
+  const results = await Promise.allSettled(
+    files.map((f) => fetchText(`data/cocktails/${encodeURIComponent(f)}`).then((t) => parseCocktail(f, t))),
+  );
+  results.forEach((r, i) => {
+    if (r.status === 'fulfilled') {
+      state.cocktails.push(r.value);
+      state.bySlug.set(r.value.slug, r.value);
+    } else {
+      problem(`${files[i]}: ${r.reason?.message || r.reason}`);
+    }
+  });
+  state.cocktails.sort((a, b) => a.name.localeCompare(b.name));
+}
+
+/** For each shelf ingredient in each cocktail, work out whether your bar covers it. */
+function analyze() {
+  for (const c of state.cocktails) {
+    for (const ing of c.ingredients) {
+      ing.recBottle = resolveBottle(ing.bottleRef);
+      ing.shelf = isShelf(ing.item);
+      ing.have = [];
+      ing.close = [];
+      if (!ing.shelf) {
+        ing.status = null;
+        continue;
+      }
+      if (ing.recBottle) ing.have.push(ing.recBottle);
+      for (const b of state.bottles) {
+        if (b === ing.recBottle) continue;
+        const results = [ing.item, ...ing.alternatives].map((want) => matchBottle(b.type, want));
+        if (results.includes('have')) ing.have.push(b);
+        else if (results.includes('close')) ing.close.push(b);
+      }
+      ing.status = ing.have.length ? 'have' : ing.close.length ? 'close' : 'need';
+    }
+    c.shelfIngs = c.ingredients.filter((i) => i.shelf);
+    const required = c.shelfIngs.filter((i) => !i.optional);
+    c.missing = required.filter((i) => i.status === 'need');
+    c.swaps = required.filter((i) => i.status === 'close');
+    c.ready = c.missing.length === 0 && c.swaps.length === 0;
+    c.readyWithSwaps = c.missing.length === 0;
+  }
+}
+
+function cocktailsForBottle(b) {
+  return state.cocktails
+    .map((c) => {
+      const featured = c.ingredients.some((i) => i.recBottle === b);
+      const uses = c.shelfIngs.some((i) => i.have.includes(b) || i.close.includes(b));
+      return featured || uses ? { c, featured } : null;
+    })
+    .filter(Boolean)
+    .sort(
+      (x, y) =>
+        y.featured - x.featured ||
+        x.c.missing.length - y.c.missing.length ||
+        x.c.swaps.length - y.c.swaps.length ||
+        x.c.name.localeCompare(y.c.name),
+    );
+}
+
+/* ---------- step generation ---------- */
+
+function ingPhrase(i) {
+  const alts = i.alternatives.map(itemName);
+  return `${i.name}${alts.length ? ` (or ${alts.join(' or ')})` : ''}${i.optional ? ' (optional)' : ''}`;
+}
+
+function garnishPhrase(i) {
+  const a = i.amount;
+  let s = i.name;
+  if (a?.unit && COUNT_UNITS.has(a.unit)) {
+    s = a.value > 1 ? `${a.num} ${i.name} ${UNIT_PLURAL[a.unit]}` : withArticle(`${i.name} ${a.unit}`);
+  } else if (a && !a.unit && a.value > 1) {
+    s = `${i.name} (${a.num})`;
+  }
+  return `${s}${i.prep ? `, ${i.prep}` : ''}${i.optional ? ' (optional)' : ''}`;
+}
+
+/** Turn a recipe's structure into numbered steps (plain text). */
+function generateSteps(c) {
+  const of = (application) => c.ingredients.filter((i) => i.application === application);
+  const [rim, rinse, muddle, mix, top, float, garnish] = ['rim', 'rinse', 'muddle', 'mix', 'top', 'float', 'garnish'].map(of);
+  const names = (list) => joinAnd(list.map(ingPhrase));
+  const steps = [];
+
+  const glass = GLASSES[c.glass] || 'glass';
+  let glassNamed = false;
+  const theGlass = () => {
+    const s = glassNamed ? `the ${glass}` : withArticle(glass);
+    glassNamed = true;
+    return s;
+  };
+
+  const inGlass = IN_GLASS.has(c.method);
+  const vessel = c.method === 'blend' ? 'blender' : SHAKEN.has(c.method) ? 'shaker' : 'mixing glass';
+  let vesselNamed = false;
+  const theVessel = () => {
+    if (inGlass) return theGlass();
+    const s = vesselNamed ? `the ${vessel}` : withArticle(vessel);
+    vesselNamed = true;
+    return s;
+  };
+
+  // 1. Prepare the glass.
+  const prep = [];
+  if (c.chilledGlass) prep.push(`chill ${theGlass()}`);
+  if (rim.length) prep.push(`rim ${glassNamed ? 'it' : theGlass()} with ${joinAnd(rim.map(garnishPhrase))}`);
+  if (rinse.length) prep.push(`rinse ${glassNamed ? 'it' : theGlass()} with ${names(rinse)} and pour out the excess`);
+  if (prep.length) steps.push(sentence(prep.join(', then ')));
+
+  // 2. Muddle.
+  if (muddle.length) steps.push(sentence(`muddle ${names(muddle)} in ${theVessel()}`));
+
+  // 3. Mix, using the method.
+  const L = names(mix);
+  if (!mix.length) {
+    if (!inGlass && c.method !== 'blend') {
+      steps.push(sentence(`fill ${theVessel()} with ice and ${SHAKEN.has(c.method) ? 'shake' : 'stir'} until well chilled`));
+    }
+  } else {
+    switch (c.method) {
+      case 'shake':
+        steps.push(sentence(`add ${L} to ${theVessel()}, fill with ice, and shake hard until well chilled, about 10–15 seconds`));
+        break;
+      case 'dry_shake':
+        steps.push(sentence(`add ${L} to ${theVessel()} and shake without ice for about 10 seconds to emulsify`));
+        steps.push('Add ice and shake again until well chilled.');
+        break;
+      case 'reverse_dry_shake':
+        steps.push(sentence(`add ${L} to ${theVessel()}, fill with ice, and shake until well chilled`));
+        steps.push('Strain out the ice, pour the drink back into the shaker, and shake again without ice to build foam.');
+        break;
+      case 'stir':
+        steps.push(sentence(`add ${L} to ${theVessel()}, fill with ice, and stir until well chilled, about 20–30 seconds`));
+        break;
+      case 'throw':
+        steps.push(sentence(`add ${L} to a tin with ice and pour it back and forth into a second tin 6–8 times until chilled`));
+        break;
+      case 'blend':
+        steps.push(sentence(`add ${L} to ${theVessel()} with about a cup of ice and blend until smooth`));
+        break;
+      case 'build': {
+        const g = theVessel();
+        steps.push(sentence(c.ice !== 'none' ? `fill ${g} with ${ICE_FILL[c.ice] || 'ice'}, then add ${L}` : `pour ${L} into ${g}`));
+        if (!top.length) steps.push('Stir briefly to combine.');
+        break;
+      }
+      case 'swizzle':
+        steps.push(sentence(`add ${L} to ${theVessel()}, fill with crushed ice, and swizzle until the glass frosts`));
+        break;
+      case 'heat':
+        steps.push(sentence(`warm ${theVessel()} with hot water and pour it out, then add ${L}`));
+        break;
+      default:
+        steps.push(sentence(`combine ${L}`));
+    }
+  }
+
+  // 4. Strain or pour into the serving glass.
+  if (!inGlass) {
+    const g = theGlass();
+    const over = ICE_OVER[c.ice] ? ` ${ICE_OVER[c.ice]}` : '';
+    if (c.method === 'blend') steps.push(sentence(`pour into ${g}`));
+    else if (c.strain === 'none') steps.push(sentence(`pour everything, ice and all, into ${g}`));
+    else steps.push(sentence(`${c.strain === 'double' ? 'double strain' : 'strain'} into ${g}${over}`));
+  }
+
+  // 5. Top, float, garnish.
+  if (top.length) steps.push(sentence(`top with ${names(top)}${c.method === 'build' ? ' and stir gently once' : ''}`));
+  if (float.length) steps.push(sentence(`slowly pour ${names(float)} over the back of a barspoon so it floats on top`));
+  if (garnish.length) steps.push(sentence(`garnish with ${joinAnd(garnish.map(garnishPhrase))}`));
+
+  return steps;
+}
+
+/* ---------- shared pieces ---------- */
+
+function readiness(c) {
+  if (c.ready) return { cls: 'ok', text: 'Ready to make' };
+  if (c.readyWithSwaps) return { cls: 'swap', text: `Ready with a swap for ${joinAnd(c.swaps.map((i) => i.name))}` };
+  return { cls: 'need', text: `Need ${joinAnd(c.missing.map((i) => i.name))}` };
+}
+
+/**
+ * Compact list card: the name, plus one line with the drink's spirits.
+ * Cards you can't make (even with a swap) are dimmed but still open the recipe.
+ */
+function cocktailCard(c, { featured = false } = {}) {
+  const r = readiness(c);
+  const unavailable = r.cls === 'need';
+  const spirits = c.shelfIngs
+    .filter((i) => !i.optional)
+    .map((i) => `<span class="${i.status}">${esc(cap(i.name))}</span>`)
+    .join(' · ');
+  return `
+    <a class="drink-card vintage${unavailable ? ' unavailable' : ''}" href="#/cocktails/${encodeURIComponent(c.slug)}" title="${esc(r.text)}">
+      <h3 class="drink-name">${esc(c.name)}${featured ? ' <span class="star" title="Your pick">★</span>' : ''}${c.custom ? ' <span class="custom-tag">Custom</span>' : ''}</h3>
+      <p class="dc-line">
+        <span class="sr-only">${esc(r.text)}.</span>
+        <span class="dc-spirits">${spirits || esc(r.text)}</span>
+      </p>
+    </a>`;
+}
+
+const emptyState = (msg) => `<p class="empty">${msg}</p>`;
+
+/* ---------- Bar view ---------- */
+
+/** The generic style a bottle belongs to: one-of-a-kind products (Dark Lord) show their parent category. */
+function genericType(type) {
+  let id = type;
+  while (state.items[id]?.proprietary && state.items[id].parent) id = state.items[id].parent;
+  return id;
+}
+
+function bottleCard(b) {
+  const n = cocktailsForBottle(b).length;
+  return `
+    <a class="card bottle-card" href="#/bar/${encodeURIComponent(b.id)}" title="${esc(b.name)}">
+      <div class="bottle-img">${bottleImg(b, { small: true })}</div>
+      <div class="card-body">
+        <span class="pill">${esc(itemName(genericType(b.type)))}</span>
+        <h3>${esc(b.name)}</h3>
+        <p class="muted small">${b.manufacturer ? esc(b.manufacturer) : '&nbsp;'}</p>
+        <p class="small subtle">${plural(n, 'cocktail')}</p>
+      </div>
+    </a>`;
+}
+
+const collator = new Intl.Collator(undefined, { sensitivity: 'base', numeric: true });
+const byName = (a, b) => collator.compare(a.name, b.name);
+
+/**
+ * A bottle's place in the spirit taxonomy, root first: Whiskey › Scotch whisky › Single malt Scotch.
+ * One-of-a-kind products (Dark Lord) file under their nearest generic category.
+ */
+function taxonomyPath(type) {
+  const ids = lineage(type).reverse();
+  while (ids.length > 1 && state.items[ids[ids.length - 1]]?.proprietary) ids.pop();
+  return ids.map(itemName);
+}
+
+/**
+ * Spirits in taxonomy order: each level alphabetical, a category's own bottles before its
+ * sub-categories, then bottles alphabetical within a category.
+ */
+function byTaxonomy(a, b) {
+  const pa = taxonomyPath(a.type);
+  const pb = taxonomyPath(b.type);
+  for (let i = 0; i < Math.min(pa.length, pb.length); i++) {
+    const c = collator.compare(pa[i], pb[i]);
+    if (c) return c;
+  }
+  return pa.length - pb.length || byName(a, b);
+}
+
+function renderBarList() {
+  app.innerHTML = `
+    <section class="view">
+      <h1 class="sr-only">My Bar</h1>
+      <div class="searchbar">
+        <label class="search-wrap">
+          ${ICON_SEARCH}
+          <input class="search" id="bar-q" type="search" placeholder="Search your bar…" aria-label="Search bottles by name, maker, type or notes" value="${esc(ui.barQuery)}">
+        </label>
+      </div>
+      <div id="bar-list"></div>
+    </section>`;
+
+  const list = document.getElementById('bar-list');
+  const draw = () => {
+    const tokens = norm(ui.barQuery).split(/\s+/).filter(Boolean);
+    const shown = state.bottles.filter((b) => {
+      const hay = norm([b.name, b.manufacturer, b.origin, b.notes, ...lineage(b.type).map(itemName)].join(' '));
+      return tokens.every((t) => hay.includes(t));
+    });
+    if (!shown.length) {
+      list.innerHTML = emptyState(state.bottles.length ? 'No bottles match that filter.' : 'Your bar is empty. Add bottles to <code>data/bar.yaml</code>.');
+      return;
+    }
+    const groups = [...Object.keys(state.kinds), null]
+      .map((k) => ({ k, bottles: shown.filter((b) => (k ? kindOf(b.type) === k : !state.kinds[kindOf(b.type)])).sort(k === 'spirit' ? byTaxonomy : byName) }))
+      .filter((g) => g.bottles.length);
+    // Sections stay as you left them; while searching, every section with a match opens.
+    list.innerHTML = groups
+      .map((g) => {
+        const key = g.k || 'other';
+        const open = tokens.length || !ui.barCollapsed.has(key);
+        return `
+          <details class="kind-group" data-kind="${esc(key)}"${open ? ' open' : ''}>
+            <summary><h2 class="drink-name">${esc(g.k ? state.kinds[g.k].name : 'Other')}</h2><span class="kg-count">${g.bottles.length}</span></summary>
+            <div class="grid bottles">${g.bottles.map(bottleCard).join('')}</div>
+          </details>`;
+      })
+      .join('');
+  };
+  // "toggle" doesn't bubble, so listen in the capture phase.
+  list.addEventListener(
+    'toggle',
+    (e) => {
+      if (ui.barQuery.trim() || !e.target.matches?.('.kind-group')) return;
+      const key = e.target.dataset.kind;
+      e.target.open ? ui.barCollapsed.delete(key) : ui.barCollapsed.add(key);
+      saveCollapsed();
+    },
+    true,
+  );
+  document.getElementById('bar-q').addEventListener('input', (e) => {
+    ui.barQuery = e.target.value;
+    draw();
+  });
+  draw();
+}
+
+function ratingLinks(b) {
+  const links = [];
+  for (const [label, url] of Object.entries(b.links || {})) {
+    const u = safeUrl(url);
+    if (u) links.push({ label, url: u, own: true });
+  }
+  const siteSearch = (site) => `https://www.google.com/search?q=${encodeURIComponent(`site:${site} "${b.name}"`)}`;
+  links.push({ label: 'Find on Distiller', url: siteSearch('distiller.com') });
+  if (lineage(b.type).includes('whiskey')) links.push({ label: 'Find on Whiskybase', url: siteSearch('whiskybase.com') });
+  links.push({
+    label: 'Search reviews',
+    url: `https://www.google.com/search?q=${encodeURIComponent(`${b.manufacturer || ''} ${b.name} review`.trim())}`,
+  });
+  return links;
+}
+
+function renderBottle(id) {
+  const b = state.byId.get(id);
+  if (!b) return renderNotFound('#/bar', 'Bar', 'That bottle isn’t in your bar.');
+
+  const facts = [
+    ['Type', cap(itemName(genericType(b.type)))],
+    ['Category', state.kinds[kindOf(b.type)]?.name],
+    ['Manufacturer', b.manufacturer],
+    ['ABV', b.abv != null ? `${b.abv}%` : null],
+    ['Origin', b.origin],
+    ['UPC', b.upc],
+  ].filter(([, v]) => v != null && v !== '');
+
+  const suggestions = cocktailsForBottle(b);
+
+  app.innerHTML = `
+    <section class="view">
+      <a class="back" href="#/bar">← Bar</a>
+      <div class="bottle-detail">
+        <div class="bottle-img large">${bottleImg(b, { small: true })}</div>
+        <div class="bottle-info">
+          <span class="pill">${esc(itemName(genericType(b.type)))}</span>
+          <h1>${esc(b.name)}</h1>
+          <dl class="facts">
+            ${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}
+          </dl>
+          <h2>Notes</h2>
+          ${b.notes ? `<div class="prose">${md(b.notes)}</div>` : '<p class="muted">No notes yet.</p>'}
+          <h2>Ratings &amp; reviews</h2>
+          <div class="link-row">
+            ${ratingLinks(b)
+              .map((l) => `<a class="link-chip${l.own ? ' own' : ''}" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`)
+              .join('')}
+          </div>
+        </div>
+      </div>
+      <h2 class="section-title">Suggested cocktails</h2>
+      <div class="cards">
+        ${
+          suggestions.length
+            ? suggestions.map(({ c, featured }) => cocktailCard(c, { featured })).join('')
+            : emptyState(`No cocktails use ${esc(itemName(b.type))} yet.`)
+        }
+      </div>
+    </section>`;
+}
+
+/* ---------- Cocktails view ---------- */
+
+/**
+ * The filter option for an ingredient. One-of-a-kind spirits (a single bottling like Dark Lord) aren't
+ * options of their own; they're listed as their nearest general style (American single malt), which
+ * still finds the drink because picks match anything beneath them. Proprietary liqueurs, amari and
+ * bitters (Chartreuse, Campari, Angostura) stay as options in their own right.
+ */
+function filterOption(id) {
+  if (kindOf(id) !== 'spirit') return id;
+  return lineage(id).find((x) => !state.items[x]?.proprietary) || id;
+}
+
+/** Filter sections: every ingredient used in a recipe (garnishes aside), grouped by kind in ingredients.yaml order. */
+function filterGroups() {
+  const used = new Set();
+  for (const c of state.cocktails)
+    for (const i of c.ingredients) if (i.application !== 'garnish') for (const id of [i.item, ...i.alternatives]) used.add(filterOption(id));
+  return [...Object.keys(state.kinds), null]
+    .map((k) => ({
+      key: k || 'other',
+      name: k ? state.kinds[k].name : 'Other',
+      items: [...used]
+        .filter((id) => (k ? kindOf(id) === k : !state.kinds[kindOf(id)]))
+        .map((id) => ({ id, label: cap(itemName(id)), owned: state.bottles.some((b) => lineage(b.type).includes(id)) }))
+        .sort((a, b) => a.label.localeCompare(b.label)),
+    }))
+    .filter((g) => g.items.length);
+}
+
+/** A pick matches an ingredient when one is a kind of the other: "gin" matches London dry gin, and vice versa. */
+const related = (a, b) => lineage(a).includes(b) || lineage(b).includes(a);
+
+/** How many of the picked ingredients a cocktail uses (each pick counted once). */
+function pickMatches(c) {
+  let n = 0;
+  for (const p of ui.picks)
+    if (c.ingredients.some((i) => i.application !== 'garnish' && [i.item, ...i.alternatives].some((id) => related(id, p)))) n++;
+  return n;
+}
+
+function cocktailHaystack(c) {
+  const parts = [c.name, c.description, FAMILIES[c.family], METHODS[c.method], GLASSES[c.glass], ...c.tags];
+  if (c.custom) parts.push('custom', c.basedOn);
+  for (const i of c.ingredients) {
+    for (const id of [i.item, ...i.alternatives]) {
+      parts.push(...lineage(id).map(itemName), ...(state.items[id]?.examples || []));
+    }
+    parts.push(i.bottleRef, i.recBottle?.name);
+  }
+  return norm(parts.join(' '));
+}
+
+const ICON_SEARCH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>';
+const ICON_FILTER = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>';
+
+function renderCocktailList() {
+  const groups = filterGroups();
+  // Keep a section open if it has picks; with no picks at all, open the first (spirits).
+  const isOpen = (g, n) => g.items.some((it) => ui.picks.has(it.id)) || (!ui.picks.size && n === 0);
+
+  app.innerHTML = `
+    <section class="view">
+      <h1 class="sr-only">Cocktails</h1>
+      <div class="searchbar">
+        <label class="search-wrap">
+          ${ICON_SEARCH}
+          <input class="search" id="drink-q" type="search" placeholder="Search cocktails…" aria-label="Search cocktails by name, spirit, ingredient or brand" value="${esc(ui.drinkQuery)}">
+        </label>
+        <button type="button" class="filter-btn" id="filter-btn" aria-haspopup="dialog" aria-controls="filters">
+          ${ICON_FILTER}<span class="sr-only">Filters</span><span class="badge" id="filter-badge" hidden></span>
+        </button>
+      </div>
+      <div class="cards" id="drink-list"></div>
+
+      <dialog class="filter-sheet" id="filters" aria-labelledby="filters-title">
+        <div class="fs-grip" aria-hidden="true"></div>
+        <h2 class="fs-title" id="filters-title">Filters</h2>
+        <div class="fs-body">
+          <label class="switch-row">
+            <span><span class="switch-label">Can make</span><span class="switch-hint">Only drinks your bar covers, swaps included</span></span>
+            <input type="checkbox" role="switch" id="can-make"${ui.canMakeOnly ? ' checked' : ''}>
+          </label>
+          <label class="switch-row">
+            <span><span class="switch-label">My creations</span><span class="switch-hint">Only your custom drinks and riffs</span></span>
+            <input type="checkbox" role="switch" id="custom-only"${ui.customOnly ? ' checked' : ''}>
+          </label>
+          <p class="fs-hint">Pick ingredients to see drinks that use any of them, most matches first.</p>
+          ${groups
+            .map(
+              (g, n) => `
+            <details class="fs-group"${isOpen(g, n) ? ' open' : ''}>
+              <summary><span>${esc(g.name)}</span><span class="fs-count" data-count="${esc(g.key)}"></span></summary>
+              <div class="fs-chips">
+                ${g.items
+                  .map(
+                    (it) =>
+                      `<button type="button" class="chip${it.owned ? ' owned' : ''}" data-pick="${esc(it.id)}" data-group="${esc(g.key)}" title="${it.owned ? 'In your bar' : 'Not in your bar'}">${esc(it.label)}</button>`,
+                  )
+                  .join('')}
+              </div>
+            </details>`,
+            )
+            .join('')}
+        </div>
+        <div class="fs-foot">
+          <button type="button" class="btn ghost" id="fs-reset">Reset</button>
+          <button type="button" class="btn primary" id="fs-done"></button>
+        </div>
+      </dialog>
+    </section>`;
+
+  const list = document.getElementById('drink-list');
+  const sheet = document.getElementById('filters');
+  const badge = document.getElementById('filter-badge');
+  const done = document.getElementById('fs-done');
+  const canMake = document.getElementById('can-make');
+  const customOnly = document.getElementById('custom-only');
+
+  const results = () => {
+    const tokens = norm(ui.drinkQuery).split(/\s+/).filter(Boolean);
+    return state.cocktails
+      .filter((c) => !ui.canMakeOnly || c.readyWithSwaps)
+      .filter((c) => !ui.customOnly || c.custom)
+      .filter((c) => tokens.every((t) => cocktailHaystack(c).includes(t)))
+      .map((c) => ({ c, n: ui.picks.size ? pickMatches(c) : 0 }))
+      .filter((r) => !ui.picks.size || r.n > 0)
+      .sort((a, b) => b.n - a.n || a.c.name.localeCompare(b.c.name))
+      .map((r) => r.c);
+  };
+
+  const draw = () => {
+    const shown = results();
+    list.innerHTML = shown.length
+      ? shown.map((c) => cocktailCard(c)).join('')
+      : emptyState(state.cocktails.length ? 'Nothing matches. Try removing a filter.' : 'No cocktails yet. Add files to <code>data/cocktails/</code>.');
+
+    const active = ui.picks.size + (ui.canMakeOnly ? 1 : 0) + (ui.customOnly ? 1 : 0);
+    badge.hidden = !active;
+    badge.textContent = active;
+    document.getElementById('filter-btn').classList.toggle('on', !!active);
+
+    canMake.checked = ui.canMakeOnly;
+    customOnly.checked = ui.customOnly;
+    for (const b of sheet.querySelectorAll('[data-pick]')) {
+      const on = ui.picks.has(b.dataset.pick);
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on);
+    }
+    for (const g of groups) {
+      const n = g.items.filter((it) => ui.picks.has(it.id)).length;
+      sheet.querySelector(`[data-count="${g.key}"]`).textContent = n ? n : '';
+    }
+    done.textContent = shown.length ? `Show ${plural(shown.length, 'cocktail')}` : 'No matches';
+  };
+
+  document.getElementById('drink-q').addEventListener('input', (e) => {
+    ui.drinkQuery = e.target.value;
+    draw();
+  });
+  document.getElementById('filter-btn').addEventListener('click', () => sheet.showModal());
+  canMake.addEventListener('change', () => {
+    ui.canMakeOnly = canMake.checked;
+    draw();
+  });
+  customOnly.addEventListener('change', () => {
+    ui.customOnly = customOnly.checked;
+    draw();
+  });
+  sheet.addEventListener('click', (e) => {
+    if (e.target === sheet) return sheet.close(); // tap on the dimmed backdrop
+    const id = e.target.closest('[data-pick]')?.dataset.pick;
+    if (!id) return;
+    ui.picks.has(id) ? ui.picks.delete(id) : ui.picks.add(id);
+    draw();
+  });
+  document.getElementById('fs-reset').addEventListener('click', () => {
+    ui.picks.clear();
+    ui.canMakeOnly = false;
+    ui.customOnly = false;
+    draw();
+  });
+  done.addEventListener('click', () => sheet.close());
+  draw();
+}
+
+const bottleLink = (b) => `<a href="#/bar/${encodeURIComponent(b.id)}">${esc(b.name)}</a>`;
+
+const LINE_SUFFIX = { rinse: ', to rinse', top: ', to top', rim: ', for the rim', float: ', floated', muddle: ', muddled' };
+
+/** One centered ingredient line: "2 oz bourbon or rye whiskey", plus your recommended bottle underneath. */
+function ingLine(i) {
+  // Names are stored lowercase for use mid-sentence in the steps; as list entries they start with a capital.
+  const main = i.amount ? `<span class="amt">${esc(i.amount.text)}</span> ${esc(cap(i.name))}` : esc(cap(i.name));
+  const alts = i.alternatives.length ? ` <span class="alt">or ${esc(i.alternatives.map((id) => cap(itemName(id))).join(' or '))}</span>` : '';
+  const opt = i.optional ? ' <span class="opt">(optional)</span>' : '';
+  const rec = i.recBottle
+    ? `<span class="rec">★ ${bottleLink(i.recBottle)}</span>`
+    : i.bottleRef
+      ? `<span class="rec">★ ${esc(i.bottleRef)}</span>`
+      : '';
+  return `<li>${main}${alts}${LINE_SUFFIX[i.application] || ''}${opt}${rec}</li>`;
+}
+
+/** Full-screen recipe card: name, ingredients, instructions. Garnish is covered by the last instruction. */
+function renderCocktail(slug) {
+  const c = state.bySlug.get(slug);
+  if (!c) return renderNotFound('#/cocktails', 'Cocktails', 'That cocktail doesn’t exist.');
+  app.innerHTML = `
+    <article class="sheet vintage">
+      <a class="sheet-close" id="sheet-close" href="#/cocktails" aria-label="Close and go back to cocktails"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1l12 12M13 1L1 13" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/></svg></a>
+      <div class="sheet-inner">
+        <h1 class="drink-name">${esc(c.name)}</h1>
+        ${c.custom ? `<p class="sheet-custom">Custom${c.basedOn ? ` · a riff on ${esc(c.basedOn)}` : ''}</p>` : ''}
+        <h2 class="rc-head">Ingredients</h2>
+        <ul class="sheet-ings">${c.ingredients.filter((i) => i.application !== 'garnish').map(ingLine).join('')}</ul>
+        <h2 class="rc-head">Instructions</h2>
+        <ol class="sheet-steps">${generateSteps(c).map((s) => `<li>${esc(s)}</li>`).join('')}</ol>
+      </div>
+    </article>`;
+
+  // If we came from the list, step back in history so the list's scroll position is kept.
+  document.getElementById('sheet-close').addEventListener('click', (e) => {
+    if (prevRoute === 'cocktails/') {
+      e.preventDefault();
+      history.back();
+    }
+  });
+}
+
+/* ---------- routing ---------- */
+
+function renderNotFound(href, label, msg) {
+  app.innerHTML = `<section class="view"><a class="back" href="${href}">← ${label}</a>${emptyState(msg)}</section>`;
+}
+
+function renderProblems() {
+  const el = document.getElementById('problems');
+  if (!state.problems.length) return (el.innerHTML = '');
+  el.innerHTML = `
+    <details class="problems">
+      <summary>⚠ ${plural(state.problems.length, 'data problem')} found</summary>
+      <ul>${state.problems.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>
+    </details>`;
+}
+
+let lastRoute = '';
+let prevRoute = '';
+const scrollMemory = new Map(); // list views remember where you were scrolled to
+
+function route() {
+  // #/cocktails is the default view; #/bar/<id> and #/cocktails/<slug> are detail pages.
+  const [, view, rawId] = location.hash.replace(/^#/, '').split('/');
+  const id = rawId ? decodeURIComponent(rawId) : '';
+  const tab = view === 'bar' ? 'bar' : 'cocktails';
+  const key = `${tab}/${id}`;
+  if (lastRoute && !lastRoute.split('/')[1]) scrollMemory.set(lastRoute, window.scrollY);
+  prevRoute = lastRoute;
+
+  document.querySelectorAll('[data-tab]').forEach((a) => a.classList.toggle('active', a.dataset.tab === tab));
+  document.body.classList.toggle('detail-open', tab === 'cocktails' && !!id);
+
+  if (tab === 'bar') id ? renderBottle(id) : renderBarList();
+  else id ? renderCocktail(id) : renderCocktailList();
+
+  if (key !== lastRoute) window.scrollTo(0, id ? 0 : scrollMemory.get(key) || 0);
+  lastRoute = key;
+}
+
+// Escape closes a full-screen recipe card.
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && document.body.classList.contains('detail-open')) document.getElementById('sheet-close')?.click();
+});
+
+async function init() {
+  if (!window.jsyaml || !window.marked) {
+    app.innerHTML = emptyState('Couldn’t load the YAML/Markdown libraries from the CDN. Check your connection and reload.');
+    return;
+  }
+  const steps = [
+    ['data/ingredients.yaml', loadIngredients],
+    ['data/bar.yaml', loadBar],
+    ['data/cocktails/index.json', loadCocktails],
+  ];
+  for (const [file, load] of steps) {
+    try {
+      await load();
+    } catch (e) {
+      problem(
+        `Could not load ${file}: ${e.message}` +
+          (file.endsWith('index.json') ? '. It is generated by scripts/serve.ps1 locally and by the GitHub Action on deploy.' : ''),
+      );
+    }
+  }
+  analyze();
+  renderProblems();
+  route();
+  window.addEventListener('hashchange', route);
+}
+
+init();

@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../../schemas/cocktail.schema.json
+name: Imperial Old Fashioned
+description: An Old Fashioned built on Three Floyds Dark Lord whiskey, rounded out with amaretto and black walnut.
+custom: true
+based_on: Old Fashioned
+family: old_fashioned
+method: stir
+glass: rocks
+ice: large_cube
+tags: [spirit-forward]
+ingredients:
+  - item: dark_lord_whiskey
+    amount: 2 oz
+  - item: amaretto
+    amount: 1/4 oz
+  - item: simple_syrup
+    amount: 1/2 oz
+  - item: black_walnut_bitters
+    amount: 2 dashes
+  - item: angostura_bitters
+    amount: 1 dash
+  - item: orange_peel
+    application: garnish
+    prep: expressed over the drink

@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../../schemas/cocktail.schema.json
+name: White Lady
+description: A crisp gin sour sweetened with orange liqueur.
+family: sour
+method: dry_shake
+glass: coupe
+ice: none
+tags: [classic]
+ingredients:
+  - item: london_dry_gin
+    amount: 1 1/2 oz
+  - item: orange_liqueur
+    amount: 3/4 oz
+  - item: lemon_juice
+    amount: 3/4 oz
+    prep: fresh
+  - item: egg_white
+    amount: 1/2 oz
+    optional: true
+notes: Associated with Harry MacElhone and the Savoy's Harry Craddock in the 1920s. The egg white is optional; leave it out and shake once with ice for a sharper drink.

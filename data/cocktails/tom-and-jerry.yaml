@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../../schemas/cocktail.schema.json
+name: Tom and Jerry
+description: A hot, frothy holiday drink of spiced egg batter, brandy and rum.
+family: flip_nog
+method: heat
+glass: mug
+ice: none
+tags: [classic, hot, winter, holiday]
+ingredients:
+  - item: tom_and_jerry_batter
+    amount: 2 oz
+  - item: brandy
+    amount: 1 oz
+  - item: dark_rum
+    amount: 1 oz
+    alternatives: [aged_rum]
+  - item: milk
+    application: top
+    prep: hot (or hot water, for a lighter drink)
+  - item: nutmeg
+    application: garnish
+    prep: freshly grated
+technique: |
+  Spoon the batter into a warmed mug, add the brandy and rum and stir to combine. Slowly pour in the hot milk while stirring so the batter foams up.
+
+  **Batter (about 8 drinks):** separate 4 eggs. Beat the whites to stiff peaks. Beat the yolks with 1 cup sugar, 1/2 tsp each ground cinnamon and allspice, 1/4 tsp ground cloves, 1/2 tsp vanilla and 1 oz rum until thick and pale. Fold the whites into the yolks. Keeps covered in the fridge for a day or two.
+notes: A 19th-century American Christmas drink, traditionally served from a dedicated punch bowl and mug set.

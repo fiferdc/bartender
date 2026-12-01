@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../../schemas/cocktail.schema.json
+name: Elderflower Collins
+description: A Tom Collins brightened with elderflower liqueur.
+family: fizz_collins
+method: shake
+glass: collins
+ice: cubes
+tags: [refreshing]
+ingredients:
+  - item: london_dry_gin
+    amount: 1 1/2 oz
+  - item: elderflower_liqueur
+    amount: 3/4 oz
+  - item: lemon_juice
+    amount: 3/4 oz
+    prep: fresh
+  - item: simple_syrup
+    amount: 1/4 oz
+    optional: true
+  - item: soda_water
+    application: top
+  - item: lemon
+    application: garnish
+    amount: 1 wheel

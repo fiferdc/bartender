@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../../schemas/cocktail.schema.json
+name: Penicillin
+description: Blended Scotch, lemon and honey-ginger, with a smoky Islay float.
+family: sour
+method: shake
+glass: rocks
+ice: large_cube
+tags: [modern classic]
+ingredients:
+  - item: blended_scotch
+    amount: 2 oz
+  - item: lemon_juice
+    amount: 3/4 oz
+    prep: fresh
+  - item: honey_ginger_syrup
+    amount: 3/4 oz
+  - item: islay_scotch
+    application: float
+    amount: 1/4 oz
+  - item: candied_ginger
+    application: garnish
+technique: For the honey-ginger syrup, warm equal parts honey and water with a few slices of fresh ginger, steep 20 minutes, then strain. Pour the float gently over the back of a bar spoon so it sits on top.
+source: Sam Ross, Milk & Honey, New York, 2005

@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../../schemas/cocktail.schema.json
+name: Cosmopolitan
+description: Citrus vodka, orange liqueur, lime and a splash of cranberry.
+family: sour
+method: shake
+glass: martini
+ice: none
+tags: [classic, modern-classic]
+ingredients:
+  - item: citrus_vodka
+    amount: 1 1/2 oz
+    alternatives: [vodka]
+  - item: orange_liqueur
+    amount: 3/4 oz
+  - item: lime_juice
+    amount: 1/2 oz
+    prep: fresh
+  - item: cranberry_juice
+    amount: 1 oz
+  - item: orange_peel
+    application: garnish
+    prep: flamed
+notes: Popularized by Toby Cecchini at the Odeon in New York in the late 1980s. The cranberry is just for color and a little tartness, so it should be pale pink, not red.

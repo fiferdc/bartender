@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "bar.schema.json",
+  "title": "Bar Inventory",
+  "description": "Your bottles, one entry each.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["bottles"],
+  "properties": {
+    "bottles": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/bottle" }
+    }
+  },
+  "$defs": {
+    "bottle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "type"],
+      "properties": {
+        "id": {
+          "description": "Unique slug. Recipes refer to it with 'bottle:'.",
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+        },
+        "name": { "type": "string", "minLength": 1 },
+        "manufacturer": { "type": "string" },
+        "type": {
+          "description": "The generic ingredient this bottle is: an id from data/ingredients.yaml, e.g. rye_whiskey.",
+          "type": "string",
+          "pattern": "^[a-z0-9]+(_[a-z0-9]+)*$"
+        },
+        "abv": { "type": "number", "minimum": 0, "maximum": 100 },
+        "origin": { "type": "string" },
+        "upc": {
+          "description": "Barcode number (UPC/EAN). Quote it so leading zeros are kept.",
+          "type": "string",
+          "pattern": "^[0-9]{8,14}$"
+        },
+        "image": {
+          "description": "Path to a photo, e.g. images/bottles/sazerac-rye.jpg.",
+          "type": "string"
+        },
+        "notes": {
+          "description": "Your personal notes. Markdown allowed.",
+          "type": "string"
+        },
+        "links": {
+          "description": "Rating and review pages to pin, as label: URL.",
+          "type": "object",
+          "additionalProperties": { "type": "string", "pattern": "^https?://" }
+        }
+      }
+    }
+  }
+}

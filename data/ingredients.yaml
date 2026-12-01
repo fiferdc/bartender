@@ -1,0 +1,213 @@
+# yaml-language-server: $schema=../schemas/ingredients.schema.json
+#
+# Every ingredient a recipe or bar bottle can refer to, by id.
+#
+#   name         generic display name, as it reads mid-sentence ("rye whiskey", "Creole bitters")
+#   kind         one of the kinds below
+#   parent       broader ingredient (rye_whiskey -> american_whiskey -> whiskey). A bottle satisfies
+#                recipes that ask for any of its parents. Items with the same parent are close swaps
+#                (bourbon for rye).
+#   role         overrides the kind's default role
+#   proprietary  one-of-a-kind product with no generic equivalent. Only an exact match counts.
+#   examples     example brands, shown as hints. Brand names go here, never in "name".
+
+kinds:
+  spirit:    { name: Spirits, shelf: true, role: base }
+  liqueur:   { name: Liqueurs, shelf: true, role: modifier }
+  amaro:     { name: Amari & bitter aperitivi, shelf: true, role: bitter }
+  fortified: { name: Fortified & aromatized wines, shelf: true, role: modifier }
+  wine:      { name: Wine & sparkling, shelf: false, role: lengthener }
+  bitters:   { name: Bitters, shelf: true, role: bitter }
+  juice:     { name: Juices, shelf: false, role: sour }
+  sweetener: { name: Sweeteners, shelf: false, role: sweet }
+  mixer:     { name: Mixers, shelf: false, role: lengthener }
+  dairy_egg: { name: Dairy & egg, shelf: false, role: texture }
+  produce:   { name: Produce & garnish, shelf: false, role: aromatic }
+
+items:
+  # ---- whiskey ----
+  whiskey:            { name: whiskey, kind: spirit }
+  american_whiskey:   { name: American whiskey, kind: spirit, parent: whiskey }
+  bourbon:            { name: bourbon, kind: spirit, parent: american_whiskey }
+  rye_whiskey:        { name: rye whiskey, kind: spirit, parent: american_whiskey }
+  tennessee_whiskey:  { name: Tennessee whiskey, kind: spirit, parent: american_whiskey }
+  american_single_malt: { name: American single malt, kind: spirit, parent: american_whiskey }
+  dark_lord_whiskey:  { name: Three Floyds Dark Lord whiskey, kind: spirit, parent: american_single_malt, proprietary: true }
+  irish_whiskey:      { name: Irish whiskey, kind: spirit, parent: whiskey }
+  scotch:             { name: Scotch whisky, kind: spirit, parent: whiskey }
+  blended_scotch:     { name: blended Scotch, kind: spirit, parent: scotch }
+  blended_malt_scotch: { name: blended malt Scotch, kind: spirit, parent: scotch, examples: [Monkey Shoulder, Johnnie Walker Green Label] }
+  single_malt_scotch: { name: single malt Scotch, kind: spirit, parent: scotch }
+  islay_scotch:       { name: peated Islay Scotch, kind: spirit, parent: single_malt_scotch }
+  japanese_whisky:    { name: Japanese whisky, kind: spirit, parent: whiskey }
+  canadian_whisky:    { name: Canadian whisky, kind: spirit, parent: whiskey }
+
+  # ---- gin & genever ----
+  gin:            { name: gin, kind: spirit }
+  london_dry_gin: { name: London dry gin, kind: spirit, parent: gin }
+  old_tom_gin:    { name: Old Tom gin, kind: spirit, parent: gin }
+  plymouth_gin:   { name: Plymouth-style gin, kind: spirit, parent: gin }
+  genever:        { name: genever, kind: spirit }
+
+  # ---- vodka ----
+  vodka: { name: vodka, kind: spirit }
+  citrus_vodka: { name: citrus vodka, kind: spirit, parent: vodka, examples: [Absolut Citron, Ketel One Citroen] }
+
+  # ---- rum & cane ----
+  rum:           { name: rum, kind: spirit }
+  white_rum:     { name: white rum, kind: spirit, parent: rum }
+  aged_rum:      { name: aged rum, kind: spirit, parent: rum }
+  dark_rum:      { name: dark rum, kind: spirit, parent: rum }
+  jamaican_rum:  { name: Jamaican rum, kind: spirit, parent: rum }
+  demerara_rum:  { name: Demerara rum, kind: spirit, parent: rum }
+  overproof_rum: { name: overproof rum, kind: spirit, parent: rum }
+  rhum_agricole: { name: rhum agricole, kind: spirit, parent: rum }
+  cachaca:       { name: cachaça, kind: spirit }
+
+  # ---- agave ----
+  agave_spirit:     { name: agave spirit, kind: spirit }
+  tequila:          { name: tequila, kind: spirit, parent: agave_spirit }
+  blanco_tequila:   { name: blanco tequila, kind: spirit, parent: tequila }
+  reposado_tequila: { name: reposado tequila, kind: spirit, parent: tequila }
+  anejo_tequila:    { name: añejo tequila, kind: spirit, parent: tequila }
+  mezcal:           { name: mezcal, kind: spirit, parent: agave_spirit }
+
+  # ---- brandy ----
+  brandy:       { name: brandy, kind: spirit }
+  cognac:       { name: Cognac, kind: spirit, parent: brandy }
+  armagnac:     { name: Armagnac, kind: spirit, parent: brandy }
+  pisco:        { name: pisco, kind: spirit, parent: brandy }
+  apple_brandy: { name: apple brandy, kind: spirit, parent: brandy, examples: [Calvados] }
+  applejack:    { name: applejack, kind: spirit, parent: apple_brandy }
+
+  # ---- anise & other ----
+  anise_spirit: { name: anise spirit, kind: spirit }
+  absinthe:     { name: absinthe, kind: spirit, parent: anise_spirit, role: aromatic }
+  pastis:       { name: pastis, kind: spirit, parent: anise_spirit, role: aromatic, examples: [Pernod, Ricard, Herbsaint] }
+  aquavit:      { name: aquavit, kind: spirit }
+
+  # ---- liqueurs ----
+  orange_liqueur:      { name: orange liqueur, kind: liqueur, role: sweet, examples: [Cointreau, Grand Marnier] }
+  dry_curacao:         { name: dry curaçao, kind: liqueur, parent: orange_liqueur, role: sweet }
+  maraschino_liqueur:  { name: maraschino liqueur, kind: liqueur, examples: [Luxardo Maraschino] }
+  elderflower_liqueur: { name: elderflower liqueur, kind: liqueur, examples: [St-Germain] }
+  coffee_liqueur:      { name: coffee liqueur, kind: liqueur, examples: [Kahlúa, Mr Black] }
+  amaretto:            { name: amaretto, kind: liqueur }
+  creme_de_cassis:     { name: crème de cassis, kind: liqueur }
+  creme_de_cacao:      { name: crème de cacao, kind: liqueur }
+  creme_de_menthe:     { name: crème de menthe, kind: liqueur }
+  creme_de_violette:   { name: crème de violette, kind: liqueur }
+  falernum:            { name: falernum, kind: liqueur, role: sweet, examples: [John D. Taylor's Velvet Falernum] }
+  allspice_dram:       { name: allspice dram, kind: liqueur, role: aromatic }
+  green_chartreuse:    { name: green Chartreuse, kind: liqueur, proprietary: true }
+  yellow_chartreuse:   { name: yellow Chartreuse, kind: liqueur, proprietary: true }
+  benedictine:         { name: Bénédictine, kind: liqueur, proprietary: true }
+  drambuie:            { name: Drambuie, kind: liqueur, proprietary: true }
+
+  # ---- amari & bitter aperitivi ----
+  bitter_aperitivo: { name: bitter red aperitivo, kind: amaro, examples: [Campari] }
+  light_aperitivo:  { name: light orange aperitivo, kind: amaro, examples: [Aperol] }
+  aperol:           { name: Aperol, kind: amaro, parent: light_aperitivo, proprietary: true }
+  campari:          { name: Campari, kind: amaro, parent: bitter_aperitivo, proprietary: true }
+  gentian_liqueur:  { name: gentian liqueur, kind: amaro, examples: [Suze, Salers] }
+  amaro:            { name: amaro, kind: amaro }
+  fernet:           { name: fernet, kind: amaro, parent: amaro, examples: [Fernet-Branca] }
+  amaro_nonino:     { name: Amaro Nonino, kind: amaro, parent: amaro, proprietary: true }
+  averna:           { name: Averna, kind: amaro, parent: amaro, proprietary: true }
+  montenegro:       { name: Amaro Montenegro, kind: amaro, parent: amaro, proprietary: true }
+  cynar:            { name: Cynar, kind: amaro, parent: amaro, proprietary: true }
+
+  # ---- fortified & aromatized wine ----
+  vermouth:             { name: vermouth, kind: fortified }
+  sweet_vermouth:       { name: sweet vermouth, kind: fortified, parent: vermouth }
+  dry_vermouth:         { name: dry vermouth, kind: fortified, parent: vermouth }
+  blanc_vermouth:       { name: blanc vermouth, kind: fortified, parent: vermouth }
+  quinquina:            { name: quinquina, kind: fortified, examples: [Lillet Blanc, Cocchi Americano] }
+  sherry:               { name: sherry, kind: fortified }
+  fino_sherry:          { name: fino sherry, kind: fortified, parent: sherry }
+  amontillado_sherry:   { name: amontillado sherry, kind: fortified, parent: sherry }
+  oloroso_sherry:       { name: oloroso sherry, kind: fortified, parent: sherry }
+  pedro_ximenez_sherry: { name: Pedro Ximénez sherry, kind: fortified, parent: sherry, role: sweet }
+  port:                 { name: port, kind: fortified }
+  ruby_port:            { name: ruby port, kind: fortified, parent: port }
+  tawny_port:           { name: tawny port, kind: fortified, parent: port }
+
+  # ---- wine & sparkling ----
+  sparkling_wine: { name: sparkling wine, kind: wine }
+  champagne:      { name: Champagne, kind: wine, parent: sparkling_wine }
+  prosecco:       { name: prosecco, kind: wine, parent: sparkling_wine }
+  red_wine:       { name: red wine, kind: wine }
+
+  # ---- bitters ----
+  aromatic_bitters:   { name: aromatic bitters, kind: bitters, examples: [Angostura] }
+  angostura_bitters:  { name: Angostura bitters, kind: bitters, parent: aromatic_bitters, proprietary: true }
+  creole_bitters:     { name: Creole bitters, kind: bitters, examples: [Peychaud's] }
+  peychauds_bitters:  { name: Peychaud's bitters, kind: bitters, parent: creole_bitters, proprietary: true }
+  orange_bitters:     { name: orange bitters, kind: bitters }
+  chocolate_bitters:  { name: chocolate bitters, kind: bitters }
+  celery_bitters:     { name: celery bitters, kind: bitters }
+  grapefruit_bitters: { name: grapefruit bitters, kind: bitters }
+  mole_bitters:       { name: mole bitters, kind: bitters }
+  black_walnut_bitters: { name: black walnut bitters, kind: bitters }
+
+  # ---- juices ----
+  lemon_juice:         { name: lemon juice, kind: juice }
+  lime_juice:          { name: lime juice, kind: juice }
+  orange_juice:        { name: orange juice, kind: juice }
+  grapefruit_juice:    { name: grapefruit juice, kind: juice }
+  pineapple_juice:     { name: pineapple juice, kind: juice }
+  cranberry_juice:     { name: cranberry juice, kind: juice, role: lengthener }
+  white_cranberry_juice: { name: white cranberry juice, kind: juice, role: lengthener }
+  tomato_juice:        { name: tomato juice, kind: juice, role: lengthener }
+  passion_fruit_juice: { name: passion fruit juice, kind: juice }
+
+  # ---- sweeteners ----
+  simple_syrup:       { name: simple syrup, kind: sweetener }
+  rich_simple_syrup:  { name: rich simple syrup, kind: sweetener }
+  demerara_syrup:     { name: demerara syrup, kind: sweetener }
+  honey_syrup:        { name: honey syrup, kind: sweetener }
+  honey_ginger_syrup: { name: honey-ginger syrup, kind: sweetener }
+  agave_syrup:        { name: agave syrup, kind: sweetener }
+  maple_syrup:        { name: maple syrup, kind: sweetener }
+  grenadine:          { name: grenadine, kind: sweetener }
+  orgeat:             { name: orgeat, kind: sweetener }
+  cinnamon_syrup:     { name: cinnamon syrup, kind: sweetener }
+  sugar_cube:         { name: sugar cube, kind: sweetener }
+  granulated_sugar:   { name: granulated sugar, kind: sweetener }
+  tom_and_jerry_batter: { name: Tom and Jerry batter, kind: sweetener, role: texture }
+
+  # ---- mixers ----
+  soda_water:  { name: soda water, kind: mixer }
+  tonic_water: { name: tonic water, kind: mixer }
+  ginger_beer: { name: ginger beer, kind: mixer }
+  ginger_ale:  { name: ginger ale, kind: mixer }
+  cola:        { name: cola, kind: mixer }
+  coffee:      { name: coffee, kind: mixer }
+  water:       { name: water, kind: mixer }
+
+  # ---- dairy & egg ----
+  cream:     { name: cream, kind: dairy_egg }
+  milk:      { name: milk, kind: dairy_egg, role: lengthener }
+  egg_white: { name: egg white, kind: dairy_egg }
+  whole_egg: { name: whole egg, kind: dairy_egg }
+
+  # ---- produce & garnish ----
+  mint:            { name: mint, kind: produce }
+  basil:           { name: basil, kind: produce }
+  cucumber:        { name: cucumber, kind: produce }
+  lemon:           { name: lemon, kind: produce }
+  lime:            { name: lime, kind: produce }
+  orange:          { name: orange, kind: produce }
+  grapefruit:      { name: grapefruit, kind: produce }
+  lemon_peel:      { name: lemon peel, kind: produce }
+  orange_peel:     { name: orange peel, kind: produce }
+  grapefruit_peel: { name: grapefruit peel, kind: produce }
+  cocktail_cherry: { name: cocktail cherry, kind: produce, examples: [Luxardo, Amarena] }
+  olive:           { name: olive, kind: produce }
+  cocktail_onion:  { name: cocktail onion, kind: produce }
+  candied_ginger:  { name: candied ginger, kind: produce }
+  nutmeg:          { name: nutmeg, kind: produce }
+  cinnamon_stick:  { name: cinnamon stick, kind: produce }
+  salt:            { name: salt, kind: produce }
+  celery_stalk:    { name: celery stalk, kind: produce }
+  berries:         { name: berries, kind: produce }

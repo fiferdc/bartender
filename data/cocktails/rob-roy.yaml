@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=../../schemas/cocktail.schema.json
+name: Rob Roy
+description: A Manhattan made with Scotch.
+family: martini_manhattan
+method: stir
+glass: coupe
+ice: none
+tags: [classic, spirit-forward]
+ingredients:
+  - item: blended_scotch
+    amount: 2 oz
+  - item: sweet_vermouth
+    amount: 1 oz
+  - item: angostura_bitters
+    amount: 2 dashes
+  - item: cocktail_cherry
+    application: garnish
+notes: Created in 1894 at the Waldorf Hotel in New York, named after an operetta about the Scottish folk hero.

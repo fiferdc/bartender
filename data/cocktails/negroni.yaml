@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=../../schemas/cocktail.schema.json
+name: Negroni
+description: Equal parts gin, sweet vermouth and Campari.
+method: stir
+glass: rocks
+ice: large_cube
+tags: [classic, bitter]
+ingredients:
+  - item: london_dry_gin
+    amount: 30 ml
+  - item: sweet_vermouth
+    amount: 30 ml
+  - item: campari
+    amount: 30 ml
+  - item: orange_peel
+    application: garnish
+    prep: expressed over the drink

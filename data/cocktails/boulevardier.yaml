@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../../schemas/cocktail.schema.json
+name: Boulevardier
+description: A Negroni with bourbon in place of gin. Richer and rounder.
+family: martini_manhattan
+method: stir
+glass: rocks
+ice: large_cube
+tags: [classic, bitter, spirit-forward]
+ingredients:
+  - item: bourbon
+    amount: 1 1/4 oz
+    alternatives: [rye_whiskey]
+  - item: campari
+    amount: 1 oz
+  - item: sweet_vermouth
+    amount: 1 oz
+  - item: orange_peel
+    application: garnish
+    prep: expressed over the drink
+notes: Created in 1920s Paris for Erskine Gwynne, publisher of the magazine The Boulevardier. Also good served up in a coupe.

@@ -1,0 +1,16 @@
+# yaml-language-server: $schema=../../schemas/cocktail.schema.json
+name: The Godfather
+description: Scotch softened with almond-sweet amaretto.
+family: old_fashioned
+method: stir
+glass: rocks
+ice: large_cube
+tags: [classic, spirit-forward]
+ingredients:
+  - item: blended_scotch
+    amount: 1 1/2 oz
+    alternatives: [bourbon]
+  - item: amaretto
+    amount: 3/4 oz
+technique: Build it in the glass if you prefer; stirring first just controls the dilution.
+notes: The ratio is a matter of taste, anywhere from equal parts to 4:1. Swap the Scotch for vodka and it becomes a Godmother.

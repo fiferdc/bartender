@@ -1,0 +1,166 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "cocktail.schema.json",
+  "title": "Cocktail Recipe",
+  "description": "One cocktail per file in data/cocktails/. Each ingredient has a role (what it adds to the balance) and an application (how it gets into the drink). The app generates the steps from method + applications, in this order: chill glass -> rim -> rinse -> muddle -> mix (via method) -> strain -> top -> float -> garnish.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["name", "method", "glass", "ingredients"],
+  "properties": {
+    "name": { "type": "string", "minLength": 1 },
+    "description": {
+      "description": "One-line summary shown on cards.",
+      "type": "string"
+    },
+    "custom": {
+      "description": "true for your own creation or your own version of a drink, rather than a published recipe.",
+      "type": "boolean",
+      "default": false
+    },
+    "based_on": {
+      "description": "For a custom drink: the cocktail it's a riff on, e.g. \"Paper Plane\".",
+      "type": "string",
+      "minLength": 1
+    },
+    "family": {
+      "description": "Template or family the drink belongs to.",
+      "type": "string",
+      "enum": [
+        "sour",
+        "old_fashioned",
+        "martini_manhattan",
+        "highball",
+        "julep_smash",
+        "fizz_collins",
+        "flip_nog",
+        "tiki",
+        "spritz",
+        "toddy",
+        "cobbler",
+        "punch",
+        "other"
+      ]
+    },
+    "method": {
+      "description": "Main mixing technique. It sets dilution and the wording of the generated steps. dry_shake = shake without ice, then with ice. reverse_dry_shake = shake with ice, strain, then shake without ice. heat = served hot.",
+      "type": "string",
+      "enum": ["shake", "dry_shake", "reverse_dry_shake", "stir", "throw", "build", "swizzle", "blend", "heat"]
+    },
+    "glass": {
+      "type": "string",
+      "enum": [
+        "rocks",
+        "double_rocks",
+        "coupe",
+        "nick_and_nora",
+        "martini",
+        "highball",
+        "collins",
+        "julep_cup",
+        "mug",
+        "flute",
+        "wine",
+        "tiki",
+        "other"
+      ]
+    },
+    "ice": {
+      "description": "Ice in the serving glass. Defaults to none (served up).",
+      "type": "string",
+      "enum": ["none", "large_cube", "cubes", "crushed", "pebble", "spear"],
+      "default": "none"
+    },
+    "strain": {
+      "description": "Leave this out to use the default: shaken and served up, or with muddled ingredients, gets a double strain. Other shaken, stirred and thrown drinks get a single strain. Built, swizzled, blended and hot drinks aren't strained.",
+      "type": "string",
+      "enum": ["none", "single", "double"]
+    },
+    "chilled_glass": {
+      "description": "Leave this out to use the default: chill the glass when the drink is served up (ice: none) and isn't built in the glass.",
+      "type": "boolean"
+    },
+    "ingredients": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/ingredient" }
+    },
+    "technique": {
+      "description": "Optional free-text tips, shown next to the generated steps (e.g. 'Shake extra hard to build foam.'). Markdown allowed.",
+      "type": "string"
+    },
+    "notes": {
+      "description": "History, tasting notes, variations. Markdown allowed.",
+      "type": "string"
+    },
+    "source": { "type": "string" },
+    "tags": {
+      "type": "array",
+      "items": { "type": "string" },
+      "uniqueItems": true
+    }
+  },
+  "$defs": {
+    "item_id": {
+      "description": "An ingredient id from data/ingredients.yaml (the validator checks that it exists).",
+      "type": "string",
+      "pattern": "^[a-z0-9]+(_[a-z0-9]+)*$"
+    },
+    "role": {
+      "description": "What the ingredient adds to the balance. Leave it out to use the default from data/ingredients.yaml.",
+      "type": "string",
+      "enum": ["base", "sweet", "sour", "bitter", "modifier", "aromatic", "lengthener", "texture"]
+    },
+    "application": {
+      "description": "How the ingredient gets into the drink. Defaults to mix. mix = combined using the recipe's method; muddle = pressed before mixing; rim = coats the glass rim; rinse = coats the inside of the glass, excess poured out; top = added to fill after mixing (e.g. soda); float = layered on top after straining; garnish = placed on/in the finished drink.",
+      "type": "string",
+      "enum": ["mix", "muddle", "rim", "rinse", "top", "float", "garnish"],
+      "default": "mix"
+    },
+    "amount": {
+      "description": "A number followed by its unit, as written in the recipe: '2 oz', '0.75 oz', '3/4 oz', '1 1/2 oz', '30 ml', '3 dashes', '1 wheel'. A bare number is a count (e.g. 1 egg white).",
+      "anyOf": [
+        { "type": "number", "exclusiveMinimum": 0 },
+        {
+          "type": "string",
+          "pattern": "^(\\d+ \\d+/\\d+|\\d+/\\d+|\\d+(\\.\\d+)?)( ?(oz|ml|cl|tsp|dash(es)?|drops?|barspoons?|cubes?|sprigs?|leaf|leaves|pieces?|wedges?|wheels?|twists?|slices?|pinch(es)?|spritz(es)?))?$"
+        }
+      ]
+    },
+    "ingredient": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["item"],
+      "properties": {
+        "item": { "$ref": "#/$defs/item_id" },
+        "amount": { "$ref": "#/$defs/amount" },
+        "application": { "$ref": "#/$defs/application" },
+        "role": { "$ref": "#/$defs/role" },
+        "bottle": {
+          "description": "Your recommended bottle. Use a bottle id from data/bar.yaml to link to it, or free text for a product you don't own (e.g. \"Peychaud's\").",
+          "type": "string",
+          "minLength": 1
+        },
+        "alternatives": {
+          "description": "Other ingredients that also work here, e.g. [rye_whiskey] on a bourbon line.",
+          "type": "array",
+          "items": { "$ref": "#/$defs/item_id" },
+          "uniqueItems": true
+        },
+        "prep": {
+          "description": "Prep detail, e.g. 'fresh', 'expressed and discarded', 'on half the rim'.",
+          "type": "string"
+        },
+        "optional": { "type": "boolean", "default": false }
+      },
+      "if": {
+        "required": ["application"],
+        "properties": { "application": { "enum": ["rim", "rinse", "top", "garnish"] } }
+      },
+      "then": {},
+      "else": {
+        "description": "mix (the default), muddle and float need an amount.",
+        "required": ["amount"]
+      }
+    }
+  }
+}

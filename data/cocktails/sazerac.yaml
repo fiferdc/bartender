@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../../schemas/cocktail.schema.json
+name: Sazerac
+description: New Orleans' rye cocktail, with an absinthe rinse and Peychaud's bitters.
+family: old_fashioned
+method: stir
+glass: rocks
+ice: none
+tags: [classic, spirit-forward]
+ingredients:
+  - item: absinthe
+    application: rinse
+    bottle: pernod-absinthe
+  - item: rye_whiskey
+    amount: 2 oz
+    bottle: sazerac-rye
+    alternatives: [cognac]
+  - item: simple_syrup
+    amount: 0.25 oz
+  - item: peychauds_bitters
+    amount: 3 dashes
+  - item: angostura_bitters
+    amount: 1 dash
+    optional: true
+  - item: lemon_peel
+    application: garnish
+    prep: expressed over the drink and discarded
+notes: |
+  One of the oldest American cocktails. Older recipes use Cognac instead of rye.
