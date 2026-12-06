@@ -5,7 +5,11 @@
 #   https://distiller.com/profile/david-fifer/lists/collection
 #
 # Required:  id (unique slug that recipes refer to with "bottle:"), name, type
-# Optional:  manufacturer, abv, origin, upc, image, notes, links
+# Optional:  distillery, abv, origin, upc, image, notes, links
+#
+# distillery is where the bottle is actually made (Buffalo Trace Distillery), not the parent
+# company that owns the brand (Sazerac, Diageo). For blends, the house that makes the blend (Johnnie Walker);
+# for liqueurs, vermouth and bitters, the house that makes them.
 #
 # type is the generic ingredient id from data/ingredients.yaml, e.g. rye_whiskey.
 # image is a photo path, e.g. images/bottles/sazerac-rye.jpg (leave it out to get a placeholder).
@@ -15,7 +19,7 @@ bottles:
   # ---- bourbon ----
   - id: angels-envy-port-finish
     name: Angel's Envy Bourbon Finished in Port Wine Barrels
-    manufacturer: Angel's Envy
+    distillery: "Angel's Envy Distillery"
     type: bourbon
     origin: Kentucky, USA
     image: images/bottles/angels-envy-port-finish.png
@@ -24,7 +28,7 @@ bottles:
 
   - id: bardstown-discovery-2026
     name: Bardstown Bourbon Co. Discovery (2026 Release)
-    manufacturer: Bardstown Bourbon Company
+    distillery: Bardstown Bourbon Company
     type: bourbon
     origin: Kentucky, USA
     image: images/bottles/bardstown-discovery-2026.png
@@ -33,7 +37,7 @@ bottles:
 
   - id: bardstown-single-barrel
     name: Bardstown Bourbon Company Single Barrel
-    manufacturer: Bardstown Bourbon Company
+    distillery: Bardstown Bourbon Company
     type: bourbon
     origin: Bardstown, Kentucky, USA
     image: images/bottles/bardstown-single-barrel.png
@@ -42,7 +46,7 @@ bottles:
 
   - id: bardstown-wheated-bib
     name: Bardstown Bourbon Co. Wheated Bottled in Bond Bourbon
-    manufacturer: Bardstown Bourbon Company
+    distillery: Bardstown Bourbon Company
     type: bourbon
     origin: Kentucky, USA
     image: images/bottles/bardstown-wheated-bib.png
@@ -51,7 +55,7 @@ bottles:
 
   - id: blade-and-bow-12
     name: Blade and Bow 12 Year Solera Reserve Bourbon
-    manufacturer: Diageo
+    distillery: Stitzel-Weller Distillery
     type: bourbon
     origin: Kentucky, USA
     image: images/bottles/blade-and-bow-12.png
@@ -60,7 +64,7 @@ bottles:
 
   - id: blantons-original
     name: Blanton's Original Single Barrel
-    manufacturer: Buffalo Trace Distillery
+    distillery: Buffalo Trace Distillery
     type: bourbon
     origin: Kentucky, USA
     image: images/bottles/blantons-original.png
@@ -69,7 +73,7 @@ bottles:
 
   - id: buffalo-trace
     name: Buffalo Trace Kentucky Straight Bourbon
-    manufacturer: Buffalo Trace Distillery
+    distillery: Buffalo Trace Distillery
     type: bourbon
     abv: 45
     origin: Frankfort, Kentucky, USA
@@ -79,7 +83,7 @@ bottles:
 
   - id: bulleit-bib-fall-2018
     name: Bulleit Bottled in Bond Bourbon (Fall 2018)
-    manufacturer: Diageo
+    distillery: Bulleit Distilling Co.
     type: bourbon
     origin: Kentucky, USA
     image: images/bottles/bulleit-bib-fall-2018.png
@@ -88,7 +92,7 @@ bottles:
 
   - id: bulleit-single-barrel
     name: Bulleit Bourbon Single Barrel
-    manufacturer: Diageo
+    distillery: Bulleit Distilling Co.
     type: bourbon
     origin: Kentucky, USA
     image: images/bottles/bulleit-single-barrel.png
@@ -96,14 +100,16 @@ bottles:
 
   - id: founding-fox-small-batch
     name: Founding Fox Small Batch
+    distillery: General George Stillhouse
     type: bourbon
-    origin: USA
+    origin: Falls of Rough, Kentucky, USA
     links:
+      Distillery: https://ggstillhouse.com/
       Distiller: https://distiller.com/spirits/founding-fox-small-batch
 
   - id: henry-mckenna-10-bib
     name: Henry McKenna 10 Year Single Barrel Bottled in Bond
-    manufacturer: Heaven Hill
+    distillery: Heaven Hill Distillery
     type: bourbon
     abv: 50
     origin: Bardstown, Kentucky, USA
@@ -114,7 +120,7 @@ bottles:
 
   - id: iw-harper-cabernet-cask
     name: I.W. Harper Cabernet Cask Reserve Bourbon
-    manufacturer: Diageo
+    distillery: Stitzel-Weller Distillery
     type: bourbon
     origin: Kentucky, USA
     image: images/bottles/iw-harper-cabernet-cask.png
@@ -123,7 +129,7 @@ bottles:
 
   - id: jeptha-creed-solera
     name: Jeptha Creed Solera Aged Bourbon 10th Anniversary
-    manufacturer: Jeptha Creed Distillery
+    distillery: Jeptha Creed Distillery
     type: bourbon
     origin: Kentucky, USA
     image: images/bottles/jeptha-creed-solera.png
@@ -132,7 +138,7 @@ bottles:
 
   - id: jeptha-creed-red-white-blue
     name: Jeptha Creed Red, White & Blue Bourbon
-    manufacturer: Jeptha Creed Distillery
+    distillery: Jeptha Creed Distillery
     type: bourbon
     origin: Kentucky, USA
     image: images/bottles/jeptha-creed-red-white-blue.png
@@ -141,7 +147,7 @@ bottles:
 
   - id: jeptha-creed-single-barrel
     name: Jeptha Creed Single Barrel Reserve
-    manufacturer: Jeptha Creed Distillery
+    distillery: Jeptha Creed Distillery
     type: bourbon
     origin: Kentucky, USA
     image: images/bottles/jeptha-creed-single-barrel.png
@@ -149,7 +155,7 @@ bottles:
 
   - id: makers-46
     name: Maker's Mark 46 French Oaked
-    manufacturer: Maker's Mark Distillery
+    distillery: "Maker's Mark Distillery"
     type: bourbon
     origin: Kentucky, USA
     image: images/bottles/makers-46.png
@@ -158,7 +164,7 @@ bottles:
 
   - id: makers-lost-recipe-03
     name: Maker's Mark The Lost Recipe Series Edition 03 (2026)
-    manufacturer: Maker's Mark Distillery
+    distillery: "Maker's Mark Distillery"
     type: bourbon
     origin: Kentucky, USA
     image: images/bottles/makers-lost-recipe-03.png
@@ -167,7 +173,7 @@ bottles:
 
   - id: old-fitzgerald-7-bib
     name: Old Fitzgerald 7 Year Bottled in Bond
-    manufacturer: Heaven Hill
+    distillery: Heaven Hill Distillery
     type: bourbon
     origin: Kentucky, USA
     image: images/bottles/old-fitzgerald-7-bib.png
@@ -177,7 +183,7 @@ bottles:
 
   - id: old-grand-dad-114
     name: Old Grand-Dad 114 Bourbon
-    manufacturer: James B. Beam Distilling Co.
+    distillery: James B. Beam Distillery
     type: bourbon
     origin: Kentucky, USA
     image: images/bottles/old-grand-dad-114.png
@@ -186,7 +192,7 @@ bottles:
 
   - id: weller-antique-107-barrel-select
     name: Weller Antique 107 (Sazerac Barrel Select)
-    manufacturer: Buffalo Trace Distillery
+    distillery: Buffalo Trace Distillery
     type: bourbon
     origin: Kentucky, USA
     image: images/bottles/weller-antique-107-barrel-select.png
@@ -195,7 +201,7 @@ bottles:
 
   - id: wild-turkey-101
     name: Wild Turkey 101 Kentucky Straight Bourbon
-    manufacturer: Wild Turkey Distillery
+    distillery: Wild Turkey Distillery
     type: bourbon
     origin: Kentucky, USA
     image: images/bottles/wild-turkey-101.png
@@ -204,7 +210,7 @@ bottles:
 
   - id: woodford-triple-pot-still-bib
     name: Woodford Reserve Distillery Series Triple Pot Still Bottled in Bond
-    manufacturer: Woodford Reserve Distillery
+    distillery: Woodford Reserve Distillery
     type: bourbon
     origin: Kentucky, USA
     image: images/bottles/woodford-triple-pot-still-bib.png
@@ -214,16 +220,16 @@ bottles:
   # ---- rye ----
   - id: bulleit-rye
     name: Bulleit Rye
-    manufacturer: Diageo
+    distillery: Bulleit Distilling Co.
     type: rye_whiskey
-    origin: Indiana (bottled in Kentucky), USA
+    origin: Kentucky, USA
     image: images/bottles/bulleit-rye.png
     links:
       Distiller: https://distiller.com/spirits/bulleit-rye
 
   - id: michters-us1-rye
     name: Michter's US*1 Kentucky Straight Rye
-    manufacturer: Michter's Distillery
+    distillery: "Michter's Shively Distillery"
     type: rye_whiskey
     origin: Kentucky, USA
     image: images/bottles/michters-us1-rye.png
@@ -232,7 +238,7 @@ bottles:
 
   - id: sazerac-rye
     name: Sazerac Rye
-    manufacturer: Buffalo Trace Distillery
+    distillery: Buffalo Trace Distillery
     type: rye_whiskey
     origin: Kentucky, USA
     image: images/bottles/sazerac-rye.png
@@ -241,7 +247,7 @@ bottles:
 
   - id: woodford-double-oaked-rye
     name: Woodford Reserve Double Oaked Rye
-    manufacturer: Woodford Reserve Distillery
+    distillery: Woodford Reserve Distillery
     type: rye_whiskey
     origin: Kentucky, USA
     image: images/bottles/woodford-double-oaked-rye.png
@@ -251,7 +257,7 @@ bottles:
   # ---- other American whiskey ----
   - id: jack-daniel-toasted-barrel
     name: Jack Daniel's Heritage Toasted Barrel
-    manufacturer: Jack Daniel Distillery
+    distillery: Jack Daniel Distillery
     type: tennessee_whiskey
     origin: Tennessee, USA
     image: images/bottles/jack-daniel-toasted-barrel.png
@@ -260,7 +266,7 @@ bottles:
 
   - id: three-floyds-dark-lord
     name: Three Floyds Dark Lord
-    manufacturer: Three Floyds Distilling
+    distillery: Three Floyds Distilling
     type: dark_lord_whiskey
     origin: Indiana, USA
     image: images/bottles/three-floyds-dark-lord.png
@@ -270,7 +276,7 @@ bottles:
 
   - id: bardstown-lochs-of-jura
     name: Bardstown Bourbon Co. Lochs of Jura Barrel Finish
-    manufacturer: Bardstown Bourbon Company
+    distillery: Bardstown Bourbon Company
     type: american_whiskey
     origin: Kentucky, USA
     image: images/bottles/bardstown-lochs-of-jura.png
@@ -281,7 +287,7 @@ bottles:
   # ---- Scotch ----
   - id: glengoyne-white-oak
     name: Glengoyne White Oak
-    manufacturer: Glengoyne Distillery
+    distillery: Glengoyne Distillery
     type: single_malt_scotch
     origin: Highland, Scotland
     image: images/bottles/glengoyne-white-oak.png
@@ -290,7 +296,7 @@ bottles:
 
   - id: highland-park-12
     name: Highland Park 12 Year Viking Honour
-    manufacturer: Highland Park Distillery
+    distillery: Highland Park Distillery
     type: single_malt_scotch
     origin: Islands, Scotland
     image: images/bottles/highland-park-12.png
@@ -299,7 +305,7 @@ bottles:
 
   - id: tamdhu-12
     name: Tamdhu 12 Year
-    manufacturer: Tamdhu Distillery
+    distillery: Tamdhu Distillery
     type: single_malt_scotch
     origin: Speyside, Scotland
     image: images/bottles/tamdhu-12.png
@@ -308,7 +314,7 @@ bottles:
 
   - id: laphroaig-10
     name: Laphroaig 10 Year
-    manufacturer: Laphroaig Distillery
+    distillery: Laphroaig Distillery
     type: islay_scotch
     origin: Islay, Scotland
     image: images/bottles/laphroaig-10.png
@@ -317,7 +323,7 @@ bottles:
 
   - id: johnnie-walker-green-15
     name: Johnnie Walker Green Label 15 Year
-    manufacturer: Diageo
+    distillery: Johnnie Walker
     type: blended_malt_scotch
     origin: Scotland
     image: images/bottles/johnnie-walker-green-15.png
@@ -326,7 +332,7 @@ bottles:
 
   - id: monkey-shoulder
     name: Monkey Shoulder Blended Malt
-    manufacturer: William Grant & Sons
+    distillery: William Grant & Sons
     type: blended_malt_scotch
     origin: Speyside, Scotland
     image: images/bottles/monkey-shoulder.png
@@ -335,7 +341,7 @@ bottles:
 
   - id: johnnie-walker-black
     name: Johnnie Walker Black Label
-    manufacturer: Diageo
+    distillery: Johnnie Walker
     type: blended_scotch
     origin: Scotland
     image: images/bottles/johnnie-walker-black.png
@@ -344,7 +350,7 @@ bottles:
 
   - id: johnnie-walker-double-black
     name: Johnnie Walker Double Black
-    manufacturer: Diageo
+    distillery: Johnnie Walker
     type: blended_scotch
     origin: Scotland
     image: images/bottles/johnnie-walker-double-black.png
@@ -353,7 +359,7 @@ bottles:
 
   - id: johnnie-walker-red
     name: Johnnie Walker Red Label
-    manufacturer: Diageo
+    distillery: Johnnie Walker
     type: blended_scotch
     origin: Scotland
     image: images/bottles/johnnie-walker-red.png
@@ -363,7 +369,7 @@ bottles:
   # ---- other whisk(e)y ----
   - id: bushmills-12-tequila-cask
     name: Bushmills Private Reserve 2010 12 Year Tequila Cask Finish
-    manufacturer: Old Bushmills Distillery
+    distillery: Old Bushmills Distillery
     type: irish_whiskey
     origin: Ireland
     image: images/bottles/bushmills-12-tequila-cask.png
@@ -373,26 +379,34 @@ bottles:
 
   - id: suntory-toki
     name: Suntory Toki
-    manufacturer: Suntory
+    distillery: Suntory
     type: japanese_whisky
     origin: Japan
     image: images/bottles/suntory-toki.png
     links:
       Distiller: https://distiller.com/spirits/suntory-whisky-toki
 
-  # ---- gin, brandy, absinthe ----
+  # ---- gin, rum, brandy, absinthe ----
   - id: bombay-sapphire
     name: Bombay Sapphire Gin
-    manufacturer: Bacardi
+    distillery: Laverstoke Mill
     type: london_dry_gin
     origin: England
     image: images/bottles/bombay-sapphire.png
     links:
       Distiller: https://distiller.com/spirits/bombay-sapphire-gin-47
 
+  - id: bacardi-gold
+    name: Bacardi Gold
+    distillery: Bacardi Distillery, Cataño
+    type: aged_rum
+    abv: 40
+    origin: Puerto Rico
+    image: images/bottles/bacardi-gold.png
+
   - id: hennessy-vsop
     name: Hennessy VSOP Cognac
-    manufacturer: Hennessy
+    distillery: Hennessy
     type: cognac
     origin: Cognac, France
     image: images/bottles/hennessy-vsop.png
@@ -401,7 +415,7 @@ bottles:
 
   - id: pernod-absinthe
     name: Pernod Absinthe
-    manufacturer: Pernod Ricard
+    distillery: Pernod Distillery, Thuir
     type: absinthe
     origin: France
     image: images/bottles/pernod-absinthe.png
@@ -411,7 +425,7 @@ bottles:
   # ---- liqueurs & aperitivi ----
   - id: cointreau
     name: Cointreau
-    manufacturer: Rémy Cointreau
+    distillery: Carré Cointreau Distillery
     type: orange_liqueur
     origin: France
     image: images/bottles/cointreau.png
@@ -420,7 +434,7 @@ bottles:
 
   - id: drambuie
     name: Drambuie
-    manufacturer: William Grant & Sons
+    distillery: Drambuie Liqueur Company
     type: drambuie
     origin: Scotland
     image: images/bottles/drambuie.png
@@ -429,7 +443,7 @@ bottles:
 
   - id: st-germain
     name: St-Germain
-    manufacturer: Bacardi
+    distillery: St-Germain
     type: elderflower_liqueur
     origin: France
     image: images/bottles/st-germain.png
@@ -441,7 +455,7 @@ bottles:
 
   - id: aperol
     name: Aperol
-    manufacturer: Campari Group
+    distillery: Aperol
     type: aperol
     origin: Italy
     image: images/bottles/aperol.png
@@ -450,7 +464,7 @@ bottles:
 
   - id: campari
     name: Campari
-    manufacturer: Campari Group
+    distillery: Campari
     type: campari
     origin: Lombardy, Italy
     image: images/bottles/campari.png
@@ -460,7 +474,7 @@ bottles:
   # ---- vermouth ----
   - id: gallo-dry-vermouth
     name: Gallo Dry Vermouth
-    manufacturer: E. & J. Gallo Winery
+    distillery: E. & J. Gallo Winery
     type: dry_vermouth
     origin: California, USA
     image: images/bottles/gallo-dry-vermouth.png
@@ -468,7 +482,7 @@ bottles:
 
   - id: gallo-sweet-vermouth
     name: Gallo Sweet Vermouth
-    manufacturer: E. & J. Gallo Winery
+    distillery: E. & J. Gallo Winery
     type: sweet_vermouth
     origin: California, USA
     image: images/bottles/gallo-sweet-vermouth.png
@@ -477,28 +491,28 @@ bottles:
   # ---- bitters ----
   - id: angostura
     name: Angostura Aromatic Bitters
-    manufacturer: House of Angostura
+    distillery: House of Angostura
     type: angostura_bitters
     origin: Trinidad and Tobago
     image: images/bottles/angostura.png
 
   - id: peychauds
     name: Peychaud's Bitters
-    manufacturer: Sazerac Company
+    distillery: Sazerac Company
     type: peychauds_bitters
     origin: Louisiana, USA
     image: images/bottles/peychauds.png
 
   - id: orange-bitters
     name: Angostura Orange Bitters
-    manufacturer: House of Angostura
+    distillery: House of Angostura
     type: orange_bitters
     origin: Trinidad and Tobago
     image: images/bottles/orange-bitters.png
 
   - id: black-walnut-bitters
     name: Fee Brothers Black Walnut Bitters
-    manufacturer: Fee Brothers
+    distillery: Fee Brothers
     type: black_walnut_bitters
     origin: New York, USA
     image: images/bottles/black-walnut-bitters.png

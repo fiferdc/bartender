@@ -92,7 +92,7 @@ To add an ingredient, add a line here, then use its id.
 ```yaml
   - id: sazerac-rye                 # unique slug that recipes use in "bottle:"
     name: Sazerac Rye
-    manufacturer: Buffalo Trace Distillery
+    distillery: Buffalo Trace Distillery   # where it's made, not the parent company
     type: rye_whiskey               # an ingredient id
     abv: 45
     origin: Kentucky, USA

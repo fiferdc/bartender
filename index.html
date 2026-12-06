@@ -5,7 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#15110e">
   <title>Bartender</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍸</text></svg>">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="images/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Smythe&display=swap" rel="stylesheet">
@@ -17,7 +19,10 @@
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="#/cocktails">Bartender</a>
+    <a class="brand" href="#/cocktails">
+      <svg class="brand-glass" viewBox="11 5.4 42 48.2" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><g stroke-width="3.5"><ellipse cx="32" cy="12" rx="18.5" ry="4.63"/><path d="M13.5 12 L15.6 28.55 C15.6 30.32 16.91 30.64 16.91 31.77 L19.11 48.78 L20.09 50.01 L27.07 51.75 L36.93 51.75 L43.91 50.01 L44.89 48.78 L47.09 31.77 C47.09 30.64 48.4 30.32 48.4 28.55 L50.5 12"/><path d="M18.46 43.72 L19.49 45.02 L26.82 46.85 L37.18 46.85 L44.51 45.02 L45.54 43.72"/></g><path stroke-width="2.3" d="M18.19 34.3 L19.49 45.02 M26.28 36.32 L26.82 46.85 M37.72 36.32 L37.18 46.85 M45.81 34.3 L44.51 45.02 M18.19 34.3 C18.19 30.7 26.28 30.7 26.28 36.32 M26.28 36.32 C26.28 32.72 37.72 32.72 37.72 36.32 M37.72 36.32 C37.72 30.7 45.81 30.7 45.81 34.3 M18.19 34.3 Q16.59 31.07 16.91 31.77 M45.81 34.3 Q47.41 31.07 47.09 31.77"/></g></svg>
+      <span>BARTENDER</span>
+    </a>
   </header>
   <nav class="tabs" aria-label="Views">
       <a href="#/cocktails" data-tab="cocktails">
@@ -31,5 +36,6 @@
     </nav>
   <div id="problems"></div>
   <main id="app"><p class="loading">Loading…</p></main>
+  <div id="modal-root"></div>
 </body>
 </html>

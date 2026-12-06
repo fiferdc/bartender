@@ -226,7 +226,7 @@ while ($i -lt $bar.Count) {
         if ($at -ge 0) {
             if ($block[$at] -ne $want) { $block[$at] = $want; $linked++ }
         } else {
-            $after = 0; for ($j = 0; $j -lt $block.Count; $j++) { if ($block[$j] -match '^    (name|manufacturer|type|abv|origin|upc):') { $after = $j } }
+            $after = 0; for ($j = 0; $j -lt $block.Count; $j++) { if ($block[$j] -match '^    (name|distillery|type|abv|origin|upc):') { $after = $j } }
             $block.Insert($after + 1, $want); $linked++
         }
     }

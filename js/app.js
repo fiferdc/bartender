@@ -554,7 +554,7 @@ function bottleCard(b) {
       <div class="card-body">
         <span class="pill">${esc(itemName(genericType(b.type)))}</span>
         <h3>${esc(b.name)}</h3>
-        <p class="muted small">${b.manufacturer ? esc(b.manufacturer) : '&nbsp;'}</p>
+        <p class="muted small">${b.distillery ? esc(b.distillery) : '&nbsp;'}</p>
         <p class="small subtle">${plural(n, 'cocktail')}</p>
       </div>
     </a>`;
@@ -604,7 +604,7 @@ function renderBarList() {
   const draw = () => {
     const tokens = norm(ui.barQuery).split(/\s+/).filter(Boolean);
     const shown = state.bottles.filter((b) => {
-      const hay = norm([b.name, b.manufacturer, b.origin, b.notes, ...lineage(b.type).map(itemName)].join(' '));
+      const hay = norm([b.name, b.distillery, b.origin, b.notes, ...lineage(b.type).map(itemName)].join(' '));
       return tokens.every((t) => hay.includes(t));
     });
     if (!shown.length) {
@@ -656,7 +656,7 @@ function ratingLinks(b) {
   if (lineage(b.type).includes('whiskey')) links.push({ label: 'Find on Whiskybase', url: siteSearch('whiskybase.com') });
   links.push({
     label: 'Search reviews',
-    url: `https://www.google.com/search?q=${encodeURIComponent(`${b.manufacturer || ''} ${b.name} review`.trim())}`,
+    url: `https://www.google.com/search?q=${encodeURIComponent(`${b.name} review`)}`,
   });
   return links;
 }
@@ -668,7 +668,8 @@ function renderBottle(id) {
   const facts = [
     ['Type', cap(itemName(genericType(b.type)))],
     ['Category', state.kinds[kindOf(b.type)]?.name],
-    ['Manufacturer', b.manufacturer],
+    // Spirits are made at a distillery; liqueurs, vermouth and bitters by a producer.
+    [kindOf(b.type) === 'spirit' ? 'Distillery' : 'Producer', b.distillery],
     ['ABV', b.abv != null ? `${b.abv}%` : null],
     ['Origin', b.origin],
     ['UPC', b.upc],
@@ -912,30 +913,63 @@ function ingLine(i) {
   return `<li>${main}${alts}${LINE_SUFFIX[i.application] || ''}${opt}${rec}</li>`;
 }
 
-/** Full-screen recipe card: name, ingredients, instructions. Garnish is covered by the last instruction. */
+const modalRoot = document.getElementById('modal-root');
+function closeModal() {
+  modalRoot.innerHTML = '';
+}
+
+/**
+ * Recipe card shown as a modal over the cocktail list: name, ingredients, instructions.
+ * Garnish is covered by the last instruction.
+ */
 function renderCocktail(slug) {
   const c = state.bySlug.get(slug);
-  if (!c) return renderNotFound('#/cocktails', 'Cocktails', 'That cocktail doesn’t exist.');
-  app.innerHTML = `
-    <article class="sheet vintage">
+  if (!c) {
+    closeModal();
+    document.body.classList.remove('detail-open');
+    return renderNotFound('#/cocktails', 'Cocktails', 'That cocktail doesn’t exist.');
+  }
+  modalRoot.innerHTML = `
+    <div class="modal" id="modal">
+    <article class="sheet vintage" role="dialog" aria-modal="true" aria-labelledby="sheet-title" tabindex="-1">
       <a class="sheet-close" id="sheet-close" href="#/cocktails" aria-label="Close and go back to cocktails"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1l12 12M13 1L1 13" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/></svg></a>
       <div class="sheet-inner">
-        <h1 class="drink-name">${esc(c.name)}</h1>
+        <h1 class="drink-name" id="sheet-title">${esc(c.name)}</h1>
         ${c.custom ? `<p class="sheet-custom">Custom${c.basedOn ? ` · a riff on ${esc(c.basedOn)}` : ''}</p>` : ''}
         <h2 class="rc-head">Ingredients</h2>
         <ul class="sheet-ings">${c.ingredients.filter((i) => i.application !== 'garnish').map(ingLine).join('')}</ul>
         <h2 class="rc-head">Instructions</h2>
         <ol class="sheet-steps">${generateSteps(c).map((s) => `<li>${esc(s)}</li>`).join('')}</ol>
       </div>
-    </article>`;
+    </article>
+    </div>`;
 
-  // If we came from the list, step back in history so the list's scroll position is kept.
-  document.getElementById('sheet-close').addEventListener('click', (e) => {
-    if (prevRoute === 'cocktails/') {
+  // Closing returns to wherever you opened it from (the list, or a bottle's page) by stepping
+  // back in history, so Back doesn't reopen the card. Opened from a shared link: go to the list.
+  const closeBtn = document.getElementById('sheet-close');
+  closeBtn.addEventListener('click', (e) => {
+    if (prevRoute) {
       e.preventDefault();
       history.back();
     }
   });
+  // Clicking the dimmed area around the card closes it.
+  const modal = document.getElementById('modal');
+  // On wider screens the card starts level with the top of the cocktail grid (or just under the
+  // top bar, if you've scrolled the grid's top out of view). Phones ignore this: the card is full-screen.
+  const gridTop = document.getElementById('drink-list')?.getBoundingClientRect().top ?? 0;
+  // The header's bottom edge: the masthead, plus the menu row under it on desktop (on phones the
+  // tabs sit at the bottom of the screen and don't count).
+  const tabs = document.querySelector('.tabs')?.getBoundingClientRect();
+  const barBottom = Math.max(
+    document.querySelector('.topbar')?.getBoundingClientRect().bottom ?? 0,
+    tabs && tabs.top < window.innerHeight / 2 ? tabs.bottom : 0,
+  );
+  modal.style.setProperty('--modal-top', `${Math.round(Math.max(gridTop, barBottom + 16))}px`);
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) closeBtn.click();
+  });
+  modal.querySelector('.sheet').focus({ preventScroll: true });
 }
 
 /* ---------- routing ---------- */
@@ -968,16 +1002,25 @@ function route() {
   prevRoute = lastRoute;
 
   document.querySelectorAll('[data-tab]').forEach((a) => a.classList.toggle('active', a.dataset.tab === tab));
-  document.body.classList.toggle('detail-open', tab === 'cocktails' && !!id);
+  // A cocktail opens as a modal over the list, so the list stays put underneath it.
+  const modal = tab === 'cocktails' && !!id;
+  const listShowing = !!document.getElementById('drink-list');
+  document.body.classList.toggle('detail-open', modal);
+  if (!modal) closeModal();
 
   if (tab === 'bar') id ? renderBottle(id) : renderBarList();
-  else id ? renderCocktail(id) : renderCocktailList();
+  else {
+    if (!listShowing) renderCocktailList();
+    if (modal) renderCocktail(id);
+  }
 
-  if (key !== lastRoute) window.scrollTo(0, id ? 0 : scrollMemory.get(key) || 0);
+  // Opening or closing a cocktail leaves the list where it was; other moves restore the view's scroll.
+  const listStayed = tab === 'cocktails' && listShowing;
+  if (key !== lastRoute && !listStayed) window.scrollTo(0, id ? 0 : scrollMemory.get(key) || 0);
   lastRoute = key;
 }
 
-// Escape closes a full-screen recipe card.
+// Escape closes the recipe card.
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && document.body.classList.contains('detail-open')) document.getElementById('sheet-close')?.click();
 });

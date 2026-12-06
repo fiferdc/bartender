@@ -24,7 +24,10 @@
           "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
         },
         "name": { "type": "string", "minLength": 1 },
-        "manufacturer": { "type": "string" },
+        "distillery": {
+          "description": "Where the bottle is actually made (e.g. Buffalo Trace Distillery), not the parent company. Blends: the house that makes the blend (e.g. Johnnie Walker). Liqueurs, vermouth, bitters: the house that makes them.",
+          "type": "string"
+        },
         "type": {
           "description": "The generic ingredient this bottle is: an id from data/ingredients.yaml, e.g. rye_whiskey.",
           "type": "string",

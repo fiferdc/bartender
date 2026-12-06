@@ -20,7 +20,7 @@
 
   --radius: 12px;
   --tabbar-h: 60px;
-  --topbar-h: 52px;
+  --topbar-h: 68px;
   --topbar-total: calc(var(--topbar-h) + env(safe-area-inset-top));
   --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -60,7 +60,19 @@ code { background: var(--surface-2); padding: .1em .35em; border-radius: 4px; }
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--line);
 }
-.brand { font-family: var(--drink); font-size: 1.6rem; line-height: 1; text-decoration: none; }
+/* Masthead: the rocks glass and "Bartender" in gold, between fine gold rules like the recipe card's. */
+.brand {
+  display: flex; align-items: center; gap: .55rem;
+  font-family: var(--drink); font-size: 2.6rem; line-height: 1; letter-spacing: .06em;
+  color: var(--accent); text-decoration: none;
+  text-shadow: 0 1px 12px #e0a94a33;
+}
+.brand-glass { width: .8em; height: .8em; flex: none; margin-top: -.08em; }
+.topbar::before, .topbar::after {
+  content: ""; flex: 1; max-width: 7rem; height: 1px; margin: 0 1rem;
+  background: linear-gradient(to var(--rule-dir, left), #e0a94a99, transparent);
+}
+.topbar::after { --rule-dir: right; }
 
 /* Fixed bottom tab bar within thumb reach. */
 .tabs {
@@ -256,20 +268,27 @@ body:has(.filter-sheet[open]) { overflow: hidden; }
 .drink-card.unavailable:hover,
 .drink-card.unavailable:focus-visible { opacity: .75; }
 
-/* ---------- cocktail detail: full-screen recipe card ---------- */
-body.detail-open .topbar,
-body.detail-open .tabs,
-body.detail-open #problems { display: none; }
-body.detail-open main { max-width: none; padding: 0; }
+/* ---------- cocktail detail: recipe card ----------
+   Phones: a full-screen card. Wider screens: a card over the dimmed list (see the 600px query). */
+body.detail-open { overflow: hidden; } /* the list underneath doesn't scroll */
 
+/* Covers the screen and scrolls on its own if a recipe is taller than the screen. */
+.modal {
+  position: fixed; inset: 0; z-index: 50;
+  overflow-y: auto; overscroll-behavior: contain;
+  background: var(--bg);
+  animation: modal-fade .15s ease-out;
+}
+@keyframes modal-fade { from { opacity: 0; } }
 .sheet {
   min-height: 100vh; min-height: 100dvh;
   border: 0; border-radius: 0;
   padding: calc(3.25rem + env(safe-area-inset-top)) 1.6rem calc(2.5rem + env(safe-area-inset-bottom));
   font-family: var(--serif);
 }
+.sheet:focus { outline: none; }
 .sheet::after { inset: max(10px, env(safe-area-inset-top)) 10px max(10px, env(safe-area-inset-bottom)); }
-/* Dismiss button: a miniature of the card's vintage frame, with a fine-line ×. */
+/* Dismiss button: a fine-line ×, pinned to the corner while a long recipe scrolls. */
 .sheet-close {
   position: fixed; z-index: 5;
   top: calc(20px + env(safe-area-inset-top)); right: 20px;
@@ -282,7 +301,7 @@ body.detail-open main { max-width: none; padding: 0; }
 /* Keyboard users still get a focus ring; taps and clicks don't show it. */
 .sheet-close:focus-visible { outline: 1px solid var(--accent); outline-offset: -6px; border-radius: 4px; }
 .sheet-inner { max-width: 32rem; margin: 0 auto; }
-.sheet .drink-name { text-align: center; font-size: clamp(3rem, 15vw, 5rem); margin-bottom: .25rem; }
+.sheet .drink-name { text-align: center; font-size: clamp(2.6rem, 12vw, 4.2rem); margin-bottom: .25rem; }
 
 /* Small-caps label with rules either side: ── INGREDIENTS ── */
 .rc-head {
@@ -385,8 +404,19 @@ body.detail-open main { max-width: none; padding: 0; }
   .cards { grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); gap: .9rem; }
   .grid.bottles { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 1rem; }
   .facts { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
-  .sheet { padding-top: 4.5rem; }
-  .sheet::after { inset: 16px; }
+  /* A card over the dimmed list. Its top lines up with the top of the cocktail grid
+     (--modal-top, measured when it opens) so your eyes stay where they were. */
+  .modal {
+    padding: var(--modal-top, 6rem) 1.5rem 2.5rem;
+    background: #000b; backdrop-filter: blur(3px);
+  }
+  .sheet {
+    min-height: 0; margin: 0 auto; max-width: 34rem;
+    border: 1px solid var(--line); border-radius: 6px; box-shadow: 0 20px 60px #000c;
+    padding: 3.5rem 2.25rem 2.5rem;
+  }
+  .sheet::after { inset: 10px; }
+  .sheet-close { position: absolute; top: 12px; right: 12px; }
 }
 
 @media (min-width: 820px) {
@@ -395,7 +425,31 @@ body.detail-open main { max-width: none; padding: 0; }
   .bottle-img.large { width: 100%; }
   .toolbar .search, .searchbar { max-width: 560px; }
 
-  :root { --topbar-h: 60px; }
+  :root { --topbar-h: 88px; }
+  .brand { font-size: 3.4rem; }
+  .topbar::before, .topbar::after { max-width: 12rem; margin: 0 1.5rem; }
+  .topbar { border-bottom: 0; }
+
+  /* Desktop: the bottom tab bar becomes a menu row pinned under the masthead,
+     with small-caps gold links and an underline on the current view. */
+  .tabs {
+    position: sticky; top: var(--topbar-total); bottom: auto;
+    display: flex; justify-content: center; gap: 2.5rem;
+    height: 46px; padding: 0;
+    border-top: 0; border-bottom: 1px solid var(--line);
+  }
+  .tabs a {
+    flex-direction: row; gap: .5rem; position: relative;
+    font-size: .85rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase;
+    color: var(--muted); transition: color .15s ease;
+  }
+  .tabs svg { width: 18px; height: 18px; }
+  .tabs a:hover { color: var(--text); }
+  .tabs a.active { color: var(--accent); }
+  .tabs a.active::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px;
+    background: var(--accent); border-radius: 2px 2px 0 0;
+  }
+  main { padding-bottom: 2.5rem; }
   main { padding-top: 1.5rem; }
-  .sheet-close { top: 30px; right: 30px; }
 }
