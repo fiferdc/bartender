@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=../../schemas/cocktail.schema.json
+name: Kentucky Mule
+description: A Moscow Mule made with bourbon.
+family: highball
+method: build
+glass: mug
+ice: cubes
+tags: [refreshing]
+ingredients:
+  - item: bourbon
+    amount: 2 oz
+  - item: lime_juice
+    amount: 1/2 oz
+    prep: fresh
+  - item: ginger_beer
+    application: top
+  - item: mint
+    application: garnish
+    amount: 1 sprig

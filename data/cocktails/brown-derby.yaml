@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=../../schemas/cocktail.schema.json
+name: Brown Derby
+description: Bourbon, grapefruit and honey.
+family: sour
+method: shake
+glass: coupe
+tags: [classic]
+ingredients:
+  - item: bourbon
+    amount: 1 1/2 oz
+  - item: grapefruit_juice
+    amount: 1 oz
+    prep: fresh
+  - item: honey_syrup
+    amount: 1/2 oz
+  - item: grapefruit_peel
+    application: garnish
+    prep: expressed over the drink
+notes: Named after the Brown Derby restaurant in 1930s Los Angeles.

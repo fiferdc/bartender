@@ -97,6 +97,7 @@ items:
   creme_de_cacao:      { name: crème de cacao, kind: liqueur }
   creme_de_menthe:     { name: crème de menthe, kind: liqueur }
   creme_de_violette:   { name: crème de violette, kind: liqueur }
+  sloe_gin:            { name: sloe gin, kind: liqueur, examples: [Plymouth Sloe Gin] }
   falernum:            { name: falernum, kind: liqueur, role: sweet, examples: [John D. Taylor's Velvet Falernum] }
   allspice_dram:       { name: allspice dram, kind: liqueur, role: aromatic }
   green_chartreuse:    { name: green Chartreuse, kind: liqueur, proprietary: true }
@@ -110,6 +111,7 @@ items:
   aperol:           { name: Aperol, kind: amaro, parent: light_aperitivo, proprietary: true }
   campari:          { name: Campari, kind: amaro, parent: bitter_aperitivo, proprietary: true }
   gentian_liqueur:  { name: gentian liqueur, kind: amaro, examples: [Suze, Salers] }
+  amer_picon:       { name: Amer Picon, kind: amaro, examples: [Amer Picon, Bigallet China-China] }
   amaro:            { name: amaro, kind: amaro }
   fernet:           { name: fernet, kind: amaro, parent: amaro, examples: [Fernet-Branca] }
   amaro_nonino:     { name: Amaro Nonino, kind: amaro, parent: amaro, proprietary: true }
@@ -190,6 +192,7 @@ items:
   milk:      { name: milk, kind: dairy_egg, role: lengthener }
   egg_white: { name: egg white, kind: dairy_egg }
   whole_egg: { name: whole egg, kind: dairy_egg }
+  butter:    { name: butter, kind: dairy_egg }
 
   # ---- produce & garnish ----
   mint:            { name: mint, kind: produce }
@@ -206,6 +209,7 @@ items:
   olive:           { name: olive, kind: produce }
   cocktail_onion:  { name: cocktail onion, kind: produce }
   candied_ginger:  { name: candied ginger, kind: produce }
+  coffee_beans:    { name: coffee beans, kind: produce }
   nutmeg:          { name: nutmeg, kind: produce }
   cinnamon_stick:  { name: cinnamon stick, kind: produce }
   salt:            { name: salt, kind: produce }

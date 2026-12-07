@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../../schemas/cocktail.schema.json
+name: Between the Sheets
+description: A Sidecar with the Cognac split with rum.
+family: sour
+method: shake
+glass: coupe
+tags: [classic]
+ingredients:
+  - item: cognac
+    amount: 1 oz
+    bottle: hennessy-vsop
+  - item: white_rum
+    amount: 1 oz
+    alternatives: [aged_rum]
+  - item: orange_liqueur
+    amount: 1 oz
+    bottle: cointreau
+  - item: lemon_juice
+    amount: 1/2 oz
+    prep: fresh
+  - item: lemon_peel
+    application: garnish
+    prep: expressed over the drink

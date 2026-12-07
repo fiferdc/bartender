@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../../schemas/cocktail.schema.json
+name: John Collins
+description: A Tom Collins made with bourbon.
+family: fizz_collins
+method: shake
+glass: collins
+ice: cubes
+tags: [classic, refreshing]
+ingredients:
+  - item: bourbon
+    amount: 2 oz
+  - item: lemon_juice
+    amount: 1 oz
+    prep: fresh
+  - item: simple_syrup
+    amount: 3/4 oz
+  - item: soda_water
+    application: top
+  - item: lemon
+    application: garnish
+    amount: 1 wheel
+  - item: cocktail_cherry
+    application: garnish
+    optional: true

@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../../schemas/cocktail.schema.json
+name: Sidecar
+description: Cognac, orange liqueur and lemon, with a sugared rim.
+family: sour
+method: shake
+glass: coupe
+tags: [classic]
+ingredients:
+  - item: granulated_sugar
+    application: rim
+    prep: on half the rim
+    optional: true
+  - item: cognac
+    amount: 2 oz
+    bottle: hennessy-vsop
+  - item: orange_liqueur
+    amount: 3/4 oz
+    bottle: cointreau
+  - item: lemon_juice
+    amount: 3/4 oz
+    prep: fresh
+  - item: orange_peel
+    application: garnish
+    prep: expressed over the drink
+    optional: true

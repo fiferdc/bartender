@@ -5,11 +5,13 @@
 #   https://distiller.com/profile/david-fifer/lists/collection
 #
 # Required:  id (unique slug that recipes refer to with "bottle:"), name, type
-# Optional:  distillery, abv, origin, upc, image, notes, links
+# Optional:  short, distillery, abv, origin, upc, image, notes, links
 #
 # distillery is where the bottle is actually made (Buffalo Trace Distillery), not the parent
 # company that owns the brand (Sazerac, Diageo). For blends, the house that makes the blend (Johnnie Walker);
 # for liqueurs, vermouth and bitters, the house that makes them.
+#
+# short is the name without the category (Sazerac for Sazerac Rye), used on the Essentials tab.
 #
 # type is the generic ingredient id from data/ingredients.yaml, e.g. rye_whiskey.
 # image is a photo path, e.g. images/bottles/sazerac-rye.jpg (leave it out to get a placeholder).
@@ -73,6 +75,7 @@ bottles:
 
   - id: buffalo-trace
     name: Buffalo Trace Kentucky Straight Bourbon
+    short: Buffalo Trace
     distillery: Buffalo Trace Distillery
     type: bourbon
     abv: 45
@@ -183,6 +186,7 @@ bottles:
 
   - id: old-grand-dad-114
     name: Old Grand-Dad 114 Bourbon
+    short: Old Grand-Dad 114
     distillery: James B. Beam Distillery
     type: bourbon
     origin: Kentucky, USA
@@ -201,6 +205,7 @@ bottles:
 
   - id: wild-turkey-101
     name: Wild Turkey 101 Kentucky Straight Bourbon
+    short: Wild Turkey 101
     distillery: Wild Turkey Distillery
     type: bourbon
     origin: Kentucky, USA
@@ -220,6 +225,7 @@ bottles:
   # ---- rye ----
   - id: bulleit-rye
     name: Bulleit Rye
+    short: Bulleit
     distillery: Bulleit Distilling Co.
     type: rye_whiskey
     origin: Kentucky, USA
@@ -229,6 +235,7 @@ bottles:
 
   - id: michters-us1-rye
     name: Michter's US*1 Kentucky Straight Rye
+    short: "Michter's US*1"
     distillery: "Michter's Shively Distillery"
     type: rye_whiskey
     origin: Kentucky, USA
@@ -238,6 +245,7 @@ bottles:
 
   - id: sazerac-rye
     name: Sazerac Rye
+    short: Sazerac
     distillery: Buffalo Trace Distillery
     type: rye_whiskey
     origin: Kentucky, USA
@@ -247,6 +255,7 @@ bottles:
 
   - id: woodford-double-oaked-rye
     name: Woodford Reserve Double Oaked Rye
+    short: Woodford Reserve Double Oaked
     distillery: Woodford Reserve Distillery
     type: rye_whiskey
     origin: Kentucky, USA
@@ -314,6 +323,7 @@ bottles:
 
   - id: laphroaig-10
     name: Laphroaig 10 Year
+    short: Laphroaig 10
     distillery: Laphroaig Distillery
     type: islay_scotch
     origin: Islay, Scotland
@@ -332,6 +342,7 @@ bottles:
 
   - id: monkey-shoulder
     name: Monkey Shoulder Blended Malt
+    short: Monkey Shoulder
     distillery: William Grant & Sons
     type: blended_malt_scotch
     origin: Speyside, Scotland
@@ -341,6 +352,7 @@ bottles:
 
   - id: johnnie-walker-black
     name: Johnnie Walker Black Label
+    short: Johnnie Walker Black Label
     distillery: Johnnie Walker
     type: blended_scotch
     origin: Scotland
@@ -389,6 +401,7 @@ bottles:
   # ---- gin, vodka, rum, brandy, absinthe ----
   - id: bombay-sapphire
     name: Bombay Sapphire Gin
+    short: Bombay Sapphire
     distillery: Laverstoke Mill
     type: london_dry_gin
     origin: England
@@ -406,13 +419,16 @@ bottles:
 
   - id: smirnoff-no-21
     name: Smirnoff No. 21 Vodka
+    short: Smirnoff No. 21
     distillery: Smirnoff
     type: vodka
     abv: 40
     origin: USA
+    image: images/bottles/smirnoff-no-21.png
 
   - id: hennessy-vsop
     name: Hennessy VSOP Cognac
+    short: Hennessy VSOP
     distillery: Hennessy
     type: cognac
     origin: Cognac, France
@@ -422,6 +438,7 @@ bottles:
 
   - id: pernod-absinthe
     name: Pernod Absinthe
+    short: Pernod
     distillery: Pernod Distillery, Thuir
     type: absinthe
     origin: France
@@ -457,8 +474,31 @@ bottles:
 
   - id: di-amore-amaretto
     name: Di Amore Amaretto
+    short: Di Amore
     type: amaretto
     image: images/bottles/di-amore-amaretto.png
+
+  - id: benedictine-dom
+    name: Bénédictine D.O.M.
+    distillery: Palais Bénédictine
+    type: benedictine
+    origin: Fécamp, France
+    image: images/bottles/benedictine-dom.png
+
+  - id: mr-black-cold-brew
+    name: Mr Black Cold Brew Coffee Liqueur
+    short: Mr Black
+    distillery: Mr Black Spirits
+    type: coffee_liqueur
+    origin: New South Wales, Australia
+    image: images/bottles/mr-black-cold-brew.png
+
+  - id: plymouth-sloe-gin
+    name: Plymouth Sloe Gin
+    distillery: Black Friars Distillery
+    type: sloe_gin
+    origin: Plymouth, England
+    image: images/bottles/plymouth-sloe-gin.png
 
   - id: aperol
     name: Aperol
@@ -481,6 +521,7 @@ bottles:
   # ---- vermouth ----
   - id: gallo-dry-vermouth
     name: Gallo Dry Vermouth
+    short: Gallo
     distillery: E. & J. Gallo Winery
     type: dry_vermouth
     origin: California, USA
@@ -489,6 +530,7 @@ bottles:
 
   - id: gallo-sweet-vermouth
     name: Gallo Sweet Vermouth
+    short: Gallo
     distillery: E. & J. Gallo Winery
     type: sweet_vermouth
     origin: California, USA
@@ -498,6 +540,7 @@ bottles:
   # ---- bitters ----
   - id: angostura
     name: Angostura Aromatic Bitters
+    short: Angostura
     distillery: House of Angostura
     type: angostura_bitters
     origin: Trinidad and Tobago
@@ -505,6 +548,7 @@ bottles:
 
   - id: peychauds
     name: Peychaud's Bitters
+    short: "Peychaud's"
     distillery: Sazerac Company
     type: peychauds_bitters
     origin: Louisiana, USA
@@ -512,6 +556,7 @@ bottles:
 
   - id: orange-bitters
     name: Angostura Orange Bitters
+    short: Angostura
     distillery: House of Angostura
     type: orange_bitters
     origin: Trinidad and Tobago

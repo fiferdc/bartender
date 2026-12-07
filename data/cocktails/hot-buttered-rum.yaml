@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../../schemas/cocktail.schema.json
+name: Hot Buttered Rum
+description: Aged rum, butter, brown sugar and spice in hot water.
+family: toddy
+method: heat
+glass: mug
+tags: [classic, hot, winter]
+ingredients:
+  - item: aged_rum
+    amount: 2 oz
+    bottle: bacardi-gold
+  - item: butter
+    amount: 2 tsp
+    prep: soft
+  - item: demerara_syrup
+    amount: 1/2 oz
+  - item: water
+    amount: 4 oz
+    prep: just off the boil
+  - item: nutmeg
+    application: garnish
+    prep: freshly grated
+  - item: cinnamon_stick
+    application: garnish
+    amount: 1
+    optional: true
+technique: |
+  For a crowd, beat softened butter with brown sugar, cinnamon, nutmeg and clove into a batter and keep it in the fridge; use a heaped tablespoon per drink.

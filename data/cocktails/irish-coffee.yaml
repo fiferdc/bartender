@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../../schemas/cocktail.schema.json
+name: Irish Coffee
+description: Irish whiskey and sweetened hot coffee under a collar of cold cream.
+family: toddy
+method: heat
+glass: mug
+tags: [classic, hot, coffee]
+ingredients:
+  - item: irish_whiskey
+    amount: 1 1/2 oz
+  - item: demerara_syrup
+    amount: 1/2 oz
+  - item: coffee
+    amount: 4 oz
+    prep: hot, freshly brewed
+  - item: cream
+    application: float
+    amount: 1 oz
+    prep: lightly whipped, still pourable
+technique: |
+  Warm the glass first. Whip the cream just until it thickens; it should pour, and float in a layer. Don't stir: drink the coffee through the cream.
+notes: |
+  Created by Joe Sheridan at Foynes airport in Ireland in the 1940s, and made famous by the Buena Vista in San Francisco.

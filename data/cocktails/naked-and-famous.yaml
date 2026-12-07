@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=../../schemas/cocktail.schema.json
+name: Naked and Famous
+description: Equal parts mezcal, yellow Chartreuse, Aperol and lime.
+family: sour
+method: shake
+glass: coupe
+tags: [modern classic]
+ingredients:
+  - item: mezcal
+    amount: 3/4 oz
+  - item: yellow_chartreuse
+    amount: 3/4 oz
+  - item: aperol
+    amount: 3/4 oz
+    bottle: aperol
+  - item: lime_juice
+    amount: 3/4 oz
+    prep: fresh
+source: Joaquín Simó, Death & Co, New York, 2011

@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../../schemas/cocktail.schema.json
+name: Mojito
+description: White rum, lime, mint and sugar over crushed ice, topped with soda.
+family: julep_smash
+method: build
+glass: highball
+ice: crushed
+tags: [classic, refreshing]
+ingredients:
+  - item: mint
+    application: muddle
+    amount: 8 leaves
+    prep: pressed gently, not shredded
+  - item: simple_syrup
+    application: muddle
+    amount: 3/4 oz
+  - item: white_rum
+    amount: 2 oz
+  - item: lime_juice
+    amount: 3/4 oz
+    prep: fresh
+  - item: soda_water
+    application: top
+  - item: mint
+    application: garnish
+    amount: 1 sprig
+technique: |
+  Muddle the mint gently with the syrup: you want to bruise it, not tear it, or it turns bitter. Stir after adding the ice to bring the mint up.

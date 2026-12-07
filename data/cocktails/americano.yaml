@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../../schemas/cocktail.schema.json
+name: Americano
+description: "Campari and sweet vermouth lengthened with soda: the Negroni's ancestor."
+family: highball
+method: build
+glass: highball
+ice: cubes
+tags: [classic, bitter, low-abv]
+ingredients:
+  - item: campari
+    amount: 1 1/2 oz
+    bottle: campari
+  - item: sweet_vermouth
+    amount: 1 1/2 oz
+  - item: soda_water
+    application: top
+  - item: orange
+    application: garnish
+    amount: 1 slice
+notes: |
+  Named for the American visitors to Italy who drank it in the early 1900s. Add gin instead of soda and it becomes a Negroni.

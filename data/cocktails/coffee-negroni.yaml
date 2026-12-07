@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../../schemas/cocktail.schema.json
+name: Coffee Negroni
+description: A Negroni with coffee liqueur taking half the vermouth's share.
+family: martini_manhattan
+method: stir
+glass: rocks
+ice: large_cube
+tags: [modern, bitter, coffee]
+ingredients:
+  - item: london_dry_gin
+    amount: 1 oz
+  - item: campari
+    amount: 1 oz
+    bottle: campari
+  - item: sweet_vermouth
+    amount: 1/2 oz
+  - item: coffee_liqueur
+    amount: 1/2 oz
+    bottle: mr-black-cold-brew
+  - item: orange_peel
+    application: garnish
+    prep: expressed over the drink
+notes: Another version infuses the Campari with coffee beans for a day instead of using a liqueur.

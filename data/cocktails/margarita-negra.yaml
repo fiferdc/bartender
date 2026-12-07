@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../../schemas/cocktail.schema.json
+name: Margarita Negra
+description: A Margarita with Mr Black in place of orange liqueur, over ice with a salt rim.
+family: sour
+method: shake
+glass: rocks
+ice: cubes
+tags: [modern, coffee]
+ingredients:
+  - item: salt
+    application: rim
+  - item: tequila
+    amount: 1 oz
+    alternatives: [mezcal]
+  - item: coffee_liqueur
+    amount: 1 oz
+    bottle: mr-black-cold-brew
+  - item: lime_juice
+    amount: 1 oz
+    prep: fresh
+  - item: agave_syrup
+    amount: 1/2 oz
+  - item: lime
+    application: garnish
+    amount: 1 wheel
+technique: To rim the glass, run a lime wedge around the outside of the rim, then roll it in salt. Mezcal instead of tequila makes it smoky.
+source: Mr Black

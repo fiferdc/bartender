@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../../schemas/cocktail.schema.json
+name: Espresso Martini
+description: Equal parts vodka, Mr Black and fresh espresso, shaken to a thick crema.
+family: other
+method: shake
+glass: martini
+tags: [modern classic, coffee]
+ingredients:
+  - item: vodka
+    amount: 1 oz
+    bottle: smirnoff-no-21
+  - item: coffee_liqueur
+    amount: 1 oz
+    bottle: mr-black-cold-brew
+  - item: coffee
+    amount: 1 oz
+    prep: fresh espresso or cold brew concentrate
+  - item: simple_syrup
+    amount: 1/2 oz
+  - item: coffee_beans
+    application: garnish
+    amount: 3
+technique: "Shake very hard: the foam comes from the coffee's oils. Strain quickly so the crema settles on top."
+notes: |
+  Mr Black's own recipe. They suggest Ketel One; any clean, premium vodka works. The Espresso Martini was created by Dick Bradsell in London in the 1980s.
+source: Mr Black

@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=../../schemas/cocktail.schema.json
+name: Whiskey Ginger
+description: Whiskey and ginger ale with a squeeze of lime.
+family: highball
+method: build
+glass: highball
+ice: cubes
+tags: [refreshing]
+ingredients:
+  - item: irish_whiskey
+    amount: 2 oz
+    alternatives: [bourbon, rye_whiskey]
+  - item: ginger_ale
+    application: top
+  - item: lime
+    application: garnish
+    amount: 1 wedge
+    prep: squeezed in
+notes: Irish whiskey is traditional; bourbon or rye make it richer and spicier.

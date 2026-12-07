@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../../schemas/cocktail.schema.json
+name: Southside
+description: Gin, lime, mint and sugar, shaken and served up.
+family: sour
+method: shake
+glass: coupe
+strain: double
+tags: [classic, refreshing]
+ingredients:
+  - item: london_dry_gin
+    amount: 2 oz
+  - item: lime_juice
+    amount: 3/4 oz
+    alternatives: [lemon_juice]
+    prep: fresh
+  - item: simple_syrup
+    amount: 3/4 oz
+  - item: mint
+    amount: 6 leaves
+  - item: mint
+    application: garnish
+    amount: 1 leaf
+technique: |
+  Shake the mint in with everything else, then double strain so no bits of leaf get through. Top with soda in a highball and it becomes a Southside Fizz.

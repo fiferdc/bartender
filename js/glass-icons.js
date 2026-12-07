@@ -3,7 +3,8 @@
 // ellipse (height ≈ a quarter of its width) and bases and liquid lines are the front halves of
 // ellipses in the same proportion, so nothing is drawn flat.
 //
-// A glass is { label, rim: [cx, cy, rx, ry], inside: [x, y], outline: [...], detail: [...] }.
+// A glass is { label, rim: [cx, cy, rx, ry], inside: [x, y], outline: [...], detail: [...] },
+// plus optional bubbles: [[x, y, r], ...] where carbonation fits inside it.
 // Garnishes are drawn from the glass's rim and inside point, so any garnish fits any glass.
 
 const r2 = (n) => Math.round(n * 100) / 100;
@@ -67,6 +68,7 @@ export const GLASS_ICONS = {
     inside: [32, 32],
     outline: [ellipse(32, 12, 13.5, 3.4), `M18.5 12 L20.3 50.5 ${front(20.3, 43.7, 50.5).replace(/^M\S+ \S+ /, '')} L45.5 12`, front(20.1, 43.9, 45.5)],
     detail: [front(18.8, 45.2, 19)],
+    bubbles: [[27, 42, 2.1], [36.5, 36.5, 2.4], [29, 30, 1.8], [35.5, 24.5, 1.6]],
   },
   // A tall, narrow glass with rising bubbles.
   collins: {
@@ -91,6 +93,35 @@ export const GLASS_ICONS = {
       // hammered dimples, staggered
       ...[[19.5, 26], [28, 26], [36.5, 26], [23.75, 33], [32.25, 33], [19.5, 40], [28, 40], [36.5, 40]].map(([x, y]) => `M${x - 2.6} ${y} a2.6 1.3 0 0 0 5.2 0`),
     ],
+  },
+  // A wine glass for spritzes: a tall rounded bowl on a long stem.
+  wine: {
+    label: 'Wine glass',
+    rim: [32, 8.5, 12.5, 3.1],
+    inside: [32, 22],
+    outline: [
+      ellipse(32, 8.5, 12.5, 3.1),
+      'M19.5 8.5 C18 17 18.5 24.5 22 28.5 C24.5 31.3 28 32.5 32 32.5 C36 32.5 39.5 31.3 42 28.5 C45.5 24.5 46 17 44.5 8.5',
+      'M32 32.5 L32 48.5',
+      FOOT,
+    ],
+    detail: [front(18.9, 45.1, 17)],
+    bubbles: [[27, 26.5, 1.9], [36.5, 24, 2.1], [31, 20.5, 1.5]],
+  },
+  // A footed Irish coffee glass: a tall tulip bowl, a C handle and a short stem on a wide foot.
+  // It sits low in the box to leave room for steam above the rim.
+  irish_coffee: {
+    label: 'Irish coffee glass',
+    rim: [28, 17, 10.5, 2.6],
+    inside: [28, 31],
+    outline: [
+      ellipse(28, 17, 10.5, 2.6),
+      'M17.5 17 C17.5 23 18.6 28 19.6 32 C20.9 37.3 23.8 41 28 41 C32.2 41 35.1 37.3 36.4 32 C37.4 28 38.5 23 38.5 17',
+      'M38.2 21.5 C45.2 20.5 48.5 23.5 48.5 28.5 C48.5 33.5 44.8 37 35.9 36.3',
+      'M28 41 L28 47.5',
+      ellipse(28, 50.5, 9, 2.25),
+    ],
+    detail: [front(17.6, 38.4, 22)],
   },
   // A brandy snifter: wide bowl, narrow rim, short stem.
   snifter: {
@@ -144,7 +175,7 @@ export const GARNISHES = {
     label: 'Citrus wheel',
     draw: ({ rim: [cx, cy, rx] }) => {
       const x = cx + rx - 1;
-      const y = cy - 3;
+      const y = Math.max(cy - 3, 7.5);
       const spokes = [90, 30, 150].map((a) => {
         const dx = 4 * Math.cos((a * Math.PI) / 180);
         const dy = 4 * Math.sin((a * Math.PI) / 180);
@@ -194,6 +225,20 @@ export const GARNISHES = {
   sugar_rim: {
     label: 'Sugared rim',
     draw: ({ rim: [cx, cy, rx, ry] }) => [{ d: `M${r2(cx - rx + 1.5)} ${r2(cy + 3.2)} A${r2(rx - 1.5)} ${r2(ry + 0.4)} 0 0 0 ${r2(cx + rx - 1.5)} ${r2(cy + 3.2)}`, w: 2.3, dash: "0 5.2" }],
+  },
+  // Rising bubbles, for carbonated drinks: placed by the glass, or a small cluster above its inside point.
+  bubbles: {
+    label: 'Bubbles',
+    draw: ({ bubbles, inside: [x, y] }) =>
+      (bubbles || [[x - 4, y + 6, 1.5], [x + 3.5, y + 2, 1.7], [x - 1.5, y - 3.5, 1.2]]).map(([bx, by, r]) => ellipse(bx, by, r, r)),
+  },
+  // Three wavy lines of steam rising from the rim, for hot drinks.
+  steam: {
+    label: 'Steam',
+    draw: ({ rim: [cx, cy] }) =>
+      [[cx - 6, cy - 4.5], [cx, cy - 6], [cx + 6, cy - 4.5]].map(
+        ([x, y]) => `M${x} ${y} c-2 -1.6 2 -3.2 0 -4.8 c-2 -1.6 2 -3.2 0 -4.8`,
+      ),
   },
   // Drops of bitters on the foam.
   bitters: {

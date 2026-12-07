@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=../../schemas/cocktail.schema.json
+name: Vodka Martini
+description: Vodka and a little dry vermouth, stirred ice cold.
+family: martini_manhattan
+method: stir
+glass: martini
+tags: [classic, spirit-forward]
+ingredients:
+  - item: vodka
+    amount: 2 1/2 oz
+  - item: dry_vermouth
+    amount: 1/2 oz
+  - item: orange_bitters
+    amount: 1 dash
+    optional: true
+  - item: lemon_peel
+    application: garnish
+    prep: expressed over the drink, or an olive

@@ -17,7 +17,8 @@
       "type": "array",
       "items": { "type": "string", "minLength": 1 }
     },
-    "garnish": { "enum": ["peel", "wheel", "wedge", "cherry", "olive", "mint", "straw", "sugar_rim", "bitters"] },
+    "itemId": { "type": "string", "pattern": "^[a-z0-9]+(_[a-z0-9]+)*$" },
+    "garnish": { "enum": ["peel", "wheel", "wedge", "cherry", "olive", "mint", "straw", "sugar_rim", "bitters", "bubbles", "steam"] },
     "family": {
       "type": "object",
       "additionalProperties": false,
@@ -31,7 +32,7 @@
         "name": { "description": "What the list shows. Defaults to the anchor.", "type": "string", "minLength": 1 },
         "glass": {
           "description": "The glass that represents the family.",
-          "enum": ["rocks", "double_rocks", "coupe", "nick_and_nora", "martini", "highball", "collins", "mug", "snifter", "sour"]
+          "enum": ["rocks", "double_rocks", "coupe", "nick_and_nora", "martini", "highball", "collins", "mug", "snifter", "sour", "wine", "irish_coffee"]
         },
         "garnish": {
           "description": "Garnish(es) drawn on the glass icon.",
@@ -57,6 +58,16 @@
         "name": { "type": "string", "minLength": 1 },
         "base": { "$ref": "#/$defs/strings", "description": "The base spirit(s)." },
         "ingredients": { "$ref": "#/$defs/strings", "description": "Every ingredient, without amounts." },
+        "needs": {
+          "description": "The bottles it takes, as ingredient ids from ingredients.yaml; a nested list means any of these. Checked against your bar for \"can make\".",
+          "type": "array",
+          "items": {
+            "anyOf": [
+              { "$ref": "#/$defs/itemId" },
+              { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/itemId" } }
+            ]
+          }
+        },
         "swap": { "description": "What changes relative to the anchor. Leave it off the anchor.", "type": "string" }
       }
     }

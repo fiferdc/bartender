@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../../schemas/cocktail.schema.json
+name: Kamikaze
+description: Vodka, orange liqueur and lime, shaken cold.
+family: sour
+method: shake
+glass: coupe
+tags: [classic]
+ingredients:
+  - item: vodka
+    amount: 1 1/2 oz
+  - item: orange_liqueur
+    amount: 1 oz
+    bottle: cointreau
+  - item: lime_juice
+    amount: 1 oz
+    prep: fresh
+  - item: lime
+    application: garnish
+    amount: 1 wedge
+notes: Often poured as a shot. Served up, it's a Cosmopolitan without the cranberry.

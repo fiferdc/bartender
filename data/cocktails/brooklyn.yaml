@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../../schemas/cocktail.schema.json
+name: Brooklyn
+description: Rye and dry vermouth with maraschino and a bitter orange amaro.
+family: martini_manhattan
+method: stir
+glass: coupe
+tags: [classic, spirit-forward]
+ingredients:
+  - item: rye_whiskey
+    amount: 2 oz
+  - item: dry_vermouth
+    amount: 1 oz
+  - item: maraschino_liqueur
+    amount: 1/4 oz
+  - item: amer_picon
+    amount: 1/4 oz
+    alternatives: [amaro]
+  - item: cocktail_cherry
+    application: garnish
+notes: Amer Picon is hard to find in the US. Bigallet China-China or Amaro CioCiaro are the usual stand-ins.

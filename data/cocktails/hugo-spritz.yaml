@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../../schemas/cocktail.schema.json
+name: Hugo Spritz
+description: Elderflower liqueur, prosecco and soda, with mint and lime.
+family: spritz
+method: build
+glass: wine
+ice: cubes
+tags: [modern, sparkling, low-abv]
+ingredients:
+  - item: mint
+    application: muddle
+    amount: 6 leaves
+    prep: clapped, not crushed
+  - item: elderflower_liqueur
+    amount: 1 oz
+    bottle: st-germain
+  - item: prosecco
+    amount: 3 oz
+  - item: soda_water
+    amount: 1 oz
+  - item: lime
+    application: garnish
+    amount: 1 wheel
+  - item: mint
+    application: garnish
+    amount: 1 sprig
+notes: From South Tyrol in northern Italy, in the mid-2000s.

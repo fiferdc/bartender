@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../../schemas/cocktail.schema.json
+name: Gold Rush
+description: A Whiskey Sour with honey syrup in place of sugar.
+family: sour
+method: shake
+glass: rocks
+ice: large_cube
+tags: [modern classic]
+ingredients:
+  - item: bourbon
+    amount: 2 oz
+    bottle: wild-turkey-101
+  - item: lemon_juice
+    amount: 3/4 oz
+    prep: fresh
+  - item: honey_syrup
+    amount: 3/4 oz
+  - item: lemon_peel
+    application: garnish
+    prep: expressed over the drink
+    optional: true
+technique: For honey syrup, stir equal parts honey and warm water until smooth.
+source: T.J. Siegal, Milk & Honey, New York, early 2000s

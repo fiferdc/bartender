@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../../schemas/cocktail.schema.json
+name: Sloe Gin Fizz
+description: Sloe gin, lemon and soda, foamy and bright red.
+family: fizz_collins
+method: dry_shake
+glass: highball
+ice: none
+tags: [classic, refreshing]
+ingredients:
+  - item: sloe_gin
+    amount: 1 1/2 oz
+    bottle: plymouth-sloe-gin
+  - item: london_dry_gin
+    amount: 1/2 oz
+    optional: true
+  - item: lemon_juice
+    amount: 3/4 oz
+    prep: fresh
+  - item: simple_syrup
+    amount: 1/4 oz
+  - item: egg_white
+    amount: 1
+    optional: true
+  - item: soda_water
+    application: top
+  - item: lemon
+    application: garnish
+    amount: 1 wheel
+technique: A fizz is served without ice, so shake it hard and keep it short. Without the egg white, skip the dry shake.

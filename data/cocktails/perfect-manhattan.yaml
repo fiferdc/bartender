@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../../schemas/cocktail.schema.json
+name: Perfect Manhattan
+description: A Manhattan with the vermouth split between sweet and dry.
+family: martini_manhattan
+method: stir
+glass: coupe
+tags: [classic, spirit-forward]
+ingredients:
+  - item: rye_whiskey
+    amount: 2 oz
+    alternatives: [bourbon]
+  - item: sweet_vermouth
+    amount: 1/2 oz
+  - item: dry_vermouth
+    amount: 1/2 oz
+  - item: angostura_bitters
+    amount: 2 dashes
+  - item: lemon_peel
+    application: garnish
+    prep: expressed over the drink
+notes: "\"Perfect\" means equal parts sweet and dry vermouth. Drier and less rich than a standard Manhattan."

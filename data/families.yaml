@@ -7,14 +7,19 @@
 #   family     required. snake_case id, used in the page address (#/families/negroni).
 #   name       what the list shows. Defaults to the anchor.
 #   glass      the glass that represents the family (rocks, coupe, nick_and_nora, martini,
-#              highball, collins, mug, snifter, sour, double_rocks).
+#              highball, collins, mug, snifter, sour, double_rocks, wine, irish_coffee).
 #   garnish    optional garnish(es) drawn on the glass icon: peel, wheel, wedge, cherry, olive,
-#              mint, straw, sugar_rim, bitters. One, or a list like [mint, straw].
+#              mint, straw, sugar_rim, bitters, bubbles, steam. One, or a list like [mint, straw].
 #   template   the structural pattern every variant shares.
 #   anchor     the variant the family is named after.
-#   variants   name, base (spirits), ingredients (no amounts), and swap: what changes
+#   variants   name, base (spirits), ingredients (no amounts, as displayed), needs, and swap: what changes
 #              relative to the anchor (left off the anchor). A variant whose name matches
 #              one of your recipes links to it.
+#   needs      the bottles the variant takes, as ingredient ids from ingredients.yaml. Your bar
+#              is checked against these to show whether you can make it. A nested list means
+#              "any of these" ([bourbon, rye_whiskey]). Fresh ingredients, syrups and mixers are
+#              assumed on hand, so list only spirits, liqueurs, amari, vermouths and bitters.
+#              A variant that matches one of your recipes uses the recipe instead.
 
 families:
 
@@ -28,22 +33,37 @@ families:
       - name: Old Fashioned
         base: [bourbon, rye]
         ingredients: [whiskey, sugar or simple syrup, Angostura bitters, orange peel]
+        needs: [whiskey, angostura_bitters]
       - name: Sazerac
         base: [rye, cognac]
         ingredients: [rye or cognac, sugar, Peychaud's bitters, absinthe rinse, lemon peel]
+        needs: [[rye_whiskey, cognac], peychauds_bitters, absinthe]
         swap: Peychaud's instead of Angostura; absinthe-rinsed glass; served neat
+      - name: Absinthe Old Fashioned
+        base: [absinthe]
+        ingredients: [absinthe, elderflower liqueur, simple syrup, Peychaud's bitters]
+        needs: [absinthe, elderflower_liqueur, peychauds_bitters]
+        swap: absinthe becomes the base instead of the rinse; elderflower liqueur; Peychaud's on top
       - name: Improved Whiskey Cocktail
         base: [rye, bourbon]
         ingredients: [whiskey, sugar, maraschino liqueur, absinthe, Angostura bitters, lemon peel]
+        needs: [[rye_whiskey, bourbon], maraschino_liqueur, absinthe, angostura_bitters]
         swap: adds dashes of maraschino and absinthe
       - name: Oaxaca Old Fashioned
         base: [reposado tequila, mezcal]
         ingredients: [reposado tequila, mezcal, agave syrup, Angostura bitters, orange peel]
+        needs: [reposado_tequila, mezcal, angostura_bitters]
         swap: split agave base; agave syrup instead of sugar
       - name: Rum Old Fashioned
         base: [aged rum]
         ingredients: [aged rum, demerara syrup, Angostura bitters, orange peel]
+        needs: [aged_rum, angostura_bitters]
         swap: aged rum base; demerara syrup
+      - name: Cold Fashioned
+        base: [rye]
+        ingredients: [rye, Mr Black, orange bitters, orange peel]
+        needs: [rye_whiskey, coffee_liqueur, orange_bitters]
+        swap: coffee liqueur replaces the sugar, in equal parts with the rye; orange bitters
 
   - family: manhattan
     name: Manhattan
@@ -55,26 +75,42 @@ families:
       - name: Manhattan
         base: [rye, bourbon]
         ingredients: [whiskey, sweet vermouth, Angostura bitters, cherry]
+        needs: [[rye_whiskey, bourbon], sweet_vermouth, angostura_bitters]
       - name: Perfect Manhattan
         base: [rye, bourbon]
         ingredients: [whiskey, sweet vermouth, dry vermouth, Angostura bitters, lemon peel]
+        needs: [[rye_whiskey, bourbon], sweet_vermouth, dry_vermouth, angostura_bitters]
         swap: vermouth split between sweet and dry
       - name: Rob Roy
         base: [blended Scotch]
         ingredients: [Scotch, sweet vermouth, Angostura bitters, cherry]
+        needs: [scotch, sweet_vermouth, angostura_bitters]
         swap: Scotch base
       - name: Bobby Burns
         base: [blended Scotch]
         ingredients: [Scotch, sweet vermouth, Bénédictine, lemon peel]
+        needs: [scotch, sweet_vermouth, benedictine]
         swap: Scotch base; Bénédictine replaces bitters
       - name: Brooklyn
         base: [rye]
         ingredients: [rye, dry vermouth, maraschino liqueur, Amer Picon or substitute amaro]
+        needs: [rye_whiskey, dry_vermouth, maraschino_liqueur, [amer_picon, amaro]]
         swap: dry vermouth; adds maraschino and Amer Picon
       - name: Martinez
         base: [Old Tom gin]
         ingredients: [Old Tom gin, sweet vermouth, maraschino liqueur, bitters, orange peel]
+        needs: [old_tom_gin, sweet_vermouth, maraschino_liqueur, aromatic_bitters]
         swap: gin base; adds maraschino
+      - name: Vieux Carré
+        base: [rye, cognac]
+        ingredients: [rye, cognac, sweet vermouth, Bénédictine, Peychaud's bitters, Angostura bitters, lemon peel]
+        needs: [rye_whiskey, cognac, sweet_vermouth, benedictine, peychauds_bitters, angostura_bitters]
+        swap: split rye and cognac base; Bénédictine and both bitters; on the rocks
+      - name: Monte Carlo
+        base: [rye]
+        ingredients: [rye, Bénédictine, Angostura bitters, lemon peel]
+        needs: [rye_whiskey, benedictine, angostura_bitters]
+        swap: Bénédictine replaces the vermouth
 
   - family: negroni
     name: Negroni
@@ -86,33 +122,61 @@ families:
       - name: Negroni
         base: [gin]
         ingredients: [gin, Campari, sweet vermouth, orange peel]
+        needs: [gin, campari, sweet_vermouth]
       - name: Boulevardier
         base: [bourbon, rye]
         ingredients: [bourbon or rye, Campari, sweet vermouth, orange peel]
+        needs: [[bourbon, rye_whiskey], campari, sweet_vermouth]
         swap: whiskey base, often at a higher ratio than the other two
       - name: Old Pal
         base: [rye]
         ingredients: [rye, Campari, dry vermouth, lemon peel]
+        needs: [rye_whiskey, campari, dry_vermouth]
         swap: rye base; dry vermouth instead of sweet
+      - name: Cardinale
+        base: [gin]
+        ingredients: [gin, Campari, dry vermouth, lemon peel]
+        needs: [gin, campari, dry_vermouth]
+        swap: dry vermouth instead of sweet, so it drinks drier and sharper
+      - name: Contessa
+        base: [gin]
+        ingredients: [gin, Aperol, dry vermouth, orange peel]
+        needs: [gin, aperol, dry_vermouth]
+        swap: Aperol and dry vermouth for a lighter, brighter Negroni
+      - name: Slow Negroni
+        base: [sloe gin]
+        ingredients: [sloe gin, Campari, sweet vermouth, orange peel]
+        needs: [sloe_gin, campari, sweet_vermouth]
+        swap: sloe gin replaces gin, making it softer, fruitier and lower in alcohol
+      - name: Coffee Negroni
+        base: [gin]
+        ingredients: [gin, Campari, sweet vermouth, coffee liqueur, orange peel]
+        needs: [gin, campari, sweet_vermouth, coffee_liqueur]
+        swap: coffee liqueur takes half the vermouth's share (or use coffee-infused Campari)
       - name: Rosita
         base: [reposado tequila]
         ingredients: [reposado tequila, Campari, sweet vermouth, dry vermouth, Angostura bitters]
+        needs: [reposado_tequila, campari, sweet_vermouth, dry_vermouth, angostura_bitters]
         swap: tequila base; vermouth split sweet/dry; adds bitters
       - name: Mezcal Negroni
         base: [mezcal]
         ingredients: [mezcal, Campari, sweet vermouth, orange peel]
+        needs: [mezcal, campari, sweet_vermouth]
         swap: mezcal base
       - name: Kingston Negroni
         base: [Jamaican rum]
         ingredients: [Jamaican rum, Campari, sweet vermouth, orange peel]
+        needs: [jamaican_rum, campari, sweet_vermouth]
         swap: funky Jamaican rum base
       - name: Negroni Sbagliato
         base: [sparkling wine]
         ingredients: [prosecco, Campari, sweet vermouth, orange slice]
+        needs: [campari, sweet_vermouth]
         swap: prosecco replaces gin; built over ice
       - name: Americano
         base: [none]
         ingredients: [Campari, sweet vermouth, soda water, orange slice]
+        needs: [campari, sweet_vermouth]
         swap: soda water replaces gin; built highball
 
   - family: sidecar
@@ -125,26 +189,42 @@ families:
       - name: Sidecar
         base: [cognac]
         ingredients: [cognac, Cointreau, lemon juice, optional sugar rim]
+        needs: [cognac, orange_liqueur]
       - name: Margarita
         base: [blanco tequila]
         ingredients: [tequila, Cointreau, lime juice, optional salt rim]
+        needs: [tequila, orange_liqueur]
         swap: tequila base; lime instead of lemon
+      - name: Margarita Negra
+        base: [tequila, mezcal]
+        ingredients: [tequila or mezcal, Mr Black, lime juice, agave syrup, salt rim]
+        needs: [[tequila, mezcal], coffee_liqueur]
+        swap: a Margarita with coffee liqueur instead of orange liqueur; agave syrup; on the rocks
       - name: White Lady
         base: [gin]
         ingredients: [gin, Cointreau, lemon juice, optional egg white]
+        needs: [gin, orange_liqueur]
         swap: gin base
       - name: Kamikaze
         base: [vodka]
         ingredients: [vodka, triple sec, lime juice]
+        needs: [vodka, orange_liqueur]
         swap: vodka base; lime
       - name: Cosmopolitan
         base: [citrus vodka]
         ingredients: [citrus vodka, Cointreau, lime juice, cranberry juice]
+        needs: [citrus_vodka, orange_liqueur]
         swap: vodka base; lime; adds cranberry
       - name: Between the Sheets
         base: [cognac, white rum]
         ingredients: [cognac, white rum, Cointreau, lemon juice]
+        needs: [cognac, white_rum, orange_liqueur]
         swap: split cognac and rum base
+      - name: White Winter Cosmopolitan
+        base: [vodka]
+        ingredients: [vodka, Cointreau, white cranberry juice, lime juice, St-Germain]
+        needs: [vodka, orange_liqueur, elderflower_liqueur]
+        swap: white cranberry instead of red; a touch of elderflower
 
   - family: sour
     name: Sour
@@ -156,25 +236,31 @@ families:
       - name: Whiskey Sour
         base: [bourbon]
         ingredients: [bourbon, lemon juice, simple syrup, optional egg white, Angostura bitters]
+        needs: [bourbon, angostura_bitters]
       - name: Gin Sour
         base: [gin]
         ingredients: [gin, lemon juice, simple syrup, optional egg white]
+        needs: [gin]
         swap: gin base
       - name: Pisco Sour
         base: [pisco]
         ingredients: [pisco, lime juice, simple syrup, egg white, Angostura bitters on foam]
+        needs: [pisco, angostura_bitters]
         swap: pisco base; lime; egg white standard
       - name: Amaretto Sour
         base: [amaretto]
         ingredients: [amaretto, lemon juice, simple syrup, egg white, often a splash of cask-strength bourbon]
+        needs: [amaretto]
         swap: amaretto base; bourbon used as backbone
       - name: Daiquiri
         base: [white rum]
         ingredients: [white rum, lime juice, simple syrup]
+        needs: [white_rum]
         swap: rum base; lime; no egg white
       - name: Gimlet
         base: [gin]
         ingredients: [gin, lime juice, simple syrup or lime cordial]
+        needs: [gin]
         swap: gin base; lime
 
   - family: honey_sour
@@ -187,17 +273,21 @@ families:
       - name: Gold Rush
         base: [bourbon]
         ingredients: [bourbon, lemon juice, honey syrup]
+        needs: [bourbon]
       - name: Bee's Knees
         base: [gin]
         ingredients: [gin, lemon juice, honey syrup]
+        needs: [gin]
         swap: gin base
       - name: Brown Derby
         base: [bourbon]
         ingredients: [bourbon, grapefruit juice, honey syrup]
+        needs: [bourbon]
         swap: grapefruit instead of lemon
       - name: Penicillin
         base: [blended Scotch, Islay Scotch]
         ingredients: [blended Scotch, lemon juice, honey-ginger syrup, Islay Scotch float]
+        needs: [blended_scotch, islay_scotch]
         swap: Scotch base; ginger added to the honey; smoky float
 
   - family: mojito
@@ -210,17 +300,21 @@ families:
       - name: Mojito
         base: [white rum]
         ingredients: [white rum, lime juice, mint, sugar, soda water]
+        needs: [white_rum]
       - name: Smoke and Mirrors
         base: [Scotch]
         ingredients: [Scotch, lime juice, mint, sugar]
+        needs: [scotch]
         swap: Scotch base
       - name: Southside
         base: [gin]
         ingredients: [gin, lime or lemon juice, mint, simple syrup]
+        needs: [gin]
         swap: gin base; shaken and served up, no soda
       - name: Whiskey Smash
         base: [bourbon]
         ingredients: [bourbon, lemon wedges, mint, simple syrup]
+        needs: [bourbon]
         swap: bourbon base; muddled lemon; on crushed ice
 
   - family: mule
@@ -233,21 +327,26 @@ families:
       - name: Moscow Mule
         base: [vodka]
         ingredients: [vodka, lime juice, ginger beer]
+        needs: [vodka]
       - name: Kentucky Mule
         base: [bourbon]
         ingredients: [bourbon, lime juice, ginger beer]
+        needs: [bourbon]
         swap: bourbon base
       - name: Mexican Mule
         base: [blanco tequila]
         ingredients: [tequila, lime juice, ginger beer]
+        needs: [tequila]
         swap: tequila base
       - name: Dark 'n' Stormy
         base: [dark rum]
         ingredients: [dark rum, ginger beer, optional lime]
+        needs: [dark_rum]
         swap: dark rum floated on top
       - name: Gin-Gin Mule
         base: [gin]
         ingredients: [gin, lime juice, simple syrup, mint, ginger beer]
+        needs: [gin]
         swap: gin base; adds mint and syrup
 
   - family: collins
@@ -260,14 +359,32 @@ families:
       - name: Tom Collins
         base: [gin]
         ingredients: [gin, lemon juice, simple syrup, soda water]
+        needs: [gin]
       - name: John Collins
         base: [bourbon]
         ingredients: [bourbon, lemon juice, simple syrup, soda water]
+        needs: [bourbon]
         swap: bourbon base
       - name: Vodka Collins
         base: [vodka]
         ingredients: [vodka, lemon juice, simple syrup, soda water]
+        needs: [vodka]
         swap: vodka base
+      - name: Elderflower Collins
+        base: [gin]
+        ingredients: [gin, St-Germain, lemon juice, soda water]
+        needs: [gin, elderflower_liqueur]
+        swap: elderflower liqueur does most of the sweetening
+      - name: Sloe Gin Fizz
+        base: [sloe gin]
+        ingredients: [sloe gin, gin, lemon juice, simple syrup, optional egg white, soda water]
+        needs: [sloe_gin, gin]
+        swap: sloe gin leads, shaken and served without ice like a fizz
+      - name: French 75
+        base: [gin]
+        ingredients: [gin, lemon juice, simple syrup, Champagne]
+        needs: [gin]
+        swap: Champagne instead of soda; served up in a flute
 
   - family: martini
     name: Martini
@@ -279,13 +396,16 @@ families:
       - name: Martini
         base: [gin]
         ingredients: [gin, dry vermouth, optional orange bitters, lemon peel or olive]
+        needs: [gin, dry_vermouth]
       - name: Vodka Martini
         base: [vodka]
         ingredients: [vodka, dry vermouth, lemon peel or olive]
+        needs: [vodka, dry_vermouth]
         swap: vodka base
       - name: Vesper
         base: [gin, vodka]
         ingredients: [gin, vodka, Lillet Blanc, lemon peel]
+        needs: [gin, vodka, quinquina]
         swap: split gin/vodka base; Lillet replaces vermouth; shaken
 
   - family: two_ingredient_digestif
@@ -297,18 +417,32 @@ families:
       - name: Rusty Nail
         base: [blended Scotch]
         ingredients: [Scotch, Drambuie]
+        needs: [scotch, drambuie]
       - name: Godfather
         base: [blended Scotch]
         ingredients: [Scotch, amaretto]
+        needs: [scotch, amaretto]
         swap: amaretto replaces Drambuie
       - name: Godmother
         base: [vodka]
         ingredients: [vodka, amaretto]
+        needs: [vodka, amaretto]
         swap: vodka base; amaretto
       - name: French Connection
         base: [cognac]
         ingredients: [cognac, amaretto]
+        needs: [cognac, amaretto]
         swap: cognac base; amaretto
+      - name: B&B
+        base: [cognac]
+        ingredients: [cognac, Bénédictine]
+        needs: [cognac, benedictine]
+        swap: Bénédictine replaces Drambuie over Cognac
+      - name: Golden Nail
+        base: [blended Scotch]
+        ingredients: [Scotch, Drambuie, St-Germain, lemon juice]
+        needs: [scotch, drambuie, elderflower_liqueur]
+        swap: adds elderflower and lemon; shaken and served up
 
   - family: last_word
     name: Last Word
@@ -319,15 +453,127 @@ families:
       - name: Last Word
         base: [gin]
         ingredients: [gin, green Chartreuse, maraschino liqueur, lime juice]
+        needs: [gin, green_chartreuse, maraschino_liqueur]
       - name: Final Ward
         base: [rye]
         ingredients: [rye, green Chartreuse, maraschino liqueur, lemon juice]
+        needs: [rye_whiskey, green_chartreuse, maraschino_liqueur]
         swap: rye base; lemon instead of lime
       - name: Paper Plane
         base: [bourbon]
         ingredients: [bourbon, Aperol, Amaro Nonino, lemon juice]
+        needs: [bourbon, aperol, amaro_nonino]
         swap: bourbon base; Aperol and Amaro Nonino replace Chartreuse and maraschino
       - name: Naked and Famous
         base: [mezcal]
         ingredients: [mezcal, yellow Chartreuse, Aperol, lime juice]
+        needs: [mezcal, yellow_chartreuse, aperol]
         swap: mezcal base; yellow Chartreuse and Aperol
+
+  - family: highball
+    name: Highball
+    glass: highball
+    garnish: [wheel, bubbles]
+    template: spirit + carbonated mixer, built tall over ice
+    anchor: Whisky Highball
+    variants:
+      - name: Whisky Highball
+        base: [Japanese whisky]
+        ingredients: [Japanese whisky, soda water, lemon peel]
+        needs: [japanese_whisky]
+      - name: Scotch and Soda
+        base: [blended Scotch]
+        ingredients: [Scotch, soda water, lemon peel]
+        needs: [scotch]
+        swap: Scotch base
+      - name: Whiskey Ginger
+        base: [Irish whiskey, bourbon]
+        ingredients: [whiskey, ginger ale, lime wedge]
+        needs: [whiskey]
+        swap: ginger ale instead of soda
+      - name: Gin and Tonic
+        base: [gin]
+        ingredients: [gin, tonic water, lime wedge]
+        needs: [gin]
+        swap: gin base; tonic instead of soda
+      - name: Cuba Libre
+        base: [aged rum]
+        ingredients: [rum, cola, lime juice, lime wedge]
+        needs: [rum]
+        swap: rum and cola, sharpened with lime
+
+  - family: spritz
+    name: Spritz
+    glass: wine
+    garnish: [wheel, bubbles]
+    template: aperitif + sparkling wine + soda water, built over ice in a wine glass
+    anchor: Aperol Spritz
+    variants:
+      - name: Aperol Spritz
+        base: [Aperol]
+        ingredients: [Aperol, prosecco, soda water, orange slice]
+        needs: [aperol]
+      - name: Campari Spritz
+        base: [Campari]
+        ingredients: [Campari, prosecco, soda water, orange slice]
+        needs: [campari]
+        swap: Campari instead of Aperol, so more bitter and less sweet
+      - name: Hugo Spritz
+        base: [elderflower liqueur]
+        ingredients: [St-Germain, prosecco, soda water, mint, lime]
+        needs: [elderflower_liqueur]
+        swap: elderflower liqueur with mint and lime
+
+  - family: black_russian
+    name: Black Russian
+    glass: rocks
+    template: spirit + coffee liqueur, with or without cream or espresso
+    anchor: Black Russian
+    variants:
+      - name: Black Russian
+        base: [vodka]
+        ingredients: [vodka, coffee liqueur]
+        needs: [vodka, coffee_liqueur]
+      - name: White Russian
+        base: [vodka]
+        ingredients: [Mr Black, vodka, milk or cream]
+        needs: [vodka, coffee_liqueur]
+        swap: milk or cream poured in last; Mr Black leads, with less vodka
+      - name: Espresso Martini
+        base: [vodka]
+        ingredients: [vodka, Mr Black, espresso or cold brew concentrate, simple syrup, coffee beans]
+        needs: [vodka, coffee_liqueur]
+        swap: fresh espresso, shaken hard and served up with a foam
+      - name: Revolver
+        base: [bourbon]
+        ingredients: [bourbon, coffee liqueur, orange bitters, orange peel]
+        needs: [bourbon, coffee_liqueur, orange_bitters]
+        swap: bourbon base, stirred and served up; orange bitters
+
+  - family: hot_toddy
+    name: Hot drinks
+    glass: irish_coffee
+    garnish: steam
+    template: spirit + sweetener + something hot (water, coffee or milk)
+    anchor: Hot Toddy
+    variants:
+      - name: Hot Toddy
+        base: [Scotch, bourbon, brandy]
+        ingredients: [whisky, honey, lemon juice, hot water, lemon wheel, cloves]
+        needs: [[whiskey, brandy]]
+      - name: Irish Coffee
+        base: [Irish whiskey]
+        ingredients: [Irish whiskey, demerara syrup, hot coffee, lightly whipped cream]
+        needs: [irish_whiskey]
+        swap: hot coffee instead of water; a cream float
+      - name: Hot Buttered Rum
+        base: [aged rum]
+        ingredients: [aged rum, butter, demerara syrup, spices, hot water]
+        needs: [aged_rum]
+        swap: rum base; butter and spice
+      - name: Tom and Jerry
+        base: [brandy, dark rum]
+        ingredients: [brandy, dark rum, Tom and Jerry batter, hot milk, nutmeg]
+        needs: [brandy, dark_rum]
+        swap: a whipped egg batter and hot milk instead of water
+

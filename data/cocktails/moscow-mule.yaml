@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../../schemas/cocktail.schema.json
+name: Moscow Mule
+description: Vodka, lime and spicy ginger beer in a copper mug.
+family: highball
+method: build
+glass: mug
+ice: cubes
+tags: [classic, refreshing]
+ingredients:
+  - item: vodka
+    amount: 2 oz
+  - item: lime_juice
+    amount: 1/2 oz
+    prep: fresh
+  - item: ginger_beer
+    application: top
+  - item: lime
+    application: garnish
+    amount: 1 wheel
+notes: |
+  Use a spicy ginger beer, not ginger ale. Created in 1941 to sell vodka, ginger beer and copper mugs all at once.

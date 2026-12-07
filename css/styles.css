@@ -447,6 +447,10 @@ body.detail-open { overflow: hidden; } /* the list underneath doesn't scroll */
 .fam-row .slot-name { max-width: none; }
 .fam-template { color: var(--muted); font-size: .85rem; line-height: 1.4; }
 .fam-row .slot-picks { flex: none; padding-top: .3rem; }
+.fam-ready { display: block; margin-top: .2rem; font-size: .8rem; }
+.fam-ready.all { color: var(--ok); }
+.fam-ready.some { color: var(--swap); }
+.fam-ready.none { color: var(--need); }
 .fam-variants { list-style: none; margin: 0; padding: 0; }
 .fam-variant { padding: .75rem 0; border-top: 1px solid #3a302880; }
 .fam-variant:first-child { border-top: 0; padding-top: .25rem; }
@@ -454,6 +458,7 @@ body.detail-open { overflow: hidden; } /* the list underneath doesn't scroll */
 .fam-variant h3 a { color: var(--text); text-decoration: none; border-bottom: 1px dotted var(--muted); }
 .fam-variant h3 a:hover { color: var(--accent); border-color: var(--accent); }
 .fam-variant .slot-dot, .fam-legend .slot-dot { display: inline-block; margin-right: .45rem; }
+.fam-legend .slot-dot { margin-left: .35rem; margin-right: .25rem; translate: 0 0; }
 .fam-anchor {
   font: 600 .62rem/1 var(--sans); letter-spacing: .1em; text-transform: uppercase;
   color: var(--accent); vertical-align: middle; margin-left: .35rem;

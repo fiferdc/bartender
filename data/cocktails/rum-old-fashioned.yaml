@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../../schemas/cocktail.schema.json
+name: Rum Old Fashioned
+description: Aged rum, demerara syrup and Angostura.
+family: old_fashioned
+method: stir
+glass: rocks
+ice: large_cube
+tags: [spirit-forward]
+ingredients:
+  - item: aged_rum
+    amount: 2 oz
+    bottle: bacardi-gold
+  - item: demerara_syrup
+    amount: 1/4 oz
+  - item: angostura_bitters
+    amount: 2 dashes
+  - item: orange_peel
+    application: garnish
+    prep: expressed over the drink
+notes: The richer the rum, the better. A dash of orange bitters works well with lighter rums.

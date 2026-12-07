@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../../schemas/cocktail.schema.json
+name: Cold Fashioned
+description: An Old Fashioned sweetened with coffee liqueur, equal parts rye and Mr Black with orange bitters.
+family: old_fashioned
+method: build
+glass: rocks
+ice: large_cube
+tags: [modern, coffee, spirit-forward]
+ingredients:
+  - item: rye_whiskey
+    amount: 1 oz
+    bottle: sazerac-rye
+  - item: coffee_liqueur
+    amount: 1 oz
+    bottle: mr-black-cold-brew
+  - item: orange_bitters
+    amount: 2 dashes
+    bottle: orange-bitters
+  - item: orange_peel
+    application: garnish
+    prep: expressed over the glass and twisted
+technique: Build it in the glass, then stir over the ice until chilled.
+source: Mr Black

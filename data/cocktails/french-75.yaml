@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../../schemas/cocktail.schema.json
+name: French 75
+description: Gin, lemon and sugar, topped with Champagne.
+family: fizz_collins
+method: shake
+glass: flute
+tags: [classic, sparkling]
+ingredients:
+  - item: london_dry_gin
+    amount: 1 oz
+  - item: lemon_juice
+    amount: 1/2 oz
+    prep: fresh
+  - item: simple_syrup
+    amount: 1/2 oz
+  - item: champagne
+    application: top
+    alternatives: [sparkling_wine]
+  - item: lemon_peel
+    application: garnish
+    prep: expressed over the drink
+notes: Named after a French field gun of the First World War. Some versions use Cognac instead of gin.

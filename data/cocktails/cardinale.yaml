@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../../schemas/cocktail.schema.json
+name: Cardinale
+description: "A Negroni made with dry vermouth: drier and sharper."
+family: martini_manhattan
+method: stir
+glass: rocks
+ice: large_cube
+tags: [classic, bitter]
+ingredients:
+  - item: london_dry_gin
+    amount: 1 1/2 oz
+    bottle: bombay-sapphire
+  - item: campari
+    amount: 3/4 oz
+    bottle: campari
+  - item: dry_vermouth
+    amount: 3/4 oz
+  - item: lemon_peel
+    application: garnish
+    prep: expressed over the drink

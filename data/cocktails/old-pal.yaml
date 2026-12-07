@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=../../schemas/cocktail.schema.json
+name: Old Pal
+description: "Rye, Campari and dry vermouth: a drier cousin of the Boulevardier."
+family: martini_manhattan
+method: stir
+glass: coupe
+tags: [classic, bitter]
+ingredients:
+  - item: rye_whiskey
+    amount: 1 1/2 oz
+  - item: campari
+    amount: 3/4 oz
+    bottle: campari
+  - item: dry_vermouth
+    amount: 3/4 oz
+  - item: lemon_peel
+    application: garnish
+    prep: expressed over the drink
+source: Harry MacElhone, ABC of Mixing Cocktails, 1922

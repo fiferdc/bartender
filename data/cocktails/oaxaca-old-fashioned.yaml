@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../../schemas/cocktail.schema.json
+name: Oaxaca Old Fashioned
+description: Reposado tequila and a smoky splash of mezcal, built like an Old Fashioned.
+family: old_fashioned
+method: stir
+glass: rocks
+ice: large_cube
+tags: [modern classic, spirit-forward]
+ingredients:
+  - item: reposado_tequila
+    amount: 1 1/2 oz
+  - item: mezcal
+    amount: 1/2 oz
+  - item: agave_syrup
+    amount: 1 tsp
+  - item: angostura_bitters
+    amount: 2 dashes
+  - item: orange_peel
+    application: garnish
+    prep: flamed over the drink
+source: Phil Ward, Death & Co, New York, 2007

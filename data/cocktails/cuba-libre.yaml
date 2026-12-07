@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../../schemas/cocktail.schema.json
+name: Cuba Libre
+description: Rum and cola, made a cocktail by fresh lime.
+family: highball
+method: build
+glass: highball
+ice: cubes
+tags: [classic, refreshing]
+ingredients:
+  - item: rum
+    amount: 2 oz
+    bottle: bacardi-gold
+  - item: lime_juice
+    amount: 1/2 oz
+    prep: fresh
+  - item: cola
+    application: top
+  - item: lime
+    application: garnish
+    amount: 1 wedge

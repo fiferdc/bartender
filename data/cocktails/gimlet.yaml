@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../../schemas/cocktail.schema.json
+name: Gimlet
+description: "Gin and lime, sweetened: sharp and simple."
+family: sour
+method: shake
+glass: coupe
+tags: [classic]
+ingredients:
+  - item: london_dry_gin
+    amount: 2 oz
+    bottle: bombay-sapphire
+  - item: lime_juice
+    amount: 3/4 oz
+    prep: fresh
+  - item: simple_syrup
+    amount: 3/4 oz
+  - item: lime
+    application: garnish
+    amount: 1 wheel
+notes: The original was gin and Rose's lime cordial, stirred. Fresh lime and syrup is the modern standard.

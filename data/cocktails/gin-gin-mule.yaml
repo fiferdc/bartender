@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../../schemas/cocktail.schema.json
+name: Gin-Gin Mule
+description: "Part Mojito, part Moscow Mule: gin, lime, mint and ginger beer."
+family: highball
+method: shake
+glass: highball
+ice: cubes
+tags: [modern classic, refreshing]
+ingredients:
+  - item: mint
+    application: muddle
+    amount: 6 leaves
+  - item: simple_syrup
+    application: muddle
+    amount: 1 oz
+  - item: london_dry_gin
+    amount: 1 3/4 oz
+  - item: lime_juice
+    amount: 3/4 oz
+    prep: fresh
+  - item: ginger_beer
+    application: top
+  - item: mint
+    application: garnish
+    amount: 1 sprig
+source: Audrey Saunders, Pegu Club, New York, 2000s

@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=../../schemas/cocktail.schema.json
+name: Last Word
+description: Equal parts gin, green Chartreuse, maraschino and lime.
+family: sour
+method: shake
+glass: coupe
+tags: [classic]
+ingredients:
+  - item: london_dry_gin
+    amount: 3/4 oz
+  - item: green_chartreuse
+    amount: 3/4 oz
+  - item: maraschino_liqueur
+    amount: 3/4 oz
+  - item: lime_juice
+    amount: 3/4 oz
+    prep: fresh
+notes: From the Detroit Athletic Club around 1915, revived by Murray Stenson in Seattle in the 2000s.

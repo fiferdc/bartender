@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../../schemas/cocktail.schema.json
+name: Aperol Spritz
+description: "Aperol, prosecco and soda over ice: 3, 2, 1."
+family: spritz
+method: build
+glass: wine
+ice: cubes
+tags: [classic, sparkling, low-abv]
+ingredients:
+  - item: prosecco
+    amount: 3 oz
+  - item: aperol
+    amount: 2 oz
+    bottle: aperol
+  - item: soda_water
+    amount: 1 oz
+  - item: orange
+    application: garnish
+    amount: 1 slice
+technique: Pour the prosecco first and the Aperol after, so it doesn't sink to the bottom. Stir once, gently.

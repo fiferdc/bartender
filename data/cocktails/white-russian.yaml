@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../../schemas/cocktail.schema.json
+name: White Russian
+description: Mr Black and a little vodka over ice, finished with milk or cream.
+family: other
+method: build
+glass: rocks
+ice: cubes
+tags: [classic, coffee, creamy]
+ingredients:
+  - item: coffee_liqueur
+    amount: 1 1/2 oz
+    bottle: mr-black-cold-brew
+  - item: vodka
+    amount: 1/2 oz
+    bottle: smirnoff-no-21
+  - item: milk
+    application: float
+    amount: 1 oz
+    alternatives: [cream]
+    prep: or creamer, or a dairy-free alternative
+technique: Pour the milk in last so it clouds down through the drink; stir it in as you drink.
+notes: Mr Black's version leads with the coffee liqueur rather than the vodka, so it's richer in coffee and lighter in alcohol than the classic (2 oz vodka, 1 oz coffee liqueur, 1 oz cream).
+source: Mr Black

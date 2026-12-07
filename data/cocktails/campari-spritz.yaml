@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=../../schemas/cocktail.schema.json
+name: Campari Spritz
+description: "A spritz made with Campari: more bitter, less sweet."
+family: spritz
+method: build
+glass: wine
+ice: cubes
+tags: [classic, sparkling, bitter]
+ingredients:
+  - item: prosecco
+    amount: 3 oz
+  - item: campari
+    amount: 1 1/2 oz
+    bottle: campari
+  - item: soda_water
+    amount: 1 oz
+  - item: orange
+    application: garnish
+    amount: 1 slice

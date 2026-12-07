@@ -126,6 +126,12 @@ for (const f of families?.families ?? []) {
   if (f?.anchor && !(f.variants ?? []).some((v) => v?.name === f.anchor)) {
     warnings.push(`${famFile}: ${f.family}: anchor "${f.anchor}" isn't one of its variants`);
   }
+  for (const v of f?.variants ?? []) {
+    if (!v?.needs) warnings.push(`${famFile}: ${f.family} › ${v?.name}: no "needs", so "can make" can't be worked out`);
+    for (const id of [v?.needs ?? []].flat(2)) {
+      if (!items[id]) errors.push(`${famFile}: ${f.family} › ${v?.name}: unknown item "${id}" in needs`);
+    }
+  }
 }
 
 for (const w of warnings) console.warn(`warning: ${w}`);

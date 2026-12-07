@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../../schemas/cocktail.schema.json
+name: Vesper
+description: "Gin, vodka and Lillet, shaken: James Bond's Martini."
+family: martini_manhattan
+method: shake
+glass: martini
+tags: [classic, spirit-forward]
+ingredients:
+  - item: london_dry_gin
+    amount: 3 oz
+  - item: vodka
+    amount: 1 oz
+  - item: quinquina
+    amount: 1/2 oz
+    bottle: Lillet Blanc
+  - item: lemon_peel
+    application: garnish
+    prep: a long, thin strip
+notes: |
+  From Ian Fleming's Casino Royale, 1953. The Kina Lillet he named no longer exists; Cocchi Americano is closer to it than today's Lillet Blanc. It's a big drink, so halve it if you like.

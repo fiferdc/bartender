@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../../schemas/cocktail.schema.json
+name: Slow Negroni
+description: "Sloe gin in place of gin: fruitier, softer and lower in alcohol."
+family: martini_manhattan
+method: stir
+glass: rocks
+ice: large_cube
+tags: [modern, bitter]
+ingredients:
+  - item: sloe_gin
+    amount: 1 oz
+    bottle: plymouth-sloe-gin
+  - item: campari
+    amount: 1 oz
+    bottle: campari
+  - item: sweet_vermouth
+    amount: 1 oz
+  - item: orange_peel
+    application: garnish
+    prep: expressed over the drink
+notes: For more backbone, make it 3/4 oz sloe gin and 1/4 oz London dry gin.

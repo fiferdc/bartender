@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=../../schemas/cocktail.schema.json
+name: Black Russian
+description: Vodka and coffee liqueur over ice.
+family: other
+method: build
+glass: rocks
+ice: large_cube
+tags: [classic, coffee]
+ingredients:
+  - item: vodka
+    amount: 2 oz
+  - item: coffee_liqueur
+    amount: 1 oz
+    bottle: mr-black-cold-brew
+notes: Created in 1949 at the Hotel Metropole in Brussels.

@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../../schemas/cocktail.schema.json
+name: Pisco Sour
+description: Pisco, lime and sugar under a thick foam dotted with bitters.
+family: sour
+method: dry_shake
+glass: coupe
+tags: [classic]
+ingredients:
+  - item: pisco
+    amount: 2 oz
+  - item: lime_juice
+    amount: 1 oz
+    prep: fresh
+  - item: simple_syrup
+    amount: 3/4 oz
+  - item: egg_white
+    amount: 1
+  - item: angostura_bitters
+    application: garnish
+    amount: 3 dashes
+    prep: dotted on the foam
+notes: This is the Peruvian version. The Chilean one leaves out the egg white and bitters.

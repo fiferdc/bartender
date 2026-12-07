@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../../schemas/cocktail.schema.json
+name: Monte Carlo
+description: Rye sweetened with Bénédictine instead of vermouth.
+family: martini_manhattan
+method: stir
+glass: coupe
+tags: [classic, spirit-forward]
+ingredients:
+  - item: rye_whiskey
+    amount: 2 oz
+    bottle: sazerac-rye
+  - item: benedictine
+    amount: 1/2 oz
+    bottle: benedictine-dom
+  - item: angostura_bitters
+    amount: 2 dashes
+  - item: lemon_peel
+    application: garnish
+    prep: expressed over the drink
+source: David Embury, The Fine Art of Mixing Drinks, 1948

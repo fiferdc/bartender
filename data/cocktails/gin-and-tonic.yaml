@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=../../schemas/cocktail.schema.json
+name: Gin and Tonic
+description: Gin and tonic water over plenty of ice.
+family: highball
+method: build
+glass: highball
+ice: cubes
+tags: [classic, refreshing]
+ingredients:
+  - item: london_dry_gin
+    amount: 2 oz
+    bottle: bombay-sapphire
+  - item: tonic_water
+    application: top
+  - item: lime
+    application: garnish
+    amount: 1 wedge
+technique: |
+  Fill the glass with ice so the drink stays cold and the tonic stays lively. About 1 part gin to 2 or 3 of tonic.

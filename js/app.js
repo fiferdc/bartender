@@ -187,15 +187,64 @@ function resolveBottle(ref) {
 
 /* ---------- images ---------- */
 
-/** A generated bottle silhouette, tinted by type, used when there's no photo. */
+/**
+ * The usual colour of each ingredient in the bottle, as [hue, saturation %, lightness %].
+ * An ingredient without an entry takes its parent's (islay_scotch -> scotch), then its kind's.
+ */
+const CLEAR = [205, 18, 82];
+const LIQUID_COLORS = {
+  // whiskey: amber to copper; Scotch more golden
+  whiskey: [30, 75, 38], bourbon: [26, 80, 36], rye_whiskey: [20, 75, 35], tennessee_whiskey: [28, 75, 36],
+  scotch: [38, 75, 42], islay_scotch: [45, 65, 54], irish_whiskey: [40, 72, 46], japanese_whisky: [36, 70, 44],
+  canadian_whisky: [34, 70, 44],
+  // clear spirits
+  gin: CLEAR, vodka: CLEAR, genever: [45, 30, 76], old_tom_gin: [45, 35, 78], aquavit: [48, 35, 78],
+  white_rum: CLEAR, rhum_agricole: CLEAR, cachaca: CLEAR, pisco: CLEAR, agave_spirit: CLEAR, blanco_tequila: CLEAR, mezcal: CLEAR,
+  // rum
+  rum: [30, 75, 36], aged_rum: [30, 80, 38], dark_rum: [18, 70, 18], jamaican_rum: [30, 70, 36], demerara_rum: [22, 75, 24], overproof_rum: [32, 70, 40],
+  // aged agave and brandy
+  tequila: [45, 70, 56], reposado_tequila: [45, 70, 56], anejo_tequila: [32, 75, 42],
+  brandy: [20, 75, 30], cognac: [20, 75, 30], armagnac: [18, 70, 27], apple_brandy: [30, 70, 40],
+  anise_spirit: [52, 70, 55], absinthe: [95, 55, 42],
+  // liqueurs
+  orange_liqueur: CLEAR, dry_curacao: [30, 80, 45], maraschino_liqueur: CLEAR, elderflower_liqueur: [50, 60, 72],
+  coffee_liqueur: [20, 40, 9], amaretto: [25, 75, 32], creme_de_cassis: [320, 55, 20], creme_de_cacao: [25, 45, 25],
+  creme_de_menthe: [140, 60, 38], creme_de_violette: [270, 45, 45], falernum: [45, 40, 72], allspice_dram: [10, 70, 22],
+  green_chartreuse: [85, 60, 42], yellow_chartreuse: [52, 85, 55], benedictine: [32, 80, 38], drambuie: [36, 85, 42],
+  sloe_gin: [345, 65, 26],
+  // amari and aperitivi
+  bitter_aperitivo: [355, 80, 40], light_aperitivo: [18, 95, 52], gentian_liqueur: [50, 70, 65],
+  amaro: [20, 60, 18], fernet: [30, 30, 11], amer_picon: [22, 70, 30],
+  // fortified wine
+  vermouth: [8, 65, 24], sweet_vermouth: [8, 65, 24], dry_vermouth: [55, 40, 78], blanc_vermouth: [50, 35, 82],
+  quinquina: [48, 70, 65], sherry: [35, 70, 45], fino_sherry: [52, 55, 72], amontillado_sherry: [35, 75, 42],
+  oloroso_sherry: [22, 70, 30], pedro_ximenez_sherry: [15, 60, 14], port: [350, 65, 22], tawny_port: [18, 65, 34],
+  sparkling_wine: [55, 60, 75], red_wine: [350, 60, 24],
+  // bitters
+  aromatic_bitters: [10, 60, 20], creole_bitters: [355, 75, 38], orange_bitters: [25, 75, 40], black_walnut_bitters: [25, 45, 14],
+};
+const KIND_COLORS = {
+  spirit: CLEAR, liqueur: [35, 70, 45], amaro: [15, 60, 20], fortified: [30, 60, 35], bitters: [15, 55, 20], wine: [350, 60, 24],
+};
+
+function liquidColor(type) {
+  for (const id of lineage(type)) if (LIQUID_COLORS[id]) return LIQUID_COLORS[id];
+  return KIND_COLORS[kindOf(type)] || [30, 30, 45];
+}
+
+/** A generated bottle silhouette, coloured like what's usually in it, used when there's no photo. */
 function placeholderImage(type) {
-  const hue = [...norm(type)].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 360, 17);
+  const [h, s, l] = liquidColor(type);
+  const hsl = (dl, ds = 0) => `hsl(${h} ${Math.max(0, Math.min(100, s + ds))}% ${Math.max(4, Math.min(94, l + dl))}%)`;
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 200">
     <defs><linearGradient id="g" x1="0" x2="1">
-      <stop offset="0" stop-color="hsl(${hue} 45% 26%)"/><stop offset=".45" stop-color="hsl(${hue} 55% 44%)"/><stop offset="1" stop-color="hsl(${hue} 45% 22%)"/>
+      <stop offset="0" stop-color="${hsl(-14)}"/><stop offset=".42" stop-color="${hsl(7, 5)}"/><stop offset="1" stop-color="${hsl(-18)}"/>
     </linearGradient></defs>
-    <path d="M50 8h20v10h-2v34c0 10 22 20 22 44v92a6 6 0 0 1-6 6H36a6 6 0 0 1-6-6V96c0-24 22-34 22-44V18h-2z" fill="url(#g)"/>
-    <rect x="36" y="112" width="48" height="40" rx="3" fill="hsl(${hue} 30% 88%)" opacity=".8"/>
+    <path d="M50 8h20v10h-2v34c0 10 22 20 22 44v92a6 6 0 0 1-6 6H36a6 6 0 0 1-6-6V96c0-24 22-34 22-44V18h-2z" fill="url(#g)" stroke="#00000040"/>
+    <rect x="49" y="5" width="22" height="15" rx="2" fill="#2b231d"/>
+    <rect x="38" y="100" width="5" height="84" rx="2.5" fill="#fff" opacity=".16"/>
+    <rect x="36" y="112" width="48" height="40" rx="3" fill="hsl(40 30% 90%)" opacity=".9"/>
+    <rect x="42" y="128" width="36" height="4" rx="1" fill="${hsl(-10)}"/>
   </svg>`;
   return 'data:image/svg+xml,' + encodeURIComponent(svg);
 }
@@ -369,8 +418,13 @@ async function loadFamilies() {
       name: String(v?.name ?? ''),
       base: strs(v?.base),
       ingredients: strs(v?.ingredients),
+      // Each need is a list of ingredient ids, any one of which will do.
+      needs: (Array.isArray(v?.needs) ? v.needs : []).map(strs).filter((alts) => alts.length),
       swap: v?.swap ? String(v.swap) : '',
     }));
+    for (const v of variants) {
+      for (const id of v.needs.flat()) if (!state.items[id]) problem(`families.yaml: ${v.name}: "${id}" isn't in ingredients.yaml.`);
+    }
     const anchor = f?.anchor ? String(f.anchor) : variants[0]?.name || '';
     return { id: String(f?.family ?? `family_${n + 1}`), name: f?.name ? String(f.name) : anchor, glass: f?.glass ? String(f.glass) : '', garnish: [f?.garnish ?? []].flat().map(String), template: String(f?.template ?? ''), anchor, variants };
   });
@@ -927,7 +981,10 @@ function renderCocktailList() {
   draw();
 }
 
-const bottleLink = (b) => `<a href="#/bar/${encodeURIComponent(b.id)}">${esc(b.name)}</a>`;
+const bottleLink = (b, { short = false } = {}) => `<a href="#/bar/${encodeURIComponent(b.id)}">${esc(short ? shortName(b) : b.name)}</a>`;
+
+/** The bottle's name without its category (Sazerac, not Sazerac Rye), for the Essentials tab. */
+const shortName = (b) => b.short || b.name;
 
 const LINE_SUFFIX = { rinse: ', to rinse', top: ', to top', rim: ', for the rim', float: ', floated', muddle: ', muddled' };
 
@@ -1045,11 +1102,11 @@ function slotSummary({ s, status, close }) {
     return s.pick
       .map((ref) => {
         const b = resolveBottle(ref);
-        return b ? `<span class="pick">${esc(b.name)}</span>` : `<span class="pick not-owned" title="Not in your bar">${esc(ref)}</span>`;
+        return b ? `<span class="pick" title="${esc(b.name)}">${esc(shortName(b))}</span>` : `<span class="pick not-owned" title="Not in your bar">${esc(ref)}</span>`;
       })
       .join('');
   }
-  if (status === 'close') return `<span class="hint">Swap: ${esc(close[0].name)}</span>`;
+  if (status === 'close') return `<span class="hint">Swap: ${esc(shortName(close[0]))}</span>`;
   return `<span class="hint">${status === 'have' ? 'No bottle chosen' : 'Not in your bar'}</span>`;
 }
 
@@ -1105,7 +1162,7 @@ function renderEssentials() {
 /** A pick or "good buy": a link when it's in your bar, otherwise the name with a shop link. */
 function bottleRefHtml(ref) {
   const b = resolveBottle(ref);
-  if (b) return `<a class="owned" href="#/bar/${encodeURIComponent(b.id)}" title="In your bar">${esc(b.name)}</a>`;
+  if (b) return `<a class="owned" href="#/bar/${encodeURIComponent(b.id)}" title="In your bar: ${esc(b.name)}">${esc(shortName(b))}</a>`;
   return `${esc(ref)} <a class="shop" href="https://www.totalwine.com/search/all?text=${encodeURIComponent(ref)}" target="_blank" rel="noopener">Shop ↗</a>`;
 }
 
@@ -1122,7 +1179,7 @@ function renderSlot(item) {
   const { s, status, others, close, drinks } = r;
   const list = (refs) => `<ul class="sheet-ings">${refs.map((x) => `<li>${x}</li>`).join('')}</ul>`;
   // Many matching bottles (bourbon) are summed up with a link to the bar, searched for this ingredient.
-  const shown = others.slice(0, 4).map(bottleLink);
+  const shown = others.slice(0, 4).map((b) => bottleLink(b, { short: true }));
   if (others.length > 4) shown.push(`<a href="#/bar" data-bar-q="${esc(itemName(item))}">and ${others.length - 4} more</a>`);
 
   showModal(
@@ -1134,7 +1191,7 @@ function renderSlot(item) {
         ${s.pick.length ? list(s.pick.map(bottleRefHtml)) : '<p class="slot-empty">None chosen yet. Add <code>pick:</code> in <code>data/essentials.yaml</code>.</p>'}
         ${s.buy.length ? `<h2 class="rc-head">Good buys</h2>${list(s.buy.map(bottleRefHtml))}` : ''}
         ${others.length ? `<h2 class="rc-head">Also in your bar</h2>${list(shown)}` : ''}
-        ${status === 'close' ? `<h2 class="rc-head">Closest swap</h2>${list(close.map(bottleLink))}` : ''}
+        ${status === 'close' ? `<h2 class="rc-head">Closest swap</h2>${list(close.map((b) => bottleLink(b, { short: true })))}` : ''}
         <h2 class="rc-head">Cocktails</h2>
         ${
           drinks.length
@@ -1160,10 +1217,40 @@ document.addEventListener('click', (e) => {
 
 /* ---------- Families view ---------- */
 
-const nameKey = (s) => norm(s).replace(/&/g, 'and').replace(/[^a-z0-9]/g, '');
+const nameKey = (s) => norm(s).replace(/^the /, '').replace(/&/g, 'and').replace(/[^a-z0-9]/g, '');
 
 /** Your recipe with this name, if there is one (custom recipes don't count as the classic). */
 const recipeFor = (name) => state.cocktails.find((c) => !c.custom && nameKey(c.name) === nameKey(name));
+
+/**
+ * Whether your bar can make a family variant. Your recipe, when there is one, decides;
+ * otherwise each of the variant's needs is checked against your bottles, like a recipe's
+ * shelf ingredients (an exact or broader match is "have", a sibling is a "close" swap).
+ */
+function variantReadiness(v, c = recipeFor(v.name)) {
+  if (c) return readiness(c);
+  if (!v.needs.length) return null;
+  const label = (alts) => alts.map(itemName).join(' or ');
+  const missing = [];
+  const swaps = [];
+  for (const alts of v.needs) {
+    const shelfAlts = alts.filter(isShelf);
+    if (!shelfAlts.length) continue; // fresh ingredients and mixers are assumed on hand
+    const results = state.bottles.flatMap((b) => shelfAlts.map((want) => matchBottle(b.type, want)));
+    if (results.includes('have')) continue;
+    (results.includes('close') ? swaps : missing).push(label(shelfAlts));
+  }
+  if (missing.length) return { cls: 'need', text: `Need ${joinAnd(missing)}` };
+  if (swaps.length) return { cls: 'swap', text: `Ready with a swap for ${joinAnd(swaps)}` };
+  return { cls: 'ok', text: 'Ready to make' };
+}
+
+/** "n can make" under a family's variant count: red for none, yellow for some, green for all. */
+function famReady(f) {
+  const n = f.variants.filter((v) => variantReadiness(v)?.cls === 'ok').length;
+  const cls = n === 0 ? 'none' : n === f.variants.length ? 'all' : 'some';
+  return `<span class="fam-ready ${cls}">${n} can make</span>`;
+}
 
 function renderFamilies() {
   app.innerHTML = `
@@ -1181,7 +1268,7 @@ function renderFamilies() {
             <span class="slot-name">${esc(f.name)}</span>
             ${f.template ? `<span class="fam-template">${esc(cap(f.template))}</span>` : ''}
           </span>
-          <span class="slot-picks">${plural(f.variants.length, 'variant')}</span>
+          <span class="slot-picks">${plural(f.variants.length, 'variant')}${famReady(f)}</span>
         </a>`,
               )
               .join('')
@@ -1201,10 +1288,11 @@ function renderFamily(id) {
   }
   const variant = (v) => {
     const c = recipeFor(v.name);
-    const r = c && readiness(c);
+    const r = variantReadiness(v, c);
+    const dot = r ? `<span class="slot-dot ${{ ok: 'have', swap: 'close', need: 'need' }[r.cls]}" title="${esc(r.text)}"></span>` : '';
     const name = c
-      ? `<a href="#/cocktails/${encodeURIComponent(c.slug)}" title="${esc(r.text)}"><span class="slot-dot ${{ ok: 'have', swap: 'close', need: 'need' }[r.cls]}"></span>${esc(v.name)}</a>`
-      : esc(v.name);
+      ? `<a href="#/cocktails/${encodeURIComponent(c.slug)}" title="${esc(r.text)}">${dot}${esc(v.name)}</a>`
+      : `<span title="${esc(r?.text || '')}">${dot}${esc(v.name)}</span>`;
     return `
           <li class="fam-variant${v.name === f.anchor ? ' anchor' : ''}">
             <h3>${name}${v.name === f.anchor ? ' <span class="fam-anchor">Anchor</span>' : ''}</h3>
@@ -1218,7 +1306,7 @@ function renderFamily(id) {
         <p class="slot-why">${esc(cap(f.template))}.</p>
         <h2 class="rc-head">Variants</h2>
         <ul class="fam-variants">${f.variants.map(variant).join('')}</ul>
-        ${f.variants.some((v) => recipeFor(v.name)) ? '<p class="fam-legend"><span class="slot-dot have"></span> In your recipes; the dot shows whether you can make it.</p>' : ''}`,
+        <p class="fam-legend"><span class="slot-dot have"></span> can make · <span class="slot-dot close"></span> with a swap · <span class="slot-dot need"></span> missing a bottle${f.variants.some((v) => recipeFor(v.name)) ? '. Underlined names open your recipe.' : ''}</p>`,
     { closeHref: '#/families', closeLabel: 'families', listId: 'fam-list', cls: 'fam-sheet' },
   );
 }
