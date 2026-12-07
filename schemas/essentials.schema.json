@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "essentials.schema.json",
+  "title": "Bar Essentials",
+  "description": "What a well-stocked bar needs, in tiers, with the bottles you've chosen for each slot.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["tiers"],
+  "properties": {
+    "tiers": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/tier" }
+    }
+  },
+  "$defs": {
+    "bottleRef": {
+      "description": "A bar.yaml id (links to your bottle) or a bottle name.",
+      "type": "string",
+      "minLength": 1
+    },
+    "bottleRefs": {
+      "anyOf": [
+        { "$ref": "#/$defs/bottleRef" },
+        { "type": "array", "items": { "$ref": "#/$defs/bottleRef" } }
+      ]
+    },
+    "tier": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "slots"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "slots": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/slot" }
+        }
+      }
+    },
+    "slot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["item"],
+      "properties": {
+        "item": {
+          "description": "The ingredient id from data/ingredients.yaml. Any bottle of that type, or a more specific one, stocks the slot.",
+          "type": "string",
+          "pattern": "^[a-z0-9]+(_[a-z0-9]+)*$"
+        },
+        "pick": { "$ref": "#/$defs/bottleRefs", "description": "The bottle(s) you've chosen for this slot, e.g. [wild-turkey-101]." },
+        "buy": { "$ref": "#/$defs/bottleRefs", "description": "Good-value bottles to buy or restock with, best value first." },
+        "why": { "description": "What it's for. Markdown allowed.", "type": "string" }
+      }
+    }
+  }
+}

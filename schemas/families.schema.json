@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "families.schema.json",
+  "title": "Cocktail families",
+  "description": "Classic cocktails grouped by a shared template, with the variants of each.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["families"],
+  "properties": {
+    "families": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/family" }
+    }
+  },
+  "$defs": {
+    "strings": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "garnish": { "enum": ["peel", "wheel", "wedge", "cherry", "olive", "mint", "straw", "sugar_rim", "bitters"] },
+    "family": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["family", "template", "variants"],
+      "properties": {
+        "family": {
+          "description": "snake_case id, used in the page address.",
+          "type": "string",
+          "pattern": "^[a-z0-9]+(_[a-z0-9]+)*$"
+        },
+        "name": { "description": "What the list shows. Defaults to the anchor.", "type": "string", "minLength": 1 },
+        "glass": {
+          "description": "The glass that represents the family.",
+          "enum": ["rocks", "double_rocks", "coupe", "nick_and_nora", "martini", "highball", "collins", "mug", "snifter", "sour"]
+        },
+        "garnish": {
+          "description": "Garnish(es) drawn on the glass icon.",
+          "anyOf": [
+            { "$ref": "#/$defs/garnish" },
+            { "type": "array", "items": { "$ref": "#/$defs/garnish" } }
+          ]
+        },
+        "template": { "description": "The structural pattern every variant shares.", "type": "string", "minLength": 1 },
+        "anchor": { "description": "The variant the family is named after.", "type": "string", "minLength": 1 },
+        "variants": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/variant" }
+        }
+      }
+    },
+    "variant": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "base": { "$ref": "#/$defs/strings", "description": "The base spirit(s)." },
+        "ingredients": { "$ref": "#/$defs/strings", "description": "Every ingredient, without amounts." },
+        "swap": { "description": "What changes relative to the anchor. Leave it off the anchor.", "type": "string" }
+      }
+    }
+  }
+}

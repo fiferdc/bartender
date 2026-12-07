@@ -1,6 +1,8 @@
-// Bartender: reads data/*.yaml in the browser and renders the Cocktails and Bar views.
+// Bartender: reads data/*.yaml in the browser and renders the Cocktails, Bar, Essentials and Families views.
 // Recipe steps are generated here, client-side, from each recipe's method and the
 // application of each ingredient (see schemas/cocktail.schema.json).
+
+import { glassSvg } from './glass-icons.js';
 
 const state = {
   kinds: {},
@@ -9,6 +11,8 @@ const state = {
   byId: new Map(),
   cocktails: [],
   bySlug: new Map(),
+  tiers: [],
+  families: [],
   problems: [],
 };
 
@@ -342,6 +346,34 @@ async function loadCocktails() {
     }
   });
   state.cocktails.sort((a, b) => a.name.localeCompare(b.name));
+}
+
+async function loadEssentials() {
+  const doc = window.jsyaml.load(await fetchText('data/essentials.yaml')) || {};
+  const asList = (v) => (Array.isArray(v) ? v : v != null ? [v] : []).map(String);
+  state.tiers = (Array.isArray(doc.tiers) ? doc.tiers : []).map((t, n) => ({
+    name: t?.name ? String(t.name) : `Tier ${n + 1}`,
+    slots: (Array.isArray(t?.slots) ? t.slots : []).map((s) => {
+      const item = String(s?.item ?? '');
+      if (!state.items[item]) problem(`essentials.yaml: "${item}" isn't in ingredients.yaml.`);
+      return { item, pick: asList(s?.pick), buy: asList(s?.buy), why: s?.why ? String(s.why) : '' };
+    }),
+  }));
+}
+
+async function loadFamilies() {
+  const doc = window.jsyaml.load(await fetchText('data/families.yaml')) || {};
+  const strs = (v) => (Array.isArray(v) ? v : v != null ? [v] : []).map(String);
+  state.families = (Array.isArray(doc.families) ? doc.families : []).map((f, n) => {
+    const variants = (Array.isArray(f?.variants) ? f.variants : []).map((v) => ({
+      name: String(v?.name ?? ''),
+      base: strs(v?.base),
+      ingredients: strs(v?.ingredients),
+      swap: v?.swap ? String(v.swap) : '',
+    }));
+    const anchor = f?.anchor ? String(f.anchor) : variants[0]?.name || '';
+    return { id: String(f?.family ?? `family_${n + 1}`), name: f?.name ? String(f.name) : anchor, glass: f?.glass ? String(f.glass) : '', garnish: [f?.garnish ?? []].flat().map(String), template: String(f?.template ?? ''), anchor, variants };
+  });
 }
 
 /** For each shelf ingredient in each cocktail, work out whether your bar covers it. */
@@ -929,18 +961,28 @@ function renderCocktail(slug) {
     document.body.classList.remove('detail-open');
     return renderNotFound('#/cocktails', 'Cocktails', 'That cocktail doesn’t exist.');
   }
-  modalRoot.innerHTML = `
-    <div class="modal" id="modal">
-    <article class="sheet vintage" role="dialog" aria-modal="true" aria-labelledby="sheet-title" tabindex="-1">
-      <a class="sheet-close" id="sheet-close" href="#/cocktails" aria-label="Close and go back to cocktails"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1l12 12M13 1L1 13" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/></svg></a>
-      <div class="sheet-inner">
+  showModal(
+    `
         <h1 class="drink-name" id="sheet-title">${esc(c.name)}</h1>
         ${c.custom ? `<p class="sheet-custom">Custom${c.basedOn ? ` · a riff on ${esc(c.basedOn)}` : ''}</p>` : ''}
         <h2 class="rc-head">Ingredients</h2>
         <ul class="sheet-ings">${c.ingredients.filter((i) => i.application !== 'garnish').map(ingLine).join('')}</ul>
         <h2 class="rc-head">Instructions</h2>
-        <ol class="sheet-steps">${generateSteps(c).map((s) => `<li>${esc(s)}</li>`).join('')}</ol>
-      </div>
+        <ol class="sheet-steps">${generateSteps(c).map((s) => `<li>${esc(s)}</li>`).join('')}</ol>`,
+    { closeHref: '#/cocktails', closeLabel: 'cocktails', listId: 'drink-list' },
+  );
+}
+
+/**
+ * A card shown as a modal over a list view. Phones: full-screen. Wider screens: a card whose top
+ * lines up with the top of the list (`listId`), over the dimmed list.
+ */
+function showModal(inner, { closeHref, closeLabel, listId, cls = '' }) {
+  modalRoot.innerHTML = `
+    <div class="modal" id="modal">
+    <article class="sheet vintage ${cls}" role="dialog" aria-modal="true" aria-labelledby="sheet-title" tabindex="-1">
+      <a class="sheet-close" id="sheet-close" href="${closeHref}" aria-label="Close and go back to ${esc(closeLabel)}"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1l12 12M13 1L1 13" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/></svg></a>
+      <div class="sheet-inner">${inner}</div>
     </article>
     </div>`;
 
@@ -955,9 +997,9 @@ function renderCocktail(slug) {
   });
   // Clicking the dimmed area around the card closes it.
   const modal = document.getElementById('modal');
-  // On wider screens the card starts level with the top of the cocktail grid (or just under the
-  // top bar, if you've scrolled the grid's top out of view). Phones ignore this: the card is full-screen.
-  const gridTop = document.getElementById('drink-list')?.getBoundingClientRect().top ?? 0;
+  // On wider screens the card starts level with the top of the list (or just under the
+  // top bar, if you've scrolled the list's top out of view). Phones ignore this: the card is full-screen.
+  const gridTop = document.getElementById(listId)?.getBoundingClientRect().top ?? 0;
   // The header's bottom edge: the masthead, plus the menu row under it on desktop (on phones the
   // tabs sit at the bottom of the screen and don't count).
   const tabs = document.querySelector('.tabs')?.getBoundingClientRect();
@@ -970,6 +1012,215 @@ function renderCocktail(slug) {
     if (e.target === modal) closeBtn.click();
   });
   modal.querySelector('.sheet').focus({ preventScroll: true });
+}
+
+/* ---------- Essentials view ---------- */
+
+/**
+ * Does your bar stock this slot? Bottles of the slot's type (or a more specific one) stock it;
+ * failing that, a close swap (aged rum for white rum) is shown. Your picks count if they're in your bar.
+ */
+function slotStatus(s) {
+  const chosen = s.pick.map(resolveBottle).filter(Boolean);
+  const matches = state.bottles.filter((b) => matchBottle(b.type, s.item) === 'have' && !chosen.includes(b));
+  const have = [...chosen, ...matches];
+  const close = have.length ? [] : state.bottles.filter((b) => matchBottle(b.type, s.item) === 'close');
+  return { chosen, others: matches, close, status: have.length ? 'have' : close.length ? 'close' : 'need' };
+}
+
+const slotRows = () =>
+  state.tiers.map((t) => ({ ...t, rows: t.slots.map((s) => ({ s, ...slotStatus(s), drinks: cocktailsForSlot(s.item) })) }));
+
+/** Cocktails that call for this slot's ingredient (or a kind of it), including as an option. */
+const cocktailsForSlot = (item) =>
+  state.cocktails.filter((c) =>
+    c.ingredients.some((i) => i.application !== 'garnish' && [i.item, ...i.alternatives].some((id) => related(id, item))),
+  );
+
+const SLOT_STATUS = { have: 'Stocked', close: 'Swap', need: 'Need' };
+
+/** What the list row says on the right: your chosen bottles, or else the state of the slot. */
+function slotSummary({ s, status, close }) {
+  if (s.pick.length) {
+    return s.pick
+      .map((ref) => {
+        const b = resolveBottle(ref);
+        return b ? `<span class="pick">${esc(b.name)}</span>` : `<span class="pick not-owned" title="Not in your bar">${esc(ref)}</span>`;
+      })
+      .join('');
+  }
+  if (status === 'close') return `<span class="hint">Swap: ${esc(close[0].name)}</span>`;
+  return `<span class="hint">${status === 'have' ? 'No bottle chosen' : 'Not in your bar'}</span>`;
+}
+
+function slotRow(r) {
+  return `
+    <a class="slot-row" href="#/essentials/${encodeURIComponent(r.s.item)}">
+      <span class="slot-dot ${r.status}" title="${SLOT_STATUS[r.status]}"></span>
+      <span class="sr-only">${SLOT_STATUS[r.status]}:</span>
+      <span class="slot-name">${esc(cap(itemName(r.s.item)))}</span>
+      <span class="slot-picks">${slotSummary(r)}</span>
+    </a>`;
+}
+
+function renderEssentials() {
+  const tiers = slotRows();
+  const all = tiers.flatMap((t) => t.rows);
+  const count = (rows) => rows.filter((r) => r.status === 'have').length;
+
+  app.innerHTML = `
+    <section class="view">
+      <h1 class="sr-only">Essentials</h1>
+      <p class="ess-intro">You have <strong>${count(all)} of ${all.length}</strong> essentials stocked.</p>
+      <div id="ess-list">
+      ${
+        tiers.length
+          ? tiers
+              .map((t, n) => {
+                const key = `ess-${n}`;
+                return `
+          <details class="kind-group" data-kind="${key}"${ui.barCollapsed.has(key) ? '' : ' open'}>
+            <summary><h2 class="drink-name">${esc(t.name)}</h2><span class="kg-count" title="Stocked">${count(t.rows)}/${t.rows.length}</span></summary>
+            <div class="slot-list">${t.rows.map(slotRow).join('')}</div>
+          </details>`;
+              })
+              .join('')
+          : emptyState('No essentials yet. Add tiers to <code>data/essentials.yaml</code>.')
+      }
+      </div>
+    </section>`;
+
+  app.querySelector('.view').addEventListener(
+    'toggle',
+    (e) => {
+      if (!e.target.matches?.('.kind-group')) return;
+      const key = e.target.dataset.kind;
+      e.target.open ? ui.barCollapsed.delete(key) : ui.barCollapsed.add(key);
+      saveCollapsed();
+    },
+    true,
+  );
+}
+
+/** A pick or "good buy": a link when it's in your bar, otherwise the name with a shop link. */
+function bottleRefHtml(ref) {
+  const b = resolveBottle(ref);
+  if (b) return `<a class="owned" href="#/bar/${encodeURIComponent(b.id)}" title="In your bar">${esc(b.name)}</a>`;
+  return `${esc(ref)} <a class="shop" href="https://www.totalwine.com/search/all?text=${encodeURIComponent(ref)}" target="_blank" rel="noopener">Shop ↗</a>`;
+}
+
+/** The detail card for one slot, over the Essentials list. */
+function renderSlot(item) {
+  const r = slotRows()
+    .flatMap((t) => t.rows)
+    .find((x) => x.s.item === item);
+  if (!r) {
+    closeModal();
+    document.body.classList.remove('detail-open');
+    return renderNotFound('#/essentials', 'Essentials', 'That isn’t on the essentials list.');
+  }
+  const { s, status, others, close, drinks } = r;
+  const list = (refs) => `<ul class="sheet-ings">${refs.map((x) => `<li>${x}</li>`).join('')}</ul>`;
+  // Many matching bottles (bourbon) are summed up with a link to the bar, searched for this ingredient.
+  const shown = others.slice(0, 4).map(bottleLink);
+  if (others.length > 4) shown.push(`<a href="#/bar" data-bar-q="${esc(itemName(item))}">and ${others.length - 4} more</a>`);
+
+  showModal(
+    `
+        <h1 class="drink-name" id="sheet-title">${esc(cap(itemName(item)))}</h1>
+        <p class="slot-status"><span class="slot-badge ${status}">${SLOT_STATUS[status]}</span></p>
+        ${s.why ? `<p class="slot-why">${window.marked.parseInline(s.why)}</p>` : ''}
+        <h2 class="rc-head">Your pick${s.pick.length === 1 ? '' : 's'}</h2>
+        ${s.pick.length ? list(s.pick.map(bottleRefHtml)) : '<p class="slot-empty">None chosen yet. Add <code>pick:</code> in <code>data/essentials.yaml</code>.</p>'}
+        ${s.buy.length ? `<h2 class="rc-head">Good buys</h2>${list(s.buy.map(bottleRefHtml))}` : ''}
+        ${others.length ? `<h2 class="rc-head">Also in your bar</h2>${list(shown)}` : ''}
+        ${status === 'close' ? `<h2 class="rc-head">Closest swap</h2>${list(close.map(bottleLink))}` : ''}
+        <h2 class="rc-head">Cocktails</h2>
+        ${
+          drinks.length
+            ? `<p class="slot-drinks"><a href="#/cocktails" data-slot="${esc(item)}">${plural(drinks.length, 'cocktail')} use${drinks.length === 1 ? 's' : ''} it ›</a></p>`
+            : '<p class="slot-empty">No recipes use it yet.</p>'
+        }`,
+    { closeHref: '#/essentials', closeLabel: 'essentials', listId: 'ess-list', cls: 'slot-sheet' },
+  );
+}
+
+// From a slot card: "N cocktails use it" opens the cocktail list filtered to that ingredient,
+// and "and N more" opens the bar searched for it.
+document.addEventListener('click', (e) => {
+  const q = e.target.closest?.('[data-bar-q]');
+  if (q) ui.barQuery = q.dataset.barQ;
+  const a = e.target.closest?.('[data-slot]');
+  if (!a) return;
+  ui.picks = new Set([filterOption(a.dataset.slot)]);
+  ui.drinkQuery = '';
+  ui.canMakeOnly = false;
+  ui.customOnly = false;
+});
+
+/* ---------- Families view ---------- */
+
+const nameKey = (s) => norm(s).replace(/&/g, 'and').replace(/[^a-z0-9]/g, '');
+
+/** Your recipe with this name, if there is one (custom recipes don't count as the classic). */
+const recipeFor = (name) => state.cocktails.find((c) => !c.custom && nameKey(c.name) === nameKey(name));
+
+function renderFamilies() {
+  app.innerHTML = `
+    <section class="view">
+      <h1 class="sr-only">Families</h1>
+      <div id="fam-list" class="slot-list fam-list">
+      ${
+        state.families.length
+          ? state.families
+              .map(
+                (f) => `
+        <a class="slot-row fam-row" href="#/families/${encodeURIComponent(f.id)}">
+          ${glassSvg(f.glass, { garnish: f.garnish, cls: 'fam-glass' })}
+          <span class="fam-text">
+            <span class="slot-name">${esc(f.name)}</span>
+            ${f.template ? `<span class="fam-template">${esc(cap(f.template))}</span>` : ''}
+          </span>
+          <span class="slot-picks">${plural(f.variants.length, 'variant')}</span>
+        </a>`,
+              )
+              .join('')
+          : emptyState('No families yet. Add them to <code>data/families.yaml</code>.')
+      }
+      </div>
+    </section>`;
+}
+
+/** The family's card: its template, then each variant with what it swaps. */
+function renderFamily(id) {
+  const f = state.families.find((x) => x.id === id);
+  if (!f) {
+    closeModal();
+    document.body.classList.remove('detail-open');
+    return renderNotFound('#/families', 'Families', 'That family doesn’t exist.');
+  }
+  const variant = (v) => {
+    const c = recipeFor(v.name);
+    const r = c && readiness(c);
+    const name = c
+      ? `<a href="#/cocktails/${encodeURIComponent(c.slug)}" title="${esc(r.text)}"><span class="slot-dot ${{ ok: 'have', swap: 'close', need: 'need' }[r.cls]}"></span>${esc(v.name)}</a>`
+      : esc(v.name);
+    return `
+          <li class="fam-variant${v.name === f.anchor ? ' anchor' : ''}">
+            <h3>${name}${v.name === f.anchor ? ' <span class="fam-anchor">Anchor</span>' : ''}</h3>
+            ${v.swap ? `<p class="fam-swap">${esc(cap(v.swap))}</p>` : ''}
+            ${v.ingredients.length ? `<p class="fam-ings">${v.ingredients.map(esc).join(' · ')}</p>` : ''}
+          </li>`;
+  };
+  showModal(
+    `
+        <h1 class="drink-name" id="sheet-title">${esc(f.name)}</h1>
+        <p class="slot-why">${esc(cap(f.template))}.</p>
+        <h2 class="rc-head">Variants</h2>
+        <ul class="fam-variants">${f.variants.map(variant).join('')}</ul>
+        ${f.variants.some((v) => recipeFor(v.name)) ? '<p class="fam-legend"><span class="slot-dot have"></span> In your recipes; the dot shows whether you can make it.</p>' : ''}`,
+    { closeHref: '#/families', closeLabel: 'families', listId: 'fam-list', cls: 'fam-sheet' },
+  );
 }
 
 /* ---------- routing ---------- */
@@ -993,29 +1244,38 @@ let prevRoute = '';
 const scrollMemory = new Map(); // list views remember where you were scrolled to
 
 function route() {
-  // #/cocktails is the default view; #/bar/<id> and #/cocktails/<slug> are detail pages.
+  // #/cocktails is the default view. #/bar/<id> is a bottle page; #/cocktails/<slug> and
+  // #/essentials/<item> and #/families/<id> open a card over their list.
   const [, view, rawId] = location.hash.replace(/^#/, '').split('/');
+  const tab = ['bar', 'essentials', 'families'].includes(view) ? view : 'cocktails';
   const id = rawId ? decodeURIComponent(rawId) : '';
-  const tab = view === 'bar' ? 'bar' : 'cocktails';
   const key = `${tab}/${id}`;
   if (lastRoute && !lastRoute.split('/')[1]) scrollMemory.set(lastRoute, window.scrollY);
   prevRoute = lastRoute;
 
   document.querySelectorAll('[data-tab]').forEach((a) => a.classList.toggle('active', a.dataset.tab === tab));
-  // A cocktail opens as a modal over the list, so the list stays put underneath it.
-  const modal = tab === 'cocktails' && !!id;
-  const listShowing = !!document.getElementById('drink-list');
+  // A card opens as a modal over its list, so the list stays put underneath it.
+  const hasModal = tab !== 'bar';
+  const modal = hasModal && !!id;
+  const LIST_IDS = { essentials: 'ess-list', families: 'fam-list', cocktails: 'drink-list' };
+  const listShowing = hasModal && !!document.getElementById(LIST_IDS[tab]);
   document.body.classList.toggle('detail-open', modal);
   if (!modal) closeModal();
 
   if (tab === 'bar') id ? renderBottle(id) : renderBarList();
-  else {
+  else if (tab === 'essentials') {
+    if (!listShowing) renderEssentials();
+    if (modal) renderSlot(id);
+  } else if (tab === 'families') {
+    if (!listShowing) renderFamilies();
+    if (modal) renderFamily(id);
+  } else {
     if (!listShowing) renderCocktailList();
     if (modal) renderCocktail(id);
   }
 
-  // Opening or closing a cocktail leaves the list where it was; other moves restore the view's scroll.
-  const listStayed = tab === 'cocktails' && listShowing;
+  // Opening or closing a card leaves the list where it was; other moves restore the view's scroll.
+  const listStayed = hasModal && listShowing;
   if (key !== lastRoute && !listStayed) window.scrollTo(0, id ? 0 : scrollMemory.get(key) || 0);
   lastRoute = key;
 }
@@ -1034,6 +1294,8 @@ async function init() {
     ['data/ingredients.yaml', loadIngredients],
     ['data/bar.yaml', loadBar],
     ['data/cocktails/index.json', loadCocktails],
+    ['data/essentials.yaml', loadEssentials],
+    ['data/families.yaml', loadFamilies],
   ];
   for (const [file, load] of steps) {
     try {

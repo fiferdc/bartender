@@ -386,7 +386,7 @@ bottles:
     links:
       Distiller: https://distiller.com/spirits/suntory-whisky-toki
 
-  # ---- gin, rum, brandy, absinthe ----
+  # ---- gin, vodka, rum, brandy, absinthe ----
   - id: bombay-sapphire
     name: Bombay Sapphire Gin
     distillery: Laverstoke Mill
@@ -403,6 +403,13 @@ bottles:
     abv: 40
     origin: Puerto Rico
     image: images/bottles/bacardi-gold.png
+
+  - id: smirnoff-no-21
+    name: Smirnoff No. 21 Vodka
+    distillery: Smirnoff
+    type: vodka
+    abv: 40
+    origin: USA
 
   - id: hennessy-vsop
     name: Hennessy VSOP Cognac

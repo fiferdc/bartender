@@ -30,6 +30,8 @@ const schemas = {
   ingredients: compile('schemas/ingredients.schema.json'),
   bar: compile('schemas/bar.schema.json'),
   cocktail: compile('schemas/cocktail.schema.json'),
+  essentials: compile('schemas/essentials.schema.json'),
+  families: compile('schemas/families.schema.json'),
 };
 
 function check(validate, data, rel) {
@@ -94,7 +96,39 @@ for (const f of files) {
   });
 }
 
+// ---- essentials ----
+const essFile = 'data/essentials.yaml';
+const essentials = readYaml(essFile);
+check(schemas.essentials, essentials, essFile);
+const looksLikeId = (ref) => typeof ref === 'string' && /^[a-z0-9]+(-[a-z0-9]+)+$/.test(ref);
+let slotCount = 0;
+for (const tier of essentials?.tiers ?? []) {
+  for (const slot of tier?.slots ?? []) {
+    slotCount++;
+    const label = `${essFile}: ${tier.name} › ${slot?.item}`;
+    if (slot?.item && !items[slot.item]) errors.push(`${label}: unknown item "${slot.item}"`);
+    for (const ref of [slot?.pick, slot?.buy].flat()) {
+      if (looksLikeId(ref) && !bottleIds.has(ref) && !bottleNames.has(ref.toLowerCase())) {
+        warnings.push(`${label}: "${ref}" looks like a bar id but isn't in ${barFile}`);
+      }
+    }
+  }
+}
+
+// ---- families ----
+const famFile = 'data/families.yaml';
+const families = readYaml(famFile);
+check(schemas.families, families, famFile);
+const famIds = new Set();
+for (const f of families?.families ?? []) {
+  if (famIds.has(f?.family)) errors.push(`${famFile}: duplicate family "${f.family}"`);
+  famIds.add(f?.family);
+  if (f?.anchor && !(f.variants ?? []).some((v) => v?.name === f.anchor)) {
+    warnings.push(`${famFile}: ${f.family}: anchor "${f.anchor}" isn't one of its variants`);
+  }
+}
+
 for (const w of warnings) console.warn(`warning: ${w}`);
 for (const e of errors) console.error(`error: ${e}`);
-console.log(`Checked ${Object.keys(items).length} ingredients, ${bottleIds.size} bottles, ${files.length} cocktails: ${errors.length} errors, ${warnings.length} warnings.`);
+console.log(`Checked ${Object.keys(items).length} ingredients, ${bottleIds.size} bottles, ${files.length} cocktails, ${slotCount} essentials, ${famIds.size} families: ${errors.length} errors, ${warnings.length} warnings.`);
 process.exit(errors.length ? 1 : 0);

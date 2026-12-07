@@ -1,0 +1,123 @@
+# yaml-language-server: $schema=../schemas/essentials.schema.json
+#
+# What a well-stocked home bar needs, in tiers. Each slot is one ingredient from
+# data/ingredients.yaml. The Essentials tab shows whether your bar covers it.
+#
+#   item   required. The ingredient id, e.g. bourbon. Any bottle of that type, or a more
+#          specific one (London dry gin for gin), stocks the slot.
+#   pick   the bottle(s) you've chosen for this slot: bar.yaml ids, e.g. [wild-turkey-101].
+#          A name that isn't in your bar shows as one to buy.
+#   buy    good-value bottles to buy or restock with, best value first. Same format as pick.
+#   why    what it's for. Markdown allowed.
+
+tiers:
+  - name: Must haves
+    slots:
+      - item: bourbon
+        pick: [old-grand-dad-114, wild-turkey-101]
+        buy: [wild-turkey-101, Evan Williams Bottled-in-Bond, Old Forester 100 Proof, buffalo-trace]
+        why: The workhorse. Higher proof (50% or more) stands up better in stirred drinks and sours.
+      - item: rye_whiskey
+        pick: [sazerac-rye]
+        buy: [Rittenhouse Rye Bottled-in-Bond, sazerac-rye, Old Overholt Bottled-in-Bond, Wild Turkey 101 Rye]
+        why: Spicier than bourbon. The classic choice for a Manhattan or Sazerac.
+      - item: london_dry_gin
+        pick: [bombay-sapphire]
+        buy: [Beefeater London Dry, Tanqueray, bombay-sapphire]
+        why: Martini, Negroni, sours and Collinses. Beefeater is the bartender's value standard.
+      - item: vodka
+        pick: [smirnoff-no-21]
+        buy: [smirnoff-no-21, Tito's, Absolut]
+        why: Neutral by design, so there's no reason to pay more. Cosmopolitans and highballs.
+      - item: white_rum
+        buy: [Planteray 3 Stars, Flor de Caña 4 Extra Seco, Bacardi Superior]
+        why: Daiquiris, Mojitos and highballs.
+      - item: blanco_tequila
+        buy: [Olmeca Altos Plata, Espolòn Blanco, Cimarrón Blanco]
+        why: Margaritas and Palomas. Buy 100% agave; cheaper "mixto" tequila tastes harsh.
+      - item: orange_liqueur
+        pick: [cointreau]
+        buy: [cointreau, Pierre Ferrand Dry Curaçao]
+        why: Margarita, Cosmopolitan, White Lady. Don't save here; cheap triple sec is cloying.
+      - item: sweet_vermouth
+        pick: [gallo-sweet-vermouth]
+        buy: [Dolin Rouge, Cocchi Vermouth di Torino, Cinzano Rosso, gallo-sweet-vermouth]
+        why: Manhattan, Negroni, Boulevardier. It's wine, so refrigerate it once opened and buy 375 ml bottles.
+      - item: dry_vermouth
+        pick: [gallo-dry-vermouth]
+        buy: [Dolin Dry, Noilly Prat Extra Dry, gallo-dry-vermouth]
+        why: Martinis. Refrigerate once opened.
+      - item: angostura_bitters
+        pick: [angostura]
+        why: The salt and pepper of cocktails. Old Fashioned, Manhattan, sours.
+      - item: orange_bitters
+        pick: [orange-bitters]
+        buy: [Regans' Orange Bitters No. 6, orange-bitters]
+        why: Martinis and Old Fashioneds.
+
+  - name: Nice to haves
+    slots:
+      - item: blended_scotch
+        pick: [monkey-shoulder]
+        buy: [Famous Grouse, johnnie-walker-black, Dewar's White Label]
+        why: Rob Roy, Rusty Nail, Penicillin, Godfather. A mixing Scotch, not a sipper.
+      - item: cognac
+        pick: [hennessy-vsop]
+        buy: [Pierre Ferrand 1840, H by Hine, hennessy-vsop]
+        why: Vieux Carré, Sidecar, Sazerac's original base. A VS or VSOP built for mixing.
+      - item: aged_rum
+        pick: [bacardi-gold]
+        buy: [Appleton Estate Signature, El Dorado 5, bacardi-gold]
+        why: Mai Tais, rum Old Fashioneds, Tom and Jerry.
+      - item: campari
+        pick: [campari]
+        why: Negroni and Boulevardier. Nothing else tastes quite like it.
+      - item: aperol
+        pick: [aperol]
+        why: Spritzes and the Paper Plane.
+      - item: elderflower_liqueur
+        pick: [st-germain]
+        buy: [st-germain, St. Elder]
+        why: Elderflower Collins, Golden Nail, White Winter Cosmopolitan.
+      - item: maraschino_liqueur
+        buy: [Luxardo Maraschino, Maraska]
+        why: Aviation, Last Word, Martinez, Hemingway Daiquiri. A bottle lasts years.
+      - item: amaretto
+        pick: [di-amore-amaretto]
+        buy: [Lazzaroni Amaretto, Disaronno, di-amore-amaretto]
+        why: Amaretto Sour and Godfather.
+      - item: absinthe
+        pick: [pernod-absinthe]
+        buy: [pernod-absinthe, St. George Absinthe Verte]
+        why: Rinses for the Sazerac and Corpse Reviver No. 2. Used by the dash, so one bottle lasts.
+      - item: peychauds_bitters
+        pick: [peychauds]
+        why: Sazerac and Vieux Carré.
+
+  - name: Level up
+    slots:
+      - item: mezcal
+        buy: [Del Maguey Vida, Banhez Ensamble, Montelobos Espadín]
+        why: Smoky agave for mezcal Negronis and Margaritas.
+      - item: islay_scotch
+        pick: [laphroaig-10]
+        buy: [laphroaig-10, Ardbeg 10, Caol Ila 12]
+        why: A smoky float on the Penicillin, and the smoke in Smoke and Mirrors. A little goes a long way.
+      - item: benedictine
+        buy: [Bénédictine D.O.M.]
+        why: Vieux Carré, Bobby Burns, Singapore Sling.
+      - item: drambuie
+        pick: [drambuie]
+        why: Rusty Nail and Golden Nail.
+      - item: green_chartreuse
+        buy: [Green Chartreuse]
+        why: Last Word, Bijou. Pricey and often scarce, and nothing else substitutes.
+      - item: coffee_liqueur
+        buy: [Kahlúa, Mr Black]
+        why: Espresso Martini, White and Black Russians.
+      - item: apple_brandy
+        buy: [Laird's Bottled-in-Bond Apple Brandy, Calvados Pays d'Auge]
+        why: Jack Rose and apple brandy Old Fashioneds.
+      - item: amaro
+        buy: [Averna, Amaro Montenegro, Amaro Nonino, Cynar]
+        why: After-dinner sipping and the Black Manhattan.

@@ -1,9 +1,11 @@
 # Bartender
 
-A mobile-first static site for your home bar, hosted on GitHub Pages. It has two views:
+A mobile-first static site for your home bar, hosted on GitHub Pages. It has four views:
 
 - **Cocktails** (the default): compact recipe cards with ingredients and instructions. Search by name, ingredient or brand. The filter button opens a sheet with a "Can make" switch and ingredient sections (spirits, liqueurs, …) where you can pick several ingredients; drinks using any of them are listed, most matches first. Tap a card for the full recipe sheet.
+- **Families**: classic cocktails grouped by shared template (Old Fashioned, Negroni, Sidecar…). Each shows a glass icon (set by `glass:` and `garnish:` in the data file). Tap a family to see its variants and what each one swaps. Variants you have a recipe for link to it.
 - **Bar**: your bottles, grouped by category, with photos, details, your notes, rating links, and suggested cocktails for each bottle.
+- **Essentials**: what a well-stocked bar needs, in tiers (must haves, nice to haves, level up). Each slot shows whether your bar covers it, your preferred bottle, other good buys, and how many cocktails use it.
 
 All data is plain YAML. Edit it, push, and the site checks it and redeploys.
 
@@ -11,8 +13,10 @@ All data is plain YAML. Edit it, push, and the site checks it and redeploys.
 data/ingredients.yaml    ← every generic ingredient (ids, display names, categories)
 data/bar.yaml            ← your bottles, one entry each
 data/cocktails/*.yaml    ← one file per cocktail
+data/essentials.yaml     ← the bottles a stocked bar needs, in tiers, with your picks
+data/families.yaml       ← cocktail families and their variants
 images/bottles/          ← bottle photos
-schemas/*.schema.json    ← JSON Schemas for the three file types
+schemas/*.schema.json    ← JSON Schemas for the five file types
 ```
 
 Each data file starts with a `# yaml-language-server: $schema=…` line. With the **YAML** extension (Red Hat) in VS Code, that gives you checking as you type, plus autocomplete for fields like `method`, `glass`, `ice` and `application`.
@@ -103,6 +107,20 @@ To add an ingredient, add a line here, then use its id.
     notes: |
       Baking spice and orange peel.
 ```
+
+## Essentials
+
+```yaml
+tiers:
+  - name: Must haves
+    slots:
+      - item: bourbon                                # an ingredient id
+        pick: [old-grand-dad-114, wild-turkey-101]   # the bottle(s) you've chosen: bar.yaml ids
+        buy: [Evan Williams Bottled-in-Bond, buffalo-trace]   # good-value buys, best first
+        why: The workhorse.
+```
+
+The list shows each slot with your picks; tap one for its card (what it's for, good buys, other matching bottles you own, and the cocktails that use it). A slot is **Stocked** when any bottle in your bar is that ingredient or a more specific kind of it, and **Swap** when you only have a close substitute (aged rum for white rum). A bottle that isn't in your bar gets a Total Wine search link. Add, remove or reorder tiers and slots freely.
 
 ## Bottle photos
 

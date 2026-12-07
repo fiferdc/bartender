@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../../schemas/cocktail.schema.json
+name: Smoke and Mirrors
+description: A smoky Scotch daiquiri, with Islay peat, lime, mint and a touch of absinthe.
+family: sour
+method: shake
+glass: rocks
+ice: large_cube
+strain: double
+tags: [modern classic]
+ingredients:
+  - item: blended_scotch
+    amount: 1 oz
+    bottle: johnnie-walker-black
+  - item: islay_scotch
+    amount: 1/2 oz
+    bottle: laphroaig-10
+  - item: lime_juice
+    amount: 3/4 oz
+    prep: fresh
+  - item: simple_syrup
+    amount: 3/4 oz
+  - item: absinthe
+    amount: 2 dashes
+    bottle: pernod-absinthe
+  - item: mint
+    amount: 4 leaves
+  - item: mint
+    application: garnish
+    amount: 1 sprig
+technique: Shake the mint leaves in with everything else, hard, then double strain so no bits of leaf get through. The Islay Scotch carries the smoke; the blended Scotch keeps it from taking over.
+source: Alex Day, Death & Co, New York
