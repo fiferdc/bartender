@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../../schemas/cocktail.schema.json
+name: Blackthorn
+description: Gin and sloe gin with both vermouths, a fruity take on the Perfect Martini.
+family: martini_manhattan
+method: stir
+glass: coupe
+tags: [classic, spirit-forward]
+ingredients:
+  - item: london_dry_gin
+    amount: 1 oz
+  - item: sloe_gin
+    amount: 1 oz
+  - item: sweet_vermouth
+    amount: 1/4 oz
+  - item: dry_vermouth
+    amount: 1/4 oz
+  - item: orange_bitters
+    amount: 1 dash
+  - item: angostura_bitters
+    amount: 1 dash
+  - item: orange_peel
+    application: garnish
+    prep: expressed over the drink and discarded
+  - item: cocktail_cherry
+    application: garnish
+technique: Stir with ice and fine strain into a chilled coupe.
+notes: This is the English Blackthorn. The Irish Blackthorn is a different drink built on Irish whiskey.
+source: Difford's Guide

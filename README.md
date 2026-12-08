@@ -50,7 +50,7 @@ technique: Optional tips, shown under the steps.
 notes: Optional history or tasting notes.
 ```
 
-**Steps are generated in the browser** from `method`, `ice`, `glass` and each ingredient's `application`. The order is: chill glass → rim → rinse → muddle → mix → strain → top → float → garnish. The example above becomes:
+**Steps are generated in the browser** from `method`, `ice`, `glass` and each ingredient's `application`. The order is: chill glass → smoke → rim → rinse → muddle → mix → strain → top → float → garnish. The example above becomes:
 
 1. Chill a rocks glass, then rinse it with absinthe and pour out the excess.
 2. Add rye whiskey (or Cognac), simple syrup and Peychaud's bitters to a mixing glass, fill with ice, and stir until well chilled, about 20–30 seconds.
@@ -63,7 +63,7 @@ Ingredient fields:
 |---|---|
 | `item` | **required.** A generic ingredient id from `data/ingredients.yaml`. |
 | `amount` | Number plus unit, as written: `2 oz`, `3/4 oz`, `1 1/2 oz`, `30 ml`, `3 dashes`, `1 wheel`. A bare number is a count. Required for `mix`, `muddle` and `float`. |
-| `application` | `mix` (default), `muddle`, `rim`, `rinse`, `top`, `float`, `garnish`. |
+| `application` | `mix` (default), `muddle`, `smoke`, `rim`, `rinse`, `top`, `float`, `garnish`. |
 | `role` | `base`, `sweet`, `sour`, `bitter`, `modifier`, `aromatic`, `lengthener`, `texture`. Defaults from the ingredients file, so set it only to override. |
 | `bottle` | Your recommended bottle: a `bar.yaml` id, which links to it, or free text. |
 | `alternatives` | Other ingredient ids that also work, e.g. `[rye_whiskey]` on a bourbon line. |
@@ -71,6 +71,8 @@ Ingredient fields:
 | `optional` | `true` to leave it out of "can I make it". |
 
 For your own drinks or your own versions of classics, add `custom: true` and optionally `based_on: Paper Plane`. They get a "Custom" stamp, and searching "custom" finds them.
+
+Mark a drink you love with `favorite: true`. Its card gets a muted gold border, searching "favorite" finds it, and the **Favorites** switch in Filters shows only favorites.
 
 `strain` and `chilled_glass` have sensible defaults (for example, shaken and served up means double strain and a chilled glass). Set them only to override.
 

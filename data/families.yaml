@@ -64,6 +64,11 @@ families:
         ingredients: [rye, Mr Black, orange bitters, orange peel]
         needs: [rye_whiskey, coffee_liqueur, orange_bitters]
         swap: coffee liqueur replaces the sugar, in equal parts with the rye; orange bitters
+      - name: Churchill's Breakfast
+        base: [rye]
+        ingredients: [rye, cold brew coffee, maple syrup, Angostura, cinnamon smoke]
+        needs: [rye_whiskey, angostura_bitters]
+        swap: maple syrup and cold brew instead of sugar, shaken and served up in a coupe smoked with cinnamon
 
   - family: manhattan
     name: Manhattan
@@ -407,6 +412,11 @@ families:
         ingredients: [gin, vodka, Lillet Blanc, lemon peel]
         needs: [gin, vodka, quinquina]
         swap: split gin/vodka base; Lillet replaces vermouth; shaken
+      - name: Blackthorn
+        base: [gin, sloe gin]
+        ingredients: [gin, sloe gin, sweet vermouth, dry vermouth, orange bitters, Angostura, orange peel, cherry]
+        needs: [gin, sloe_gin, sweet_vermouth, dry_vermouth, orange_bitters, angostura_bitters]
+        swap: half the gin becomes sloe gin, with both vermouths as in a Perfect Martini
 
   - family: two_ingredient_digestif
     name: Duos

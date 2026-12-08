@@ -5,6 +5,7 @@ family: sour
 method: shake
 glass: martini
 ice: none
+favorite: true
 tags: [modern]
 ingredients:
   - item: blended_scotch

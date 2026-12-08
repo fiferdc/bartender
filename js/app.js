@@ -17,7 +17,7 @@ const state = {
 };
 
 // UI state survives navigating into a detail page and back.
-const ui = { barQuery: '', drinkQuery: '', picks: new Set(), canMakeOnly: false, customOnly: false, barCollapsed: loadCollapsed() };
+const ui = { barQuery: '', drinkQuery: '', picks: new Set(), canMakeOnly: false, favoriteOnly: false, customOnly: false, barCollapsed: loadCollapsed() };
 
 // Which bar sections are collapsed is remembered on this device. Storage can be unavailable
 // (private browsing), so every access is guarded and the page works without it.
@@ -82,7 +82,7 @@ const FAMILIES = {
 const ICE_LABEL = { none: 'None (served up)', large_cube: 'Large cube', cubes: 'Cubes', crushed: 'Crushed', pebble: 'Pebble', spear: 'Spear' };
 const ICE_OVER = { large_cube: 'over a large ice cube', cubes: 'over fresh ice', crushed: 'over crushed ice', pebble: 'over pebble ice', spear: 'over an ice spear' };
 const ICE_FILL = { large_cube: 'a large ice cube', cubes: 'ice', crushed: 'crushed ice', pebble: 'pebble ice', spear: 'an ice spear' };
-const APPLICATIONS = new Set(['mix', 'muddle', 'rim', 'rinse', 'top', 'float', 'garnish']);
+const APPLICATIONS = new Set(['mix', 'muddle', 'smoke', 'rim', 'rinse', 'top', 'float', 'garnish']);
 const NEEDS_AMOUNT = new Set(['mix', 'muddle', 'float']);
 const SHAKEN = new Set(['shake', 'dry_shake', 'reverse_dry_shake']);
 const IN_GLASS = new Set(['build', 'swizzle', 'heat']);
@@ -366,6 +366,7 @@ function parseCocktail(file, text) {
     name: doc.name ? String(doc.name) : slug,
     description: doc.description ? String(doc.description) : '',
     custom: doc.custom === true,
+    favorite: doc.favorite === true,
     basedOn: doc.based_on ? String(doc.based_on) : '',
     family: doc.family ? String(doc.family) : '',
     method,
@@ -498,7 +499,7 @@ function garnishPhrase(i) {
 /** Turn a recipe's structure into numbered steps (plain text). */
 function generateSteps(c) {
   const of = (application) => c.ingredients.filter((i) => i.application === application);
-  const [rim, rinse, muddle, mix, top, float, garnish] = ['rim', 'rinse', 'muddle', 'mix', 'top', 'float', 'garnish'].map(of);
+  const [smoke, rim, rinse, muddle, mix, top, float, garnish] = ['smoke', 'rim', 'rinse', 'muddle', 'mix', 'top', 'float', 'garnish'].map(of);
   const names = (list) => joinAnd(list.map(ingPhrase));
   const steps = [];
 
@@ -523,6 +524,11 @@ function generateSteps(c) {
   // 1. Prepare the glass.
   const prep = [];
   if (c.chilledGlass) prep.push(`chill ${theGlass()}`);
+  if (smoke.length) {
+    prep.push(
+      `smoke ${glassNamed ? 'it' : theGlass()}: torch the end of ${names(smoke)} until it smolders and turn the glass upside down over it to trap the smoke, leaving it there until you pour`,
+    );
+  }
   if (rim.length) prep.push(`rim ${glassNamed ? 'it' : theGlass()} with ${joinAnd(rim.map(garnishPhrase))}`);
   if (rinse.length) prep.push(`rinse ${glassNamed ? 'it' : theGlass()} with ${names(rinse)} and pour out the excess`);
   if (prep.length) steps.push(sentence(prep.join(', then ')));
@@ -612,7 +618,7 @@ function cocktailCard(c, { featured = false } = {}) {
     .map((i) => `<span class="${i.status}">${esc(cap(i.name))}</span>`)
     .join(' · ');
   return `
-    <a class="drink-card vintage${unavailable ? ' unavailable' : ''}" href="#/cocktails/${encodeURIComponent(c.slug)}" title="${esc(r.text)}">
+    <a class="drink-card vintage${c.favorite ? ' favorite' : ''}${unavailable ? ' unavailable' : ''}" href="#/cocktails/${encodeURIComponent(c.slug)}" title="${esc(r.text)}">
       <h3 class="drink-name">${esc(c.name)}${featured ? ' <span class="star" title="Your pick">★</span>' : ''}${c.custom ? ' <span class="custom-tag">Custom</span>' : ''}</h3>
       <p class="dc-line">
         <span class="sr-only">${esc(r.text)}.</span>
@@ -839,6 +845,7 @@ function pickMatches(c) {
 function cocktailHaystack(c) {
   const parts = [c.name, c.description, FAMILIES[c.family], METHODS[c.method], GLASSES[c.glass], ...c.tags];
   if (c.custom) parts.push('custom', c.basedOn);
+  if (c.favorite) parts.push('favorite');
   for (const i of c.ingredients) {
     for (const id of [i.item, ...i.alternatives]) {
       parts.push(...lineage(id).map(itemName), ...(state.items[id]?.examples || []));
@@ -879,6 +886,10 @@ function renderCocktailList() {
             <input type="checkbox" role="switch" id="can-make"${ui.canMakeOnly ? ' checked' : ''}>
           </label>
           <label class="switch-row">
+            <span><span class="switch-label">Favorites</span><span class="switch-hint">Only drinks marked as favorites</span></span>
+            <input type="checkbox" role="switch" id="favorite-only"${ui.favoriteOnly ? ' checked' : ''}>
+          </label>
+          <label class="switch-row">
             <span><span class="switch-label">My creations</span><span class="switch-hint">Only your custom drinks and riffs</span></span>
             <input type="checkbox" role="switch" id="custom-only"${ui.customOnly ? ' checked' : ''}>
           </label>
@@ -912,12 +923,14 @@ function renderCocktailList() {
   const badge = document.getElementById('filter-badge');
   const done = document.getElementById('fs-done');
   const canMake = document.getElementById('can-make');
+  const favoriteOnly = document.getElementById('favorite-only');
   const customOnly = document.getElementById('custom-only');
 
   const results = () => {
     const tokens = norm(ui.drinkQuery).split(/\s+/).filter(Boolean);
     return state.cocktails
       .filter((c) => !ui.canMakeOnly || c.readyWithSwaps)
+      .filter((c) => !ui.favoriteOnly || c.favorite)
       .filter((c) => !ui.customOnly || c.custom)
       .filter((c) => tokens.every((t) => cocktailHaystack(c).includes(t)))
       .map((c) => ({ c, n: ui.picks.size ? pickMatches(c) : 0 }))
@@ -932,12 +945,13 @@ function renderCocktailList() {
       ? shown.map((c) => cocktailCard(c)).join('')
       : emptyState(state.cocktails.length ? 'Nothing matches. Try removing a filter.' : 'No cocktails yet. Add files to <code>data/cocktails/</code>.');
 
-    const active = ui.picks.size + (ui.canMakeOnly ? 1 : 0) + (ui.customOnly ? 1 : 0);
+    const active = ui.picks.size + (ui.canMakeOnly ? 1 : 0) + (ui.favoriteOnly ? 1 : 0) + (ui.customOnly ? 1 : 0);
     badge.hidden = !active;
     badge.textContent = active;
     document.getElementById('filter-btn').classList.toggle('on', !!active);
 
     canMake.checked = ui.canMakeOnly;
+    favoriteOnly.checked = ui.favoriteOnly;
     customOnly.checked = ui.customOnly;
     for (const b of sheet.querySelectorAll('[data-pick]')) {
       const on = ui.picks.has(b.dataset.pick);
@@ -960,6 +974,10 @@ function renderCocktailList() {
     ui.canMakeOnly = canMake.checked;
     draw();
   });
+  favoriteOnly.addEventListener('change', () => {
+    ui.favoriteOnly = favoriteOnly.checked;
+    draw();
+  });
   customOnly.addEventListener('change', () => {
     ui.customOnly = customOnly.checked;
     draw();
@@ -974,6 +992,7 @@ function renderCocktailList() {
   document.getElementById('fs-reset').addEventListener('click', () => {
     ui.picks.clear();
     ui.canMakeOnly = false;
+    ui.favoriteOnly = false;
     ui.customOnly = false;
     draw();
   });
@@ -986,7 +1005,7 @@ const bottleLink = (b, { short = false } = {}) => `<a href="#/bar/${encodeURICom
 /** The bottle's name without its category (Sazerac, not Sazerac Rye), for the Essentials tab. */
 const shortName = (b) => b.short || b.name;
 
-const LINE_SUFFIX = { rinse: ', to rinse', top: ', to top', rim: ', for the rim', float: ', floated', muddle: ', muddled' };
+const LINE_SUFFIX = { smoke: ', to smoke the glass', rinse: ', to rinse', top: ', to top', rim: ', for the rim', float: ', floated', muddle: ', muddled' };
 
 /** One centered ingredient line: "2 oz bourbon or rye whiskey", plus your recommended bottle underneath. */
 function ingLine(i) {
@@ -1026,7 +1045,7 @@ function renderCocktail(slug) {
         <ul class="sheet-ings">${c.ingredients.filter((i) => i.application !== 'garnish').map(ingLine).join('')}</ul>
         <h2 class="rc-head">Instructions</h2>
         <ol class="sheet-steps">${generateSteps(c).map((s) => `<li>${esc(s)}</li>`).join('')}</ol>`,
-    { closeHref: '#/cocktails', closeLabel: 'cocktails', listId: 'drink-list' },
+    { closeHref: '#/cocktails', closeLabel: 'cocktails', listId: 'drink-list', cls: c.favorite ? 'favorite' : '' },
   );
 }
 
@@ -1212,6 +1231,7 @@ document.addEventListener('click', (e) => {
   ui.picks = new Set([filterOption(a.dataset.slot)]);
   ui.drinkQuery = '';
   ui.canMakeOnly = false;
+  ui.favoriteOnly = false;
   ui.customOnly = false;
 });
 

@@ -1,6 +1,7 @@
 # yaml-language-server: $schema=../../schemas/cocktail.schema.json
-name: Faux Paper Plane
+name: Gossamer Glider
 description: A Paper Plane riff with sweet vermouth in place of Amaro Nonino, and less of it.
+favorite: true
 custom: true
 based_on: Paper Plane
 family: sour

@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../../schemas/cocktail.schema.json
+name: Churchill's Breakfast
+description: Rye, cold brew and maple, shaken and served in a coupe smoked with cinnamon.
+family: old_fashioned
+method: shake
+glass: coupe
+favorite: true
+tags: [modern, coffee, smoky]
+ingredients:
+  - item: cinnamon_stick
+    application: smoke
+  - item: rye_whiskey
+    amount: 1 1/2 oz
+    bottle: woodford-double-oaked-rye
+  - item: coffee
+    amount: 1/2 oz
+    prep: cold brew
+  - item: maple_syrup
+    amount: 1/4 oz
+  - item: angostura_bitters
+    amount: 1 dash
+  - item: cinnamon_stick
+    application: garnish
+    amount: 1 pinch
+    prep: freshly grated over the top
+technique: Smoke the glass first so it holds the smoke while you shake. Turn it upright only when you are ready to strain.
+notes: Named for Winston Churchill's reputed habit of whisky and a cigar with breakfast. The smoked cinnamon stands in for the cigar.
+source: ChefSteps

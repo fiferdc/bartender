@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "cocktail.schema.json",
   "title": "Cocktail Recipe",
-  "description": "One cocktail per file in data/cocktails/. Each ingredient has a role (what it adds to the balance) and an application (how it gets into the drink). The app generates the steps from method + applications, in this order: chill glass -> rim -> rinse -> muddle -> mix (via method) -> strain -> top -> float -> garnish.",
+  "description": "One cocktail per file in data/cocktails/. Each ingredient has a role (what it adds to the balance) and an application (how it gets into the drink). The app generates the steps from method + applications, in this order: chill glass -> smoke -> rim -> rinse -> muddle -> mix (via method) -> strain -> top -> float -> garnish.",
   "type": "object",
   "additionalProperties": false,
   "required": ["name", "method", "glass", "ingredients"],
@@ -11,6 +11,11 @@
     "description": {
       "description": "One-line summary shown on cards.",
       "type": "string"
+    },
+    "favorite": {
+      "description": "true for one of your favorites. Its card gets a muted gold border.",
+      "type": "boolean",
+      "default": false
     },
     "custom": {
       "description": "true for your own creation or your own version of a drink, rather than a published recipe.",
@@ -111,9 +116,9 @@
       "enum": ["base", "sweet", "sour", "bitter", "modifier", "aromatic", "lengthener", "texture"]
     },
     "application": {
-      "description": "How the ingredient gets into the drink. Defaults to mix. mix = combined using the recipe's method; muddle = pressed before mixing; rim = coats the glass rim; rinse = coats the inside of the glass, excess poured out; top = added to fill after mixing (e.g. soda); float = layered on top after straining; garnish = placed on/in the finished drink.",
+      "description": "How the ingredient gets into the drink. Defaults to mix. mix = combined using the recipe's method; muddle = pressed before mixing; smoke = torched so its smoke fills the upturned glass (e.g. a cinnamon stick or wood chips); rim = coats the glass rim; rinse = coats the inside of the glass, excess poured out; top = added to fill after mixing (e.g. soda); float = layered on top after straining; garnish = placed on/in the finished drink.",
       "type": "string",
-      "enum": ["mix", "muddle", "rim", "rinse", "top", "float", "garnish"],
+      "enum": ["mix", "muddle", "smoke", "rim", "rinse", "top", "float", "garnish"],
       "default": "mix"
     },
     "amount": {
@@ -154,7 +159,7 @@
       },
       "if": {
         "required": ["application"],
-        "properties": { "application": { "enum": ["rim", "rinse", "top", "garnish"] } }
+        "properties": { "application": { "enum": ["smoke", "rim", "rinse", "top", "garnish"] } }
       },
       "then": {},
       "else": {
