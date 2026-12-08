@@ -5,6 +5,7 @@ family: old_fashioned
 method: stir
 glass: rocks
 ice: none
+favorite: true
 tags: [classic, spirit-forward]
 ingredients:
   - item: absinthe
