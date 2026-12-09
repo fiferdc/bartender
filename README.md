@@ -65,7 +65,7 @@ Ingredient fields:
 | `amount` | Number plus unit, as written: `2 oz`, `3/4 oz`, `1 1/2 oz`, `30 ml`, `3 dashes`, `1 wheel`. A bare number is a count. Required for `mix`, `muddle` and `float`. |
 | `application` | `mix` (default), `muddle`, `smoke`, `rim`, `rinse`, `top`, `float`, `garnish`. |
 | `role` | `base`, `sweet`, `sour`, `bitter`, `modifier`, `aromatic`, `lengthener`, `texture`. Defaults from the ingredients file, so set it only to override. |
-| `bottle` | Your recommended bottle: a `bar.yaml` id, which links to it, or free text. |
+| `bottle` | Your recommended bottle: a `bar.yaml` id, which links to it, or free text. Only set it when you want that specific bottle; otherwise your bar is matched to the generic ingredient. |
 | `alternatives` | Other ingredient ids that also work, e.g. `[rye_whiskey]` on a bourbon line. |
 | `prep` | `fresh`, `expressed and discarded`, `on half the rim`… |
 | `optional` | `true` to leave it out of "can I make it". |

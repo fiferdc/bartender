@@ -9,7 +9,6 @@ tags: [refreshing]
 ingredients:
   - item: vodka
     amount: 2 oz
-    bottle: smirnoff-no-21
   - item: lemon_juice
     amount: 1 oz
     prep: fresh

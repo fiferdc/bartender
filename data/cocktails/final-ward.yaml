@@ -10,9 +10,11 @@ ingredients:
     amount: 3/4 oz
   - item: green_chartreuse
     amount: 3/4 oz
+    alternatives: [del_santo]
   - item: maraschino_liqueur
     amount: 3/4 oz
   - item: lemon_juice
     amount: 3/4 oz
     prep: fresh
+notes: Luxardo Del Santo stands in for the Chartreuse, a touch sweeter and less sharp.
 source: Phil Ward, Death & Co, New York, 2007

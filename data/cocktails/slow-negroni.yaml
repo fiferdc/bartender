@@ -9,10 +9,8 @@ tags: [modern, bitter]
 ingredients:
   - item: sloe_gin
     amount: 1 oz
-    bottle: plymouth-sloe-gin
   - item: campari
     amount: 1 oz
-    bottle: campari
   - item: sweet_vermouth
     amount: 1 oz
   - item: orange_peel

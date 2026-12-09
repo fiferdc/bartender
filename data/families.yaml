@@ -96,6 +96,16 @@ families:
         ingredients: [Scotch, sweet vermouth, Bénédictine, lemon peel]
         needs: [scotch, sweet_vermouth, benedictine]
         swap: Scotch base; Bénédictine replaces bitters
+      - name: Tipperary
+        base: [Irish whiskey]
+        ingredients: [Irish whiskey, sweet vermouth, green Chartreuse or Del Santo, Angostura, orange peel]
+        needs: [irish_whiskey, sweet_vermouth, [green_chartreuse, del_santo]]
+        swap: Irish whiskey base; a half measure of green Chartreuse joins the vermouth
+      - name: Bijou
+        base: [gin]
+        ingredients: [gin, sweet vermouth, green Chartreuse or Del Santo, orange bitters, cherry]
+        needs: [gin, sweet_vermouth, [green_chartreuse, del_santo]]
+        swap: gin base; equal parts with green Chartreuse; orange bitters
       - name: Brooklyn
         base: [rye]
         ingredients: [rye, dry vermouth, maraschino liqueur, Amer Picon or substitute amaro]
@@ -155,9 +165,9 @@ families:
         swap: sloe gin replaces gin, making it softer, fruitier and lower in alcohol
       - name: Coffee Negroni
         base: [gin]
-        ingredients: [gin, Campari, sweet vermouth, coffee liqueur, orange peel]
-        needs: [gin, campari, sweet_vermouth, coffee_liqueur]
-        swap: coffee liqueur takes half the vermouth's share (or use coffee-infused Campari)
+        ingredients: [gin, Campari, coffee liqueur, orange peel]
+        needs: [gin, campari, coffee_liqueur]
+        swap: coffee liqueur replaces the sweet vermouth, in equal parts
       - name: Rosita
         base: [reposado tequila]
         ingredients: [reposado tequila, Campari, sweet vermouth, dry vermouth, Angostura bitters]
@@ -225,6 +235,11 @@ families:
         ingredients: [cognac, white rum, Cointreau, lemon juice]
         needs: [cognac, white_rum, orange_liqueur]
         swap: split cognac and rum base
+      - name: Champs-Élysées
+        base: [cognac]
+        ingredients: [cognac, green Chartreuse or Del Santo, lemon juice, simple syrup, Angostura]
+        needs: [cognac, [green_chartreuse, del_santo]]
+        swap: green Chartreuse replaces the orange liqueur, with a little syrup and a dash of Angostura
       - name: White Winter Cosmopolitan
         base: [vodka]
         ingredients: [vodka, Cointreau, white cranberry juice, lime juice, St-Germain]
@@ -462,12 +477,12 @@ families:
     variants:
       - name: Last Word
         base: [gin]
-        ingredients: [gin, green Chartreuse, maraschino liqueur, lime juice]
-        needs: [gin, green_chartreuse, maraschino_liqueur]
+        ingredients: [gin, green Chartreuse or Del Santo, maraschino liqueur, lime juice]
+        needs: [gin, [green_chartreuse, del_santo], maraschino_liqueur]
       - name: Final Ward
         base: [rye]
-        ingredients: [rye, green Chartreuse, maraschino liqueur, lemon juice]
-        needs: [rye_whiskey, green_chartreuse, maraschino_liqueur]
+        ingredients: [rye, green Chartreuse or Del Santo, maraschino liqueur, lemon juice]
+        needs: [rye_whiskey, [green_chartreuse, del_santo], maraschino_liqueur]
         swap: rye base; lemon instead of lime
       - name: Paper Plane
         base: [bourbon]

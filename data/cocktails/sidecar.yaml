@@ -12,10 +12,8 @@ ingredients:
     optional: true
   - item: cognac
     amount: 2 oz
-    bottle: hennessy-vsop
   - item: orange_liqueur
     amount: 3/4 oz
-    bottle: cointreau
   - item: lemon_juice
     amount: 3/4 oz
     prep: fresh

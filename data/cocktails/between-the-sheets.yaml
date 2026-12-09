@@ -8,13 +8,11 @@ tags: [classic]
 ingredients:
   - item: cognac
     amount: 1 oz
-    bottle: hennessy-vsop
   - item: white_rum
     amount: 1 oz
     alternatives: [aged_rum]
   - item: orange_liqueur
     amount: 1 oz
-    bottle: cointreau
   - item: lemon_juice
     amount: 1/2 oz
     prep: fresh

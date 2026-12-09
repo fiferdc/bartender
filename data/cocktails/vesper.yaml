@@ -12,7 +12,6 @@ ingredients:
     amount: 1 oz
   - item: quinquina
     amount: 1/2 oz
-    bottle: Lillet Blanc
   - item: lemon_peel
     application: garnish
     prep: a long, thin strip

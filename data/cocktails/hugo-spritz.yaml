@@ -13,7 +13,6 @@ ingredients:
     prep: clapped, not crushed
   - item: elderflower_liqueur
     amount: 1 oz
-    bottle: st-germain
   - item: prosecco
     amount: 3 oz
   - item: soda_water

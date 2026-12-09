@@ -518,6 +518,25 @@ bottles:
     links:
       Distiller: https://distiller.com/spirits/campari
 
+  - id: luxardo-del-santo
+    name: Luxardo Del Santo
+    short: Del Santo
+    distillery: Luxardo
+    type: del_santo
+    origin: Veneto, Italy
+    image: images/bottles/luxardo-del-santo.png
+    notes: An herbal liqueur in the Chartreuse style. Works in place of, or alongside, green Chartreuse in a Last Word.
+    links:
+      Distiller: https://distiller.com/spirits/luxardo-del-santo
+
+  - id: amaro-nonino
+    name: Amaro Nonino Quintessentia
+    short: Nonino
+    distillery: Nonino Distillatori
+    type: amaro_nonino
+    origin: Friuli, Italy
+    image: images/bottles/amaro-nonino.png
+
   # ---- vermouth ----
   - id: gallo-dry-vermouth
     name: Gallo Dry Vermouth

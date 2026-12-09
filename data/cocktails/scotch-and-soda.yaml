@@ -9,7 +9,6 @@ tags: [classic, refreshing]
 ingredients:
   - item: blended_scotch
     amount: 2 oz
-    bottle: johnnie-walker-black
   - item: soda_water
     application: top
   - item: lemon_peel

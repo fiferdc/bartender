@@ -8,7 +8,6 @@ tags: [classic, hot, winter]
 ingredients:
   - item: aged_rum
     amount: 2 oz
-    bottle: bacardi-gold
   - item: butter
     amount: 2 tsp
     prep: soft

@@ -102,6 +102,7 @@ items:
   allspice_dram:       { name: allspice dram, kind: liqueur, role: aromatic }
   green_chartreuse:    { name: green Chartreuse, kind: liqueur, proprietary: true }
   yellow_chartreuse:   { name: yellow Chartreuse, kind: liqueur, proprietary: true }
+  del_santo:           { name: Del Santo, kind: liqueur, proprietary: true }
   benedictine:         { name: Bénédictine, kind: liqueur, proprietary: true }
   drambuie:            { name: Drambuie, kind: liqueur, proprietary: true }
 

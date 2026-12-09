@@ -9,7 +9,6 @@ tags: [modern classic]
 ingredients:
   - item: bourbon
     amount: 2 oz
-    bottle: wild-turkey-101
   - item: lemon_juice
     amount: 3/4 oz
     prep: fresh

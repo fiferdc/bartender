@@ -14,7 +14,6 @@ ingredients:
     alternatives: [mezcal]
   - item: coffee_liqueur
     amount: 1 oz
-    bottle: mr-black-cold-brew
   - item: lime_juice
     amount: 1 oz
     prep: fresh

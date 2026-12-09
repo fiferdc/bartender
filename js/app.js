@@ -214,7 +214,7 @@ const LIQUID_COLORS = {
   sloe_gin: [345, 65, 26],
   // amari and aperitivi
   bitter_aperitivo: [355, 80, 40], light_aperitivo: [18, 95, 52], gentian_liqueur: [50, 70, 65],
-  amaro: [20, 60, 18], fernet: [30, 30, 11], amer_picon: [22, 70, 30],
+  amaro: [20, 60, 18], amaro_nonino: [26, 75, 36], fernet: [30, 30, 11], amer_picon: [22, 70, 30],
   // fortified wine
   vermouth: [8, 65, 24], sweet_vermouth: [8, 65, 24], dry_vermouth: [55, 40, 78], blanc_vermouth: [50, 35, 82],
   quinquina: [48, 70, 65], sherry: [35, 70, 45], fino_sherry: [52, 55, 72], amontillado_sherry: [35, 75, 42],

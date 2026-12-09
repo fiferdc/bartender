@@ -10,9 +10,10 @@ ingredients:
     amount: 3/4 oz
   - item: green_chartreuse
     amount: 3/4 oz
+    alternatives: [del_santo]
   - item: maraschino_liqueur
     amount: 3/4 oz
   - item: lime_juice
     amount: 3/4 oz
     prep: fresh
-notes: From the Detroit Athletic Club around 1915, revived by Murray Stenson in Seattle in the 2000s.
+notes: From the Detroit Athletic Club around 1915, revived by Murray Stenson in Seattle in the 2000s. Luxardo Del Santo stands in for the Chartreuse. It is a touch sweeter and less sharp, with the same herbal backbone.

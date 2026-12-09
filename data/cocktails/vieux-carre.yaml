@@ -9,11 +9,9 @@ tags: [classic, spirit-forward]
 ingredients:
   - item: rye_whiskey
     amount: 3/4 oz
-    bottle: sazerac-rye
   - item: cognac
     amount: 3/4 oz
     alternatives: [brandy]
-    bottle: hennessy-vsop
   - item: sweet_vermouth
     amount: 3/4 oz
   - item: benedictine

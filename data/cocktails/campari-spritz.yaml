@@ -11,7 +11,6 @@ ingredients:
     amount: 3 oz
   - item: campari
     amount: 1 1/2 oz
-    bottle: campari
   - item: soda_water
     amount: 1 oz
   - item: orange

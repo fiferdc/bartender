@@ -12,7 +12,6 @@ ingredients:
     alternatives: [aged_rum]
   - item: campari
     amount: 1 oz
-    bottle: campari
   - item: sweet_vermouth
     amount: 1 oz
   - item: orange_peel

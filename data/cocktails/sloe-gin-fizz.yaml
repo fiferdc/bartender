@@ -9,7 +9,6 @@ tags: [classic, refreshing]
 ingredients:
   - item: sloe_gin
     amount: 1 1/2 oz
-    bottle: plymouth-sloe-gin
   - item: london_dry_gin
     amount: 1/2 oz
     optional: true

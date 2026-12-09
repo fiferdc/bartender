@@ -12,7 +12,6 @@ ingredients:
     amount: 3/4 oz
   - item: aperol
     amount: 3/4 oz
-    bottle: aperol
   - item: lime_juice
     amount: 3/4 oz
     prep: fresh

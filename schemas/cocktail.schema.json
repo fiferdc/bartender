@@ -141,7 +141,7 @@
         "application": { "$ref": "#/$defs/application" },
         "role": { "$ref": "#/$defs/role" },
         "bottle": {
-          "description": "Your recommended bottle. Use a bottle id from data/bar.yaml to link to it, or free text for a product you don't own (e.g. \"Peychaud's\").",
+          "description": "Your recommended bottle. Use a bottle id from data/bar.yaml to link to it, or free text for a product you don't own (e.g. \"Peychaud's\"). Only set it when you chose that specific bottle; otherwise your bar is matched to the generic ingredient.",
           "type": "string",
           "minLength": 1
         },

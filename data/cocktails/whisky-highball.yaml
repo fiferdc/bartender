@@ -9,7 +9,6 @@ tags: [classic, refreshing, low-abv]
 ingredients:
   - item: japanese_whisky
     amount: 1 1/2 oz
-    bottle: suntory-toki
   - item: soda_water
     application: top
     prep: very cold

@@ -9,16 +9,13 @@ tags: [spirit-forward, anise]
 ingredients:
   - item: absinthe
     amount: 1 1/2 oz
-    bottle: pernod-absinthe
   - item: elderflower_liqueur
     amount: 1/2 oz
-    bottle: st-germain
   - item: simple_syrup
     amount: 1/2 oz
   - item: peychauds_bitters
     application: garnish
     amount: 4 dashes
-    bottle: peychauds
     prep: dashed on top
 technique: Absinthe is strong (Pernod is 68%), so a full 20-second stir matters for the dilution. Dash the bitters on after straining so they sit on top.
 notes: The original calls for gum syrup, which gives a silkier texture; simple syrup is used here instead.

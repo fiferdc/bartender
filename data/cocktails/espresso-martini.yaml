@@ -8,10 +8,8 @@ tags: [modern classic, coffee]
 ingredients:
   - item: vodka
     amount: 1 oz
-    bottle: smirnoff-no-21
   - item: coffee_liqueur
     amount: 1 oz
-    bottle: mr-black-cold-brew
   - item: coffee
     amount: 1 oz
     prep: fresh espresso or cold brew concentrate

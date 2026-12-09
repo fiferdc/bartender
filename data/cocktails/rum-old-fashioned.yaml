@@ -9,7 +9,6 @@ tags: [spirit-forward]
 ingredients:
   - item: aged_rum
     amount: 2 oz
-    bottle: bacardi-gold
   - item: demerara_syrup
     amount: 1/4 oz
   - item: angostura_bitters

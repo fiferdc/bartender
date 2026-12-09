@@ -9,7 +9,6 @@ tags: [classic, bitter, low-abv]
 ingredients:
   - item: campari
     amount: 1 1/2 oz
-    bottle: campari
   - item: sweet_vermouth
     amount: 1 1/2 oz
   - item: soda_water

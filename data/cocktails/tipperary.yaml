@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../../schemas/cocktail.schema.json
+name: Tipperary
+description: An Irish whiskey Manhattan with green Chartreuse.
+family: martini_manhattan
+method: stir
+glass: coupe
+ice: none
+tags: [classic, spirit-forward, herbal]
+ingredients:
+  - item: irish_whiskey
+    amount: 2 oz
+  - item: sweet_vermouth
+    amount: 1 oz
+  - item: green_chartreuse
+    amount: 1/2 oz
+    alternatives: [del_santo]
+  - item: angostura_bitters
+    amount: 2 dashes
+  - item: orange_peel
+    application: garnish
+    prep: expressed over the drink
+notes: Older recipes use equal parts. This is the drier, whiskey-forward modern ratio.
+source: Hugo Ensslin, Recipes for Mixed Drinks, 1916

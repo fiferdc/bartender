@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../../schemas/cocktail.schema.json
+name: Bijou
+description: Equal parts gin, sweet vermouth and green Chartreuse, named for the three jewels they recall.
+family: martini_manhattan
+method: stir
+glass: coupe
+ice: none
+tags: [classic, spirit-forward, herbal]
+ingredients:
+  - item: london_dry_gin
+    amount: 1 oz
+  - item: sweet_vermouth
+    amount: 1 oz
+  - item: green_chartreuse
+    amount: 1 oz
+    alternatives: [del_santo]
+  - item: orange_bitters
+    amount: 1 dash
+  - item: cocktail_cherry
+    application: garnish
+  - item: lemon_peel
+    application: garnish
+    prep: expressed over the drink
+    optional: true
+notes: Gin for diamond, vermouth for ruby, Chartreuse for emerald. Many bars now cut the Chartreuse to 3/4 oz and raise the gin to 1 1/2 oz for a drier drink. Del Santo makes a slightly softer, sweeter version.
+source: Harry Johnson, Bartenders' Manual, 1900

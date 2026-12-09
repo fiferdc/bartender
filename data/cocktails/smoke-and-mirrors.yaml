@@ -10,10 +10,8 @@ tags: [modern classic]
 ingredients:
   - item: blended_scotch
     amount: 1 oz
-    bottle: johnnie-walker-black
   - item: islay_scotch
     amount: 1/2 oz
-    bottle: laphroaig-10
   - item: lime_juice
     amount: 3/4 oz
     prep: fresh
@@ -21,7 +19,6 @@ ingredients:
     amount: 3/4 oz
   - item: absinthe
     amount: 2 dashes
-    bottle: pernod-absinthe
   - item: mint
     amount: 4 leaves
   - item: mint

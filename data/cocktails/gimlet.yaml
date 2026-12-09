@@ -8,7 +8,6 @@ tags: [classic]
 ingredients:
   - item: london_dry_gin
     amount: 2 oz
-    bottle: bombay-sapphire
   - item: lime_juice
     amount: 3/4 oz
     prep: fresh

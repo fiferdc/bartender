@@ -8,10 +8,8 @@ tags: [classic, spirit-forward]
 ingredients:
   - item: rye_whiskey
     amount: 2 oz
-    bottle: sazerac-rye
   - item: benedictine
     amount: 1/2 oz
-    bottle: benedictine-dom
   - item: angostura_bitters
     amount: 2 dashes
   - item: lemon_peel

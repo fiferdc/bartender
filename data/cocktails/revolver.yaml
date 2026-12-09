@@ -8,14 +8,13 @@ tags: [modern classic, coffee, spirit-forward]
 ingredients:
   - item: bourbon
     amount: 2 oz
-    bottle: wild-turkey-101
+    bottle: Bulleit Bourbon
   - item: coffee_liqueur
     amount: 1/2 oz
-    bottle: mr-black-cold-brew
   - item: orange_bitters
     amount: 2 dashes
-    bottle: orange-bitters
   - item: orange_peel
     application: garnish
     prep: flamed over the drink
+notes: Jon Santer built it around Bulleit Bourbon, and the bottle is part of the drink's identity.
 source: Jon Santer, San Francisco, 2004

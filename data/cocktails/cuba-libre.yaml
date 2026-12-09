@@ -9,7 +9,6 @@ tags: [classic, refreshing]
 ingredients:
   - item: rum
     amount: 2 oz
-    bottle: bacardi-gold
   - item: lime_juice
     amount: 1/2 oz
     prep: fresh

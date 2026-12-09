@@ -9,7 +9,6 @@ tags: [classic, spirit-forward]
 ingredients:
   - item: rye_whiskey
     amount: 2 oz
-    bottle: sazerac-rye
     alternatives: [bourbon]
   - item: simple_syrup
     amount: 1 tsp
@@ -17,7 +16,6 @@ ingredients:
     amount: 1 tsp
   - item: absinthe
     amount: 1 dash
-    bottle: pernod-absinthe
   - item: angostura_bitters
     amount: 2 dashes
   - item: lemon_peel

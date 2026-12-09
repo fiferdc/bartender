@@ -120,5 +120,6 @@ tiers:
         buy: [Laird's Bottled-in-Bond, Calvados Pays d'Auge]
         why: Jack Rose and apple brandy Old Fashioneds.
       - item: amaro
-        buy: [Averna, Amaro Montenegro, Amaro Nonino, Cynar]
+        pick: [amaro-nonino]
+        buy: [Averna, Amaro Montenegro, Cynar]
         why: After-dinner sipping and the Black Manhattan.

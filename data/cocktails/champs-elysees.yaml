@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../../schemas/cocktail.schema.json
+name: Champs-Élysées
+description: A Cognac sour with green Chartreuse and a dash of Angostura.
+family: sour
+method: shake
+glass: coupe
+ice: none
+tags: [classic, herbal]
+ingredients:
+  - item: cognac
+    amount: 1 1/2 oz
+  - item: green_chartreuse
+    amount: 1/2 oz
+    alternatives: [del_santo]
+  - item: lemon_juice
+    amount: 3/4 oz
+    prep: fresh
+  - item: simple_syrup
+    amount: 1/4 oz
+  - item: angostura_bitters
+    amount: 1 dash
+  - item: lemon_peel
+    application: garnish
+    prep: expressed over the drink
+notes: Something like a Sidecar with Chartreuse in place of the orange liqueur. With Del Santo, which is sweeter, you can skip the simple syrup.
+source: Harry Craddock, The Savoy Cocktail Book, 1930

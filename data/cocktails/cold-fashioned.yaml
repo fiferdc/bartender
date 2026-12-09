@@ -9,13 +9,10 @@ tags: [modern, coffee, spirit-forward]
 ingredients:
   - item: rye_whiskey
     amount: 1 oz
-    bottle: sazerac-rye
   - item: coffee_liqueur
     amount: 1 oz
-    bottle: mr-black-cold-brew
   - item: orange_bitters
     amount: 2 dashes
-    bottle: orange-bitters
   - item: orange_peel
     application: garnish
     prep: expressed over the glass and twisted

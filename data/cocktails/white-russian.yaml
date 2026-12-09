@@ -9,10 +9,8 @@ tags: [classic, coffee, creamy]
 ingredients:
   - item: coffee_liqueur
     amount: 1 1/2 oz
-    bottle: mr-black-cold-brew
   - item: vodka
     amount: 1/2 oz
-    bottle: smirnoff-no-21
   - item: milk
     application: float
     amount: 1 oz

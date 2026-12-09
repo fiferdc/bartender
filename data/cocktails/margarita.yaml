@@ -15,7 +15,6 @@ ingredients:
     amount: 2 oz
   - item: orange_liqueur
     amount: 1 oz
-    bottle: cointreau
   - item: lime_juice
     amount: 1 oz
     prep: fresh
