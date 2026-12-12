@@ -265,6 +265,42 @@ body:has(.filter-sheet[open]) { overflow: hidden; }
 .dc-spirits { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .dc-spirits .need { color: var(--subtle); font-style: italic; }
 /* Can't make it: faded like a disabled control, but still tappable for the recipe. */
+/* Tints: an optional, subtle colour wash on a drink's card and recipe view (tint: in the recipe). */
+.tint-red { background: #2c1717; }
+.tint-blue { background: #16202e; }
+.tint-green { background: #18251b; }
+.tint-purple { background: #241a2c; }
+.tint-amber { background: #2c2213; }
+/* Banner artwork along the bottom of a recipe card, under the border lines and the text.
+   The flag spans the card's width at its true proportions, fades in from its top edge, and
+   stays faint (20%) so it never competes with the recipe. */
+.sheet { isolation: isolate; }
+.sheet::before, .sheet::after { z-index: 2; }
+.sheet-close { z-index: 3; }
+.sheet-inner { position: relative; z-index: 1; }
+.sheet-banner {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 0;
+  aspect-ratio: 1.9; max-height: 70%;
+  display: flex; overflow: hidden; pointer-events: none;
+  border-radius: inherit; opacity: .2;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 60%);
+  mask-image: linear-gradient(to bottom, transparent, #000 60%);
+}
+.flag-wave span {
+  flex: 1 0 0; height: 100%; margin-right: -1px;
+  background: url("../images/flag-us.svg") no-repeat;
+  background-size: calc(var(--n) * 100%) 100%;
+  background-position: calc(var(--i) / (var(--n) - 1) * 100%) 0;
+  /* Static: the animation stays paused, so each strip holds its own point in the wave. */
+  animation: flag-wave 2.6s ease-in-out infinite paused;
+  animation-delay: calc(var(--i) * -0.037s);
+}
+/* The wave only pushes strips down (0 to 7%), so its highest points meet the card's bottom
+   edge with no gap; the lower parts run off the bottom and are clipped. */
+@keyframes flag-wave {
+  0%, 100% { transform: translateY(0); filter: brightness(.82); }
+  50% { transform: translateY(7%); filter: brightness(1.1); }
+}
 /* Favorites: a filled, muted gold frame (quieter than the --accent gold). The inset shadow
    fills the 5px band between the card border and the .vintage inner rule. */
 .drink-card.favorite { border-color: var(--fav); box-shadow: inset 0 0 0 5px #9c835080; }

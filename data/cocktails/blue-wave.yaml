@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../../schemas/cocktail.schema.json
+name: Blue Wave
+description: A White Lady riff, sky blue under a silky foam.
+custom: true
+based_on: White Lady
+tint: blue
+banner: us_flag
+family: sour
+method: dry_shake
+glass: coupe
+ice: none
+tags: [sour]
+ingredients:
+  - item: london_dry_gin
+    amount: 2 oz
+  - item: blue_curacao
+    amount: 3/4 oz
+  - item: lemon_juice
+    amount: 3/4 oz
+    prep: fresh
+  - item: egg_white
+    amount: 1
+  - item: lemon_peel
+    application: garnish
+    prep: expressed over the drink
+notes: Too sweet? Split the curaçao into 1/2 oz blue curaçao and 1/4 oz Cointreau.

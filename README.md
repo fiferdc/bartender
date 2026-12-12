@@ -72,6 +72,8 @@ Ingredient fields:
 
 For your own drinks or your own versions of classics, add `custom: true` and optionally `based_on: Paper Plane`. They get a "Custom" stamp, and searching "custom" finds them.
 
+For fun, `tint: red` (or blue, green, purple, amber) gives a drink's card and recipe a subtle colour wash, and `banner: us_flag` adds a faint, rippled U.S. flag along the bottom of its recipe.
+
 Mark a drink you love with `favorite: true`. Its card gets a muted gold border, searching "favorite" finds it, and the **Favorites** switch in Filters shows only favorites.
 
 `strain` and `chilled_glass` have sensible defaults (for example, shaken and served up means double strain and a chilled glass). Set them only to override.

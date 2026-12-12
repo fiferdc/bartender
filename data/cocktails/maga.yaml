@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../../schemas/cocktail.schema.json
+name: MAGA
+description: "A ruby sour of apple, sloe plum and bitter orange. M-A-G-A: Moonshine, Aperol, (Sloe) Gin, Aromatic bitters."
+custom: true
+tint: red
+banner: us_flag
+family: sour
+method: shake
+glass: coupe
+ice: none
+tags: [fruity, sour]
+ingredients:
+  - item: apple_pie_moonshine
+    amount: 1 oz
+  - item: sloe_gin
+    amount: 1 oz
+  - item: aperol
+    amount: 1/2 oz
+  - item: lemon_juice
+    amount: 3/4 oz
+    prep: fresh
+  - item: angostura_bitters
+    amount: 2 dashes
+  - item: grenadine
+    amount: 1 barspoon
+    prep: for a brighter red
+    optional: true
+  - item: lemon_peel
+    application: garnish
+    alternatives: [cocktail_cherry]
+    prep: expressed over the drink
+technique: Adjust the lemon between 1/2 and 1 oz to taste, since apple pie moonshine varies in sweetness.

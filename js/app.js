@@ -367,6 +367,8 @@ function parseCocktail(file, text) {
     description: doc.description ? String(doc.description) : '',
     custom: doc.custom === true,
     favorite: doc.favorite === true,
+    tint: TINTS.has(doc.tint) ? doc.tint : '',
+    banner: doc.banner === 'us_flag' ? 'us_flag' : '',
     basedOn: doc.based_on ? String(doc.based_on) : '',
     family: doc.family ? String(doc.family) : '',
     method,
@@ -610,6 +612,14 @@ function readiness(c) {
  * Compact list card: the name, plus one line with the drink's spirits.
  * Cards you can't make (even with a swap) are dimmed but still open the recipe.
  */
+const TINTS = new Set(['red', 'blue', 'green', 'purple', 'amber']);
+
+/** A waving U.S. flag along the bottom of a recipe card (banner: us_flag). The flag image is cut
+ *  into thin vertical strips, each set a step further along a wave, so it reads as a rippled flag. It doesn't move. */
+const FLAG_STRIPS = 90;
+const flagBanner = () =>
+  `<div class="sheet-banner flag-wave" style="--n:${FLAG_STRIPS}" aria-hidden="true">${Array.from({ length: FLAG_STRIPS }, (_, i) => `<span style="--i:${i}"></span>`).join('')}</div>`;
+
 function cocktailCard(c, { featured = false } = {}) {
   const r = readiness(c);
   const unavailable = r.cls === 'need';
@@ -618,7 +628,7 @@ function cocktailCard(c, { featured = false } = {}) {
     .map((i) => `<span class="${i.status}">${esc(cap(i.name))}</span>`)
     .join(' · ');
   return `
-    <a class="drink-card vintage${c.favorite ? ' favorite' : ''}${unavailable ? ' unavailable' : ''}" href="#/cocktails/${encodeURIComponent(c.slug)}" title="${esc(r.text)}">
+    <a class="drink-card vintage${c.tint ? ` tint-${c.tint}` : ''}${c.favorite ? ' favorite' : ''}${unavailable ? ' unavailable' : ''}" href="#/cocktails/${encodeURIComponent(c.slug)}" title="${esc(r.text)}">
       <h3 class="drink-name">${esc(c.name)}${featured ? ' <span class="star" title="Your pick">★</span>' : ''}${c.custom ? ' <span class="custom-tag">Custom</span>' : ''}</h3>
       <p class="dc-line">
         <span class="sr-only">${esc(r.text)}.</span>
@@ -1045,7 +1055,9 @@ function renderCocktail(slug) {
         <ul class="sheet-ings">${c.ingredients.filter((i) => i.application !== 'garnish').map(ingLine).join('')}</ul>
         <h2 class="rc-head">Instructions</h2>
         <ol class="sheet-steps">${generateSteps(c).map((s) => `<li>${esc(s)}</li>`).join('')}</ol>`,
-    { closeHref: '#/cocktails', closeLabel: 'cocktails', listId: 'drink-list', cls: c.favorite ? 'favorite' : '' },
+    { closeHref: '#/cocktails', closeLabel: 'cocktails', listId: 'drink-list', cls: [c.favorite && 'favorite', c.tint && `tint-${c.tint}`].filter(Boolean).join(' '),
+      decor: c.banner === 'us_flag' ? flagBanner() : '',
+    },
   );
 }
 
@@ -1053,11 +1065,12 @@ function renderCocktail(slug) {
  * A card shown as a modal over a list view. Phones: full-screen. Wider screens: a card whose top
  * lines up with the top of the list (`listId`), over the dimmed list.
  */
-function showModal(inner, { closeHref, closeLabel, listId, cls = '' }) {
+function showModal(inner, { closeHref, closeLabel, listId, cls = '', decor = '' }) {
   modalRoot.innerHTML = `
     <div class="modal" id="modal">
     <article class="sheet vintage ${cls}" role="dialog" aria-modal="true" aria-labelledby="sheet-title" tabindex="-1">
       <a class="sheet-close" id="sheet-close" href="${closeHref}" aria-label="Close and go back to ${esc(closeLabel)}"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1l12 12M13 1L1 13" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/></svg></a>
+      ${decor}
       <div class="sheet-inner">${inner}</div>
     </article>
     </div>`;

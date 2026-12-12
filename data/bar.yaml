@@ -547,6 +547,16 @@ bottles:
     origin: Friuli, Italy
     image: images/bottles/amaro-nonino.png
 
+  - id: ole-smoky-apple-pie-250th
+    name: Ole Smoky America's 250th Birthday Apple Pie Moonshine
+    short: Ole Smoky Apple Pie (250th)
+    distillery: Ole Smoky Distillery
+    type: apple_pie_moonshine
+    abv: 50
+    origin: Tennessee, USA
+    image: images/bottles/ole-smoky-apple-pie-250th.png
+    notes: A 100-proof limited edition for America's 250th.
+
   # ---- vermouth ----
   - id: gallo-dry-vermouth
     name: Gallo Dry Vermouth

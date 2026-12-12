@@ -89,8 +89,10 @@ items:
   # ---- liqueurs ----
   orange_liqueur:      { name: orange liqueur, kind: liqueur, role: sweet, examples: [Cointreau, Grand Marnier] }
   dry_curacao:         { name: dry curaçao, kind: liqueur, parent: orange_liqueur, role: sweet }
+  blue_curacao:        { name: blue curaçao, kind: liqueur, parent: orange_liqueur, role: sweet }
   maraschino_liqueur:  { name: maraschino liqueur, kind: liqueur, examples: [Luxardo Maraschino] }
   elderflower_liqueur: { name: elderflower liqueur, kind: liqueur, examples: [St-Germain] }
+  apple_pie_moonshine: { name: apple pie moonshine, kind: liqueur, examples: [Ole Smoky Apple Pie, Midnight Moon Apple Pie] }
   coffee_liqueur:      { name: coffee liqueur, kind: liqueur, examples: [Kahlúa, Mr Black] }
   amaretto:            { name: amaretto, kind: liqueur }
   creme_de_cassis:     { name: crème de cassis, kind: liqueur }

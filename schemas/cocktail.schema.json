@@ -12,6 +12,16 @@
       "description": "One-line summary shown on cards.",
       "type": "string"
     },
+    "banner": {
+      "description": "Artwork along the bottom of the recipe view. us_flag: a faint, rippled U.S. flag.",
+      "type": "string",
+      "enum": ["us_flag"]
+    },
+    "tint": {
+      "description": "A subtle colour wash on the drink's card and recipe view, for fun.",
+      "type": "string",
+      "enum": ["red", "blue", "green", "purple", "amber"]
+    },
     "favorite": {
       "description": "true for one of your favorites. Its card gets a muted gold border.",
       "type": "boolean",
