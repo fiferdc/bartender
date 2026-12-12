@@ -398,7 +398,7 @@ bottles:
     links:
       Distiller: https://distiller.com/spirits/suntory-whisky-toki
 
-  # ---- gin, vodka, rum, brandy, absinthe ----
+  # ---- gin, vodka, rum, tequila, brandy, absinthe ----
   - id: bombay-sapphire
     name: Bombay Sapphire Gin
     short: Bombay Sapphire
@@ -425,6 +425,16 @@ bottles:
     abv: 40
     origin: USA
     image: images/bottles/smirnoff-no-21.png
+
+  - id: jose-cuervo-especial-silver
+    name: Jose Cuervo Especial Silver Tequila
+    short: Jose Cuervo Especial Silver
+    distillery: La Rojeña
+    type: blanco_tequila
+    abv: 40
+    origin: Jalisco, Mexico
+    image: images/bottles/jose-cuervo-especial-silver.png
+    notes: A mixto, not 100% agave. Fine for Margaritas, but a 100% agave blanco tastes cleaner.
 
   - id: hennessy-vsop
     name: Hennessy VSOP Cognac
