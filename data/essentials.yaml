@@ -33,6 +33,7 @@ tiers:
         buy: [Planteray 3 Stars, Flor de Caña 4 Extra Seco, Bacardi Superior]
         why: Daiquiris, Mojitos and highballs.
       - item: blanco_tequila
+        pick: [jose-cuervo-especial-silver]
         buy: [Olmeca Altos Plata, Espolòn, Cimarrón]
         why: Margaritas and Palomas. Buy 100% agave; cheaper "mixto" tequila tastes harsh.
       - item: orange_liqueur
@@ -110,8 +111,9 @@ tiers:
         pick: [drambuie]
         why: Rusty Nail and Golden Nail.
       - item: green_chartreuse
+        pick: [luxardo-del-santo]
         buy: [Green Chartreuse]
-        why: Last Word, Bijou. Pricey and often scarce, and nothing else substitutes.
+        why: Last Word, Bijou, Champs-Élysées. Pricey and often scarce. Luxardo Del Santo is a softer, sweeter stand-in.
       - item: coffee_liqueur
         pick: [mr-black-cold-brew]
         buy: [Kahlúa, mr-black-cold-brew]
