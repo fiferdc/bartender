@@ -57,6 +57,10 @@ jobs:
           v="${GITHUB_SHA::8}"
           sed -i "s#href=\"css/styles.css\"#href=\"css/styles.css?v=$v\"#; s#src=\"js/app.js\"#src=\"js/app.js?v=$v\"#" _site/index.html
           sed -i "s#from './glass-icons.js'#from './glass-icons.js?v=$v'#" _site/js/app.js
+          # The page knows its own version; version.txt (always fetched fresh) names the latest.
+          sed -i "s#<meta name=\"build\" content=\"dev\">#<meta name=\"build\" content=\"$v\">#" _site/index.html
+          echo "$v" > _site/version.txt
+          grep -c "content=\"$v\"" _site/index.html
           grep -c "?v=$v" _site/index.html _site/js/app.js
 
       - uses: actions/configure-pages@v5

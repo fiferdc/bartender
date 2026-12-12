@@ -1406,6 +1406,35 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && document.body.classList.contains('detail-open')) document.getElementById('sheet-close')?.click();
 });
 
+/* ---------- staying up to date ---------- */
+// A phone (above all an iPhone home-screen app) can keep showing an old copy of index.html, and
+// with it old CSS and JS. Each deploy stamps its version into the page and into version.txt.
+// When the app opens or comes back to the front, it reads version.txt fresh; if a newer deploy
+// is out, it reloads under a new URL, which the phone can't answer from its cache.
+function checkForUpdate() {
+  const build = document.querySelector('meta[name="build"]')?.content;
+  if (!build || build === 'dev') return; // local copy: nothing to compare
+  fetch('version.txt', { cache: 'no-store' })
+    .then((r) => (r.ok ? r.text() : ''))
+    .then((text) => {
+      const latest = text.trim();
+      if (!/^[0-9a-f]{6,40}$/.test(latest) || latest === build) return;
+      try {
+        if (sessionStorage.getItem('reloaded-for') === latest) return; // tried once already
+        sessionStorage.setItem('reloaded-for', latest);
+      } catch {
+        /* storage unavailable: reload anyway */
+      }
+      const url = new URL(location.href);
+      url.searchParams.set('v', latest);
+      location.replace(url.toString());
+    })
+    .catch(() => {});
+}
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible') checkForUpdate();
+});
+
 async function init() {
   if (!window.jsyaml || !window.marked) {
     app.innerHTML = emptyState('Couldn’t load the YAML/Markdown libraries from the CDN. Check your connection and reload.');
@@ -1435,3 +1464,4 @@ async function init() {
 }
 
 init();
+checkForUpdate();

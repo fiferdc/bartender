@@ -158,6 +158,7 @@ To try it on your phone, add `-Lan` and open the address it prints (e.g. `http:/
 1. Create a GitHub repo and push this folder to the `main` branch.
 2. In the repo, go to **Settings → Pages → Build and deployment → Source** and pick **GitHub Actions**.
 3. Each push to `main` validates the data, builds `data/cocktails/index.json` (static hosts can't list folders), and publishes to `https://<user>.github.io/<repo>/`.
+4. Each deploy stamps its version into the page and into `version.txt`. When the app opens or comes back to the front, it checks `version.txt` and reloads itself if a newer deploy is out, so phones (home-screen apps included) don't stay on old CSS and JS.
 
 ## Bottle identifiers and ratings
 
