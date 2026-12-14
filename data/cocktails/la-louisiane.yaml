@@ -1,0 +1,55 @@
+# yaml-language-server: $schema=../../schemas/cocktail.schema.json
+name: La Louisiane
+version: Classic
+description: A New Orleans rye sipper of sweet vermouth and Bénédictine, laced with absinthe and Peychaud's.
+family: martini_manhattan
+method: stir
+glass: rocks
+tags: [classic, new orleans, whiskey]
+ingredients:
+  - item: rye_whiskey
+    amount: 1/2 oz
+    bottle: Rittenhouse 100 Proof Rye
+  - item: sweet_vermouth
+    amount: 1/2 oz
+    bottle: Cocchi Vermouth di Torino
+  - item: benedictine
+    amount: 1/2 oz
+  - item: absinthe
+    amount: 4 dashes
+    alternatives: [pastis]
+  - item: peychauds_bitters
+    amount: 4 dashes
+  - item: cocktail_cherry
+    application: garnish
+notes: |
+  The house cocktail of Restaurant de la Louisiane in New Orleans, a cousin of the Sazerac and the Vieux Carré. The original is small and sweet, an after-dinner drink. Herbsaint is the local choice for the anise.
+source:
+  name: La Louisiane - 2 ways to enjoy a whiskey classic
+  by: Anders Erickson
+  url: https://www.youtube.com/watch?v=9XLtsOKT6oY
+variations:
+  - name: Modern
+    description: Anders Erickson's stronger, spicier ratios, with an absinthe rinse and both bitters.
+    ingredients:
+      - item: absinthe
+        application: rinse
+      - item: rye_whiskey
+        amount: 1 1/2 oz
+        bottle: Rittenhouse 100 Proof Rye
+      - item: sweet_vermouth
+        amount: 3/4 oz
+        bottle: Cocchi Vermouth di Torino
+      - item: benedictine
+        amount: 3/4 oz
+      - item: peychauds_bitters
+        amount: 4 dashes
+      - item: angostura_bitters
+        amount: 4 dashes
+      - item: lemon_peel
+        application: garnish
+        prep: expressed over the drink and discarded
+    source:
+      name: La Louisiane - 2 ways to enjoy a whiskey classic
+      by: Anders Erickson
+      url: https://www.youtube.com/watch?v=9XLtsOKT6oY

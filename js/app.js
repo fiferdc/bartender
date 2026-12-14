@@ -310,11 +310,35 @@ async function loadBar() {
   state.bottles.sort((a, b) => itemName(a.type).localeCompare(itemName(b.type)) || a.name.localeCompare(b.name));
 }
 
+/** "Modern" → "modern": a version's id in links (#/cocktails/la-louisiane/modern). */
+const versionId = (label) => norm(label).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'version';
+
+/**
+ * One cocktail file. A file with `variations:` holds several versions of the drink; each is parsed
+ * as a full recipe that inherits the main one's fields (except its source) and overrides what differs.
+ * The main recipe is returned, with every version (itself first) in `versions`.
+ */
 function parseCocktail(file, text) {
   const doc = window.jsyaml.load(text);
   if (!doc || typeof doc !== 'object') throw new Error('file is empty or not a YAML mapping');
   const slug = file.replace(/\.ya?ml$/i, '');
+  const base = parseVersion(file, slug, doc);
+  base.label = doc.version ? String(doc.version) : 'Original';
+  base.versionId = versionId(base.label);
+  base.versions = [base];
+  const { variations, version, source, ...inherited } = doc;
+  (Array.isArray(variations) ? variations : []).forEach((v, n) => {
+    if (!v || typeof v !== 'object' || !v.name) return problem(`${file}: variation ${n + 1} needs a name.`);
+    const c = parseVersion(`${file} (${v.name})`, slug, { ...inherited, ...v, name: doc.name });
+    c.label = String(v.name);
+    c.versionId = versionId(c.label);
+    if (base.versions.some((x) => x.versionId === c.versionId)) return problem(`${file}: two versions are called "${c.label}".`);
+    base.versions.push(c);
+  });
+  return base;
+}
 
+function parseVersion(file, slug, doc) {
   for (const key of ['name', 'method', 'glass']) if (!doc[key]) problem(`${file}: missing "${key}".`);
   if (doc.method && !METHODS[doc.method]) problem(`${file}: unknown method "${doc.method}".`);
   if (doc.glass && !GLASSES[doc.glass]) problem(`${file}: unknown glass "${doc.glass}".`);
@@ -378,10 +402,48 @@ function parseCocktail(file, text) {
     chilledGlass,
     technique: doc.technique ? String(doc.technique) : '',
     notes: doc.notes ? String(doc.notes) : '',
-    source: doc.source ? String(doc.source) : '',
+    source: parseSource(doc.source),
     tags: Array.isArray(doc.tags) ? doc.tags.map(String) : doc.tags ? [String(doc.tags)] : [],
     ingredients,
   };
+}
+
+/**
+ * A recipe's source, as { name, by, url, note }. The YAML can give one line of text, a bare link,
+ * or that object. Links must be http(s).
+ */
+function parseSource(s) {
+  if (!s) return null;
+  const isUrl = (u) => /^https?:\/\/\S+$/i.test(u);
+  const str = (v) => (v == null ? '' : String(v).trim());
+  if (typeof s !== 'object') {
+    const t = str(s);
+    return isUrl(t) ? { name: '', by: '', url: t, note: '' } : t ? { name: t, by: '', url: '', note: '' } : null;
+  }
+  const out = { name: str(s.name), by: str(s.by), url: isUrl(str(s.url)) ? str(s.url) : '', note: str(s.note) };
+  return out.name || out.by || out.url || out.note ? out : null;
+}
+
+/** A short label for a link with no name: "YouTube", "Difford's Guide", else the site's host. */
+const SITE_NAMES = { 'youtube.com': 'YouTube', 'youtu.be': 'YouTube', 'diffordsguide.com': 'Difford’s Guide', 'punchdrink.com': 'PUNCH', 'liquor.com': 'Liquor.com', 'chefsteps.com': 'ChefSteps' };
+function siteName(url) {
+  try {
+    const host = new URL(url).hostname.replace(/^(www|m)\./, '');
+    return SITE_NAMES[host] || host;
+  } catch {
+    return url;
+  }
+}
+
+/** The "Source" footer at the very bottom of a recipe card. */
+function sourceFooter(src) {
+  if (!src) return '';
+  const label = src.name || (src.url ? siteName(src.url) : '');
+  const named = label && src.url
+    ? `<a href="${esc(src.url)}" target="_blank" rel="noopener noreferrer">${esc(label)}<span class="ext" aria-hidden="true"> ↗</span></a>`
+    : esc(label);
+  const line = [named, src.by && `${label ? 'by ' : ''}${esc(src.by)}`].filter(Boolean).join(' ');
+  return `<footer class="sheet-source"><span class="src-label">Source</span>${line ? `<p class="src-line">${line}</p>` : ''}${src.note ? `<p class="src-note">${esc(src.note)}</p>` : ''}</footer>`;
 }
 
 async function loadCocktails() {
@@ -435,39 +497,52 @@ async function loadFamilies() {
 
 /** For each shelf ingredient in each cocktail, work out whether your bar covers it. */
 function analyze() {
-  for (const c of state.cocktails) {
-    for (const ing of c.ingredients) {
-      ing.recBottle = resolveBottle(ing.bottleRef);
-      ing.shelf = isShelf(ing.item);
-      ing.have = [];
-      ing.close = [];
-      if (!ing.shelf) {
-        ing.status = null;
-        continue;
-      }
-      if (ing.recBottle) ing.have.push(ing.recBottle);
-      for (const b of state.bottles) {
-        if (b === ing.recBottle) continue;
-        const results = [ing.item, ...ing.alternatives].map((want) => matchBottle(b.type, want));
-        if (results.includes('have')) ing.have.push(b);
-        else if (results.includes('close')) ing.close.push(b);
-      }
-      ing.status = ing.have.length ? 'have' : ing.close.length ? 'close' : 'need';
-    }
-    c.shelfIngs = c.ingredients.filter((i) => i.shelf);
-    const required = c.shelfIngs.filter((i) => !i.optional);
-    c.missing = required.filter((i) => i.status === 'need');
-    c.swaps = required.filter((i) => i.status === 'close');
-    c.ready = c.missing.length === 0 && c.swaps.length === 0;
-    c.readyWithSwaps = c.missing.length === 0;
+  for (const base of state.cocktails) {
+    base.versions.forEach(analyzeVersion);
+    // A drink with versions counts as the best one you can make: ready beats a swap beats missing
+    // bottles (fewest first), and ties go to the earlier version. Its card, the filters and the
+    // families use that; each version keeps its own result in `own` for the version switch.
+    const rank = (v) => (v.own.ready ? 0 : v.own.readyWithSwaps ? 1 : 2) * 100 + v.own.missing.length;
+    base.best = base.versions.reduce((a, v) => (rank(v) < rank(a) ? v : a));
+    Object.assign(base, base.best.own);
+    // Search, ingredient filters and bottle pages look at every version's ingredients.
+    base.allIngs = base.versions.flatMap((v) => v.ingredients);
+    base.allShelf = base.allIngs.filter((i) => i.shelf);
   }
+}
+
+function analyzeVersion(c) {
+  for (const ing of c.ingredients) {
+    ing.recBottle = resolveBottle(ing.bottleRef);
+    ing.shelf = isShelf(ing.item);
+    ing.have = [];
+    ing.close = [];
+    if (!ing.shelf) {
+      ing.status = null;
+      continue;
+    }
+    if (ing.recBottle) ing.have.push(ing.recBottle);
+    for (const b of state.bottles) {
+      if (b === ing.recBottle) continue;
+      const results = [ing.item, ...ing.alternatives].map((want) => matchBottle(b.type, want));
+      if (results.includes('have')) ing.have.push(b);
+      else if (results.includes('close')) ing.close.push(b);
+    }
+    ing.status = ing.have.length ? 'have' : ing.close.length ? 'close' : 'need';
+  }
+  const shelfIngs = c.ingredients.filter((i) => i.shelf);
+  const required = shelfIngs.filter((i) => !i.optional);
+  const missing = required.filter((i) => i.status === 'need');
+  const swaps = required.filter((i) => i.status === 'close');
+  c.own = { shelfIngs, missing, swaps, ready: !missing.length && !swaps.length, readyWithSwaps: !missing.length };
+  Object.assign(c, c.own);
 }
 
 function cocktailsForBottle(b) {
   return state.cocktails
     .map((c) => {
-      const featured = c.ingredients.some((i) => i.recBottle === b);
-      const uses = c.shelfIngs.some((i) => i.have.includes(b) || i.close.includes(b));
+      const featured = c.allIngs.some((i) => i.recBottle === b);
+      const uses = c.allShelf.some((i) => i.have.includes(b) || i.close.includes(b));
       return featured || uses ? { c, featured } : null;
     })
     .filter(Boolean)
@@ -629,7 +704,7 @@ function cocktailCard(c, { featured = false } = {}) {
     .join(' · ');
   return `
     <a class="drink-card vintage${c.tint ? ` tint-${c.tint}` : ''}${c.favorite ? ' favorite' : ''}${unavailable ? ' unavailable' : ''}" href="#/cocktails/${encodeURIComponent(c.slug)}" title="${esc(r.text)}">
-      <h3 class="drink-name">${esc(c.name)}${featured ? ' <span class="star" title="Your pick">★</span>' : ''}${c.custom ? ' <span class="custom-tag">Custom</span>' : ''}</h3>
+      <h3 class="drink-name">${esc(c.name)}${featured ? ' <span class="star" title="Your pick">★</span>' : ''}${c.custom ? ' <span class="custom-tag">Custom</span>' : ''}${c.versions.length > 1 ? ` <span class="ver-count">${c.versions.length} versions</span>` : ''}</h3>
       <p class="dc-line">
         <span class="sr-only">${esc(r.text)}.</span>
         <span class="dc-spirits">${spirits || esc(r.text)}</span>
@@ -828,7 +903,7 @@ function filterOption(id) {
 function filterGroups() {
   const used = new Set();
   for (const c of state.cocktails)
-    for (const i of c.ingredients) if (i.application !== 'garnish') for (const id of [i.item, ...i.alternatives]) used.add(filterOption(id));
+    for (const i of c.allIngs) if (i.application !== 'garnish') for (const id of [i.item, ...i.alternatives]) used.add(filterOption(id));
   return [...Object.keys(state.kinds), null]
     .map((k) => ({
       key: k || 'other',
@@ -848,15 +923,20 @@ const related = (a, b) => lineage(a).includes(b) || lineage(b).includes(a);
 function pickMatches(c) {
   let n = 0;
   for (const p of ui.picks)
-    if (c.ingredients.some((i) => i.application !== 'garnish' && [i.item, ...i.alternatives].some((id) => related(id, p)))) n++;
+    if (c.allIngs.some((i) => i.application !== 'garnish' && [i.item, ...i.alternatives].some((id) => related(id, p)))) n++;
   return n;
 }
 
 function cocktailHaystack(c) {
-  const parts = [c.name, c.description, FAMILIES[c.family], METHODS[c.method], GLASSES[c.glass], ...c.tags];
-  if (c.custom) parts.push('custom', c.basedOn);
+  const parts = [c.name, FAMILIES[c.family], ...c.tags];
   if (c.favorite) parts.push('favorite');
-  for (const i of c.ingredients) {
+  if (c.versions.length > 1) parts.push('versions', 'variations');
+  for (const v of c.versions) {
+    parts.push(c.versions.length > 1 ? v.label : '', v.description, METHODS[v.method], GLASSES[v.glass]);
+    if (v.custom) parts.push('custom', v.basedOn);
+    if (v.source) parts.push(v.source.name, v.source.by, v.source.url && siteName(v.source.url));
+  }
+  for (const i of c.allIngs) {
     for (const id of [i.item, ...i.alternatives]) {
       parts.push(...lineage(id).map(itemName), ...(state.items[id]?.examples || []));
     }
@@ -941,7 +1021,7 @@ function renderCocktailList() {
     return state.cocktails
       .filter((c) => !ui.canMakeOnly || c.readyWithSwaps)
       .filter((c) => !ui.favoriteOnly || c.favorite)
-      .filter((c) => !ui.customOnly || c.custom)
+      .filter((c) => !ui.customOnly || c.versions.some((v) => v.custom))
       .filter((c) => tokens.every((t) => cocktailHaystack(c).includes(t)))
       .map((c) => ({ c, n: ui.picks.size ? pickMatches(c) : 0 }))
       .filter((r) => !ui.picks.size || r.n > 0)
@@ -1040,25 +1120,70 @@ function closeModal() {
  * Recipe card shown as a modal over the cocktail list: name, ingredients, instructions.
  * Garnish is covered by the last instruction.
  */
-function renderCocktail(slug) {
+function renderCocktail(slug, ver = '') {
   const c = state.bySlug.get(slug);
   if (!c) {
     closeModal();
     document.body.classList.remove('detail-open');
     return renderNotFound('#/cocktails', 'Cocktails', 'That cocktail doesn’t exist.');
   }
-  showModal(
-    `
+  // A link can name a version (#/cocktails/la-louisiane/modern); otherwise open the best one you can make.
+  const v = c.versions.find((x) => x.versionId === ver) || c.best;
+  showModal(recipeInner(c, v), {
+    closeHref: '#/cocktails', closeLabel: 'cocktails', listId: 'drink-list',
+    cls: [c.favorite && 'favorite', c.tint && `tint-${c.tint}`].filter(Boolean).join(' '),
+    decor: c.banner === 'us_flag' ? flagBanner() : '',
+  });
+  bindVersionSwitch(c);
+}
+
+/** The recipe card's contents for one version of a drink. */
+function recipeInner(c, v) {
+  return `
         <h1 class="drink-name" id="sheet-title">${esc(c.name)}</h1>
-        ${c.custom ? `<p class="sheet-custom">Custom${c.basedOn ? ` · a riff on ${esc(c.basedOn)}` : ''}</p>` : ''}
+        ${versionSwitch(c, v)}
+        ${v.custom ? `<p class="sheet-custom">Custom${v.basedOn ? ` · a riff on ${esc(v.basedOn)}` : ''}</p>` : ''}
         <h2 class="rc-head">Ingredients</h2>
-        <ul class="sheet-ings">${c.ingredients.filter((i) => i.application !== 'garnish').map(ingLine).join('')}</ul>
+        <ul class="sheet-ings">${v.ingredients.filter((i) => i.application !== 'garnish').map(ingLine).join('')}</ul>
         <h2 class="rc-head">Instructions</h2>
-        <ol class="sheet-steps">${generateSteps(c).map((s) => `<li>${esc(s)}</li>`).join('')}</ol>`,
-    { closeHref: '#/cocktails', closeLabel: 'cocktails', listId: 'drink-list', cls: [c.favorite && 'favorite', c.tint && `tint-${c.tint}`].filter(Boolean).join(' '),
-      decor: c.banner === 'us_flag' ? flagBanner() : '',
-    },
-  );
+        <ol class="sheet-steps">${generateSteps(v).map((s) => `<li>${esc(s)}</li>`).join('')}</ol>
+        ${sourceFooter(v.source)}`;
+}
+
+/** Tabs under the drink's name, one per version. Versions you can't make are dimmed. */
+function versionSwitch(c, current) {
+  if (c.versions.length < 2) return '';
+  const tab = (v) => {
+    const r = readiness(v.own);
+    const on = v === current;
+    return `<button type="button" role="tab" class="ver-tab${r.cls === 'need' ? ' unavailable' : ''}" data-ver="${esc(v.versionId)}" aria-selected="${on}" tabindex="${on ? 0 : -1}" title="${esc(r.text)}">${esc(v.label)}</button>`;
+  };
+  return `<div class="ver-switch" role="tablist" aria-label="Versions of ${esc(c.name)}">${c.versions.map(tab).join('')}</div>`;
+}
+
+/**
+ * Switching versions swaps the card's contents in place and updates the link without adding a
+ * history entry, so closing the card still goes straight back to the list.
+ */
+function bindVersionSwitch(c) {
+  const inner = document.querySelector('#modal .sheet-inner');
+  inner?.querySelector('.ver-switch')?.addEventListener('click', (e) => {
+    const btn = e.target.closest('.ver-tab');
+    const v = btn && c.versions.find((x) => x.versionId === btn.dataset.ver);
+    if (!v) return;
+    inner.innerHTML = recipeInner(c, v);
+    history.replaceState(null, '', `#/cocktails/${encodeURIComponent(c.slug)}/${encodeURIComponent(v.versionId)}`);
+    bindVersionSwitch(c);
+    inner.querySelector(`.ver-tab[data-ver="${CSS.escape(v.versionId)}"]`)?.focus();
+  });
+  // Arrow keys move between tabs, as in any tab list.
+  inner?.querySelector('.ver-switch')?.addEventListener('keydown', (e) => {
+    if (!['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
+    const tabs = [...inner.querySelectorAll('.ver-tab')];
+    const i = tabs.indexOf(document.activeElement);
+    if (i < 0) return;
+    tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length].click();
+  });
 }
 
 /**
@@ -1123,7 +1248,7 @@ const slotRows = () =>
 /** Cocktails that call for this slot's ingredient (or a kind of it), including as an option. */
 const cocktailsForSlot = (item) =>
   state.cocktails.filter((c) =>
-    c.ingredients.some((i) => i.application !== 'garnish' && [i.item, ...i.alternatives].some((id) => related(id, item))),
+    c.allIngs.some((i) => i.application !== 'garnish' && [i.item, ...i.alternatives].some((id) => related(id, item))),
   );
 
 const SLOT_STATUS = { have: 'Stocked', close: 'Swap', need: 'Need' };
@@ -1365,9 +1490,9 @@ let prevRoute = '';
 const scrollMemory = new Map(); // list views remember where you were scrolled to
 
 function route() {
-  // #/cocktails is the default view. #/bar/<id> is a bottle page; #/cocktails/<slug> and
+  // #/cocktails is the default view. #/bar/<id> is a bottle page; #/cocktails/<slug>[/<version>] and
   // #/essentials/<item> and #/families/<id> open a card over their list.
-  const [, view, rawId] = location.hash.replace(/^#/, '').split('/');
+  const [, view, rawId, rawSub] = location.hash.replace(/^#/, '').split('/');
   const tab = ['bar', 'essentials', 'families'].includes(view) ? view : 'cocktails';
   const id = rawId ? decodeURIComponent(rawId) : '';
   const key = `${tab}/${id}`;
@@ -1392,7 +1517,7 @@ function route() {
     if (modal) renderFamily(id);
   } else {
     if (!listShowing) renderCocktailList();
-    if (modal) renderCocktail(id);
+    if (modal) renderCocktail(id, rawSub ? decodeURIComponent(rawSub) : '');
   }
 
   // Opening or closing a card leaves the list where it was; other moves restore the view's scroll.

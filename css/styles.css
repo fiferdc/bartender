@@ -257,6 +257,22 @@ body:has(.filter-sheet[open]) { overflow: hidden; }
   margin: .35rem 0 0; text-align: center; font-size: .78rem; letter-spacing: .14em;
   text-transform: uppercase; color: var(--accent);
 }
+/* A drink with variations: a quiet count on its card, and a row of small-caps tabs under the name
+   on its recipe. The chosen version gets the accent colour and an underline. */
+.ver-count {
+  display: inline-block; vertical-align: middle; margin-left: .35rem;
+  font: 600 .62rem/1.3 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--subtle);
+}
+.ver-switch { display: flex; justify-content: center; flex-wrap: wrap; gap: .25rem 1.4rem; margin: .5rem 0 0; }
+.ver-tab {
+  padding: .35rem .1rem; background: none; border: 0; border-bottom: 1px solid transparent; cursor: pointer;
+  font: 700 .75rem/1 var(--serif); letter-spacing: .2em; text-transform: uppercase; color: var(--muted);
+  transition: color .15s ease, border-color .15s ease;
+}
+.ver-tab:hover { color: var(--text); }
+.ver-tab[aria-selected="true"] { color: var(--accent); border-bottom-color: var(--accent); }
+.ver-tab.unavailable:not([aria-selected="true"]) { color: var(--subtle); opacity: .7; }
+.ver-tab:focus-visible { outline: 1px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
 .dc-line {
   display: flex; align-items: center; gap: .5rem;
   margin: .2rem 0 0; font-size: .85rem; color: var(--muted);
@@ -351,6 +367,24 @@ body.detail-open { overflow: hidden; } /* the list underneath doesn't scroll */
 /* Keyboard users still get a focus ring; taps and clicks don't show it. */
 .sheet-close:focus-visible { outline: 1px solid var(--accent); outline-offset: -6px; border-radius: 4px; }
 .sheet-inner { max-width: 32rem; margin: 0 auto; }
+/* The source sits at the card's real bottom: on phones the card fills the screen, so the inner
+   column stretches and the footer is pushed down past any empty space under the steps. */
+.sheet { display: flex; flex-direction: column; }
+.sheet-inner { width: 100%; flex: 1 0 auto; display: flex; flex-direction: column; }
+.sheet-source {
+  margin-top: auto; padding-top: 2.25rem; text-align: center;
+  font-size: .85rem; line-height: 1.45; color: var(--muted);
+}
+.sheet-source .src-label {
+  display: flex; align-items: center; gap: .7rem; margin-bottom: .45rem;
+  font: 700 .65rem/1 var(--serif); letter-spacing: .22em; text-transform: uppercase; color: var(--subtle);
+}
+.sheet-source .src-label::before, .sheet-source .src-label::after { content: ""; flex: 1; height: 1px; background: var(--vintage-rule); }
+.sheet-source p { margin: 0; }
+.sheet-source a { color: var(--text); text-decoration: none; border-bottom: 1px dotted var(--muted); }
+.sheet-source a:hover, .sheet-source a:focus-visible { color: var(--accent); border-color: var(--accent); }
+.sheet-source .ext { font-size: .75em; color: var(--subtle); }
+.sheet-source .src-note { margin-top: .2rem; font-style: italic; color: var(--subtle); }
 .sheet .drink-name { text-align: center; font-size: clamp(2.6rem, 12vw, 4.2rem); margin-bottom: .25rem; }
 
 /* Small-caps label with rules either side: ── INGREDIENTS ── */

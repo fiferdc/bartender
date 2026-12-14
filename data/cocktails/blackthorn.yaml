@@ -25,4 +25,6 @@ ingredients:
     application: garnish
 technique: Stir with ice and fine strain into a chilled coupe.
 notes: This is the English Blackthorn. The Irish Blackthorn is a different drink built on Irish whiskey.
-source: Difford's Guide
+source:
+  name: Difford's Guide
+  url: https://www.diffordsguide.com/cocktails/recipe/239/blackthorn-english

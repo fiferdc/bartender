@@ -1,5 +1,6 @@
 # yaml-language-server: $schema=../../schemas/cocktail.schema.json
 name: Espresso Martini
+version: Classic
 description: Equal parts vodka, Mr Black and fresh espresso, shaken to a thick crema.
 family: other
 method: shake
@@ -22,3 +23,31 @@ technique: "Shake very hard: the foam comes from the coffee's oils. Strain quick
 notes: |
   Mr Black's own recipe. They suggest Ketel One; any clean, premium vodka works. The Espresso Martini was created by Dick Bradsell in London in the 1980s.
 source: Mr Black
+variations:
+  - name: Cognac
+    description: Cognac in place of vodka, with rich demerara syrup and a little lemon oil.
+    glass: coupe
+    ingredients:
+      - item: coffee_liqueur
+        amount: 1 oz
+        bottle: mr-black-cold-brew
+      - item: cognac
+        amount: 1 oz
+      - item: coffee
+        amount: 1 oz
+        prep: freshly brewed espresso
+      - item: demerara_syrup
+        amount: 1/4 oz
+        prep: rich, 2:1
+      - item: lemon_peel
+        application: garnish
+        prep: expressed over the drink and discarded
+      - item: coffee_beans
+        application: garnish
+        amount: 3
+    technique: Express a swath of lemon peel into the shaker before you shake, then shake very hard.
+    source:
+      name: Espresso Martini - 2 ways!
+      by: Anders Erickson
+      url: https://www.youtube.com/watch?v=q0ebbWwoI10
+      note: Made with the Cognac on hand rather than the Maison Rouge VSOP in the video.

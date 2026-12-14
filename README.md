@@ -74,6 +74,32 @@ For your own drinks or your own versions of classics, add `custom: true` and opt
 
 For fun, `tint: red` (or blue, green, purple, amber) gives a drink's card and recipe a subtle colour wash, and `banner: us_flag` adds a faint, rippled U.S. flag along the bottom of its recipe.
 
+**Variations.** Several versions of one drink (a classic and a modern spec, or a swapped spirit) live in the same file instead of as separate cards. The main recipe's `version:` names it on the switch (default "Original"), and each entry under `variations:` inherits every field except `source`, changing only what differs:
+
+```yaml
+name: La Louisiane
+version: Classic
+ingredients: [...]
+variations:
+  - name: Modern
+    ingredients: [...]       # its own list; method, glass and the rest are inherited
+    source: https://www.youtube.com/watch?v=9XLtsOKT6oY
+```
+
+The list still shows one card, marked "2 versions". It counts as makeable if any version is, and search and filters see every version's ingredients. The recipe opens on the best version you can make, with tabs under the name to switch; `#/cocktails/la-louisiane/modern` links straight to one.
+
+`source` records where you got the recipe. It shows at the very bottom of the recipe card, and search covers it. It takes one of three forms:
+
+```yaml
+source: Harry Craddock, The Savoy Cocktail Book, 1930    # plain text
+source: https://www.youtube.com/watch?v=…                # a bare link, labelled "YouTube"
+source:                                                  # any of these four fields
+  name: Difford's Guide
+  url: https://www.diffordsguide.com/cocktails/recipe/239/blackthorn-english
+  by: Sam at the bar down the street
+  note: As he made it for me, March 2026
+```
+
 Mark a drink you love with `favorite: true`. Its card gets a muted gold border, searching "favorite" finds it, and the **Favorites** switch in Filters shows only favorites.
 
 `strain` and `chilled_glass` have sensible defaults (for example, shaken and served up means double strain and a chilled glass). Set them only to override.

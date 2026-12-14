@@ -84,8 +84,10 @@ for (const f of files) {
   const rel = `${dir}/${f}`;
   const doc = readYaml(rel);
   check(schemas.cocktail, doc, rel);
-  (doc?.ingredients ?? []).forEach((ing, n) => {
-    const label = `${rel}: ingredient ${n + 1}`;
+  // The main recipe's ingredients, then each variation's own list.
+  const lists = [[rel, doc?.ingredients], ...(doc?.variations ?? []).map((v) => [`${rel}: variation "${v?.name}"`, v?.ingredients])];
+  for (const [where, list] of lists) (list ?? []).forEach((ing, n) => {
+    const label = `${where}: ingredient ${n + 1}`;
     for (const id of [ing?.item, ...(ing?.alternatives ?? [])]) {
       if (id && !items[id]) errors.push(`${label}: unknown item "${id}"`);
     }

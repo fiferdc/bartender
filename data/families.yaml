@@ -121,6 +121,11 @@ families:
         ingredients: [rye, cognac, sweet vermouth, Bénédictine, Peychaud's bitters, Angostura bitters, lemon peel]
         needs: [rye_whiskey, cognac, sweet_vermouth, benedictine, peychauds_bitters, angostura_bitters]
         swap: split rye and cognac base; Bénédictine and both bitters; on the rocks
+      - name: La Louisiane
+        base: [rye]
+        ingredients: [rye, sweet vermouth, Bénédictine, absinthe, Peychaud's bitters, cherry]
+        needs: [rye_whiskey, sweet_vermouth, benedictine, [absinthe, pastis], peychauds_bitters]
+        swap: Bénédictine, absinthe and Peychaud's bitters join the vermouth
       - name: Monte Carlo
         base: [rye]
         ingredients: [rye, Bénédictine, Angostura bitters, lemon peel]

@@ -8,6 +8,11 @@
   "required": ["name", "method", "glass", "ingredients"],
   "properties": {
     "name": { "type": "string", "minLength": 1 },
+    "version": {
+      "description": "With variations: this recipe's label on the version switch, e.g. Classic. Defaults to Original.",
+      "type": "string",
+      "minLength": 1
+    },
     "description": {
       "description": "One-line summary shown on cards.",
       "type": "string"
@@ -107,7 +112,47 @@
       "description": "History, tasting notes, variations. Markdown allowed.",
       "type": "string"
     },
-    "source": { "type": "string" },
+    "source": {
+      "description": "Where the recipe came from, shown at the foot of the recipe card. Either one line of text (\"Harry Craddock, The Savoy Cocktail Book, 1930\") or a bare link (a YouTube video, a recipe page), or an object for more detail.",
+      "oneOf": [
+        { "type": "string", "minLength": 1 },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "minProperties": 1,
+          "properties": {
+            "name": { "description": "The book, site, show or bar, e.g. \"Difford's Guide\".", "type": "string", "minLength": 1 },
+            "by": { "description": "Who wrote or gave you the recipe, e.g. a bartender or author.", "type": "string", "minLength": 1 },
+            "url": { "description": "A link to the recipe or video.", "type": "string", "pattern": "^https?://" },
+            "note": { "description": "Anything else worth remembering, e.g. \"as Sam made it for me at the bar, March 2026\".", "type": "string", "minLength": 1 }
+          }
+        }
+      ]
+    },
+    "variations": {
+      "description": "Other versions of this drink, shown on a switch in its recipe rather than as separate cards. Each inherits this recipe's fields (method, glass, ice, tags...) except source, and changes only what differs, usually by giving its own ingredient list.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name"],
+        "properties": {
+          "name": { "description": "Its label on the version switch, e.g. Modern or Cognac.", "type": "string", "minLength": 1 },
+          "description": { "$ref": "#/properties/description" },
+          "custom": { "$ref": "#/properties/custom" },
+          "method": { "$ref": "#/properties/method" },
+          "glass": { "$ref": "#/properties/glass" },
+          "ice": { "$ref": "#/properties/ice" },
+          "strain": { "$ref": "#/properties/strain" },
+          "chilled_glass": { "$ref": "#/properties/chilled_glass" },
+          "ingredients": { "$ref": "#/properties/ingredients" },
+          "technique": { "$ref": "#/properties/technique" },
+          "notes": { "$ref": "#/properties/notes" },
+          "source": { "$ref": "#/properties/source" }
+        }
+      }
+    },
     "tags": {
       "type": "array",
       "items": { "type": "string" },
