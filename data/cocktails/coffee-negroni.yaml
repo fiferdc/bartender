@@ -17,4 +17,4 @@ ingredients:
     application: garnish
     prep: expressed over the drink
 notes: Mr Black's recipe. Another version infuses the Campari with coffee beans for a day instead of using a liqueur.
-source: Mr Black
+source: { brand: Mr Black }

@@ -81,6 +81,7 @@ tiers:
         buy: [st-germain, St. Elder]
         why: Elderflower Collins, Golden Nail, White Winter Cosmopolitan.
       - item: maraschino_liqueur
+        pick: [luxardo-maraschino]
         buy: [Luxardo, Maraska]
         why: Aviation, Last Word, Martinez, Hemingway Daiquiri. A bottle lasts years.
       - item: amaretto

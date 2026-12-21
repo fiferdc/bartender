@@ -88,16 +88,19 @@ variations:
 
 The list still shows one card, marked "2 versions". It counts as makeable if any version is, and search and filters see every version's ingredients. The recipe opens on the best version you can make, with tabs under the name to switch; `#/cocktails/la-louisiane/modern` links straight to one.
 
-`source` records where you got the recipe. It shows at the very bottom of the recipe card, and search covers it. It takes one of three forms:
+`source` records where you got the recipe. It shows at the very bottom of the recipe card as one short credit plus a muted descriptor, and search covers it:
 
 ```yaml
-source: Harry Craddock, The Savoy Cocktail Book, 1930    # plain text
-source: https://www.youtube.com/watch?v=…                # a bare link, labelled "YouTube"
-source:                                                  # any of these four fields
+source: Harry Craddock, The Savoy Cocktail Book, 1930   # Harry Craddock · The Savoy Cocktail Book, 1930
+source: { brand: Mr Black }                             # Mr Black · house recipe (a company's recipe for its product)
+source:                                                 # Anders Erickson ↗ · YouTube
+  name: La Louisiane - 2 ways to enjoy a whiskey classic  #   a video's title is kept as the link's tooltip
+  by: Anders Erickson
+  url: https://www.youtube.com/watch?v=9XLtsOKT6oY
+source:                                                 # Difford's Guide ↗
   name: Difford's Guide
   url: https://www.diffordsguide.com/cocktails/recipe/239/blackthorn-english
-  by: Sam at the bar down the street
-  note: As he made it for me, March 2026
+  note: Shown in small italics underneath
 ```
 
 Mark a drink you love with `favorite: true`. Its card gets a muted gold border, searching "favorite" finds it, and the **Favorites** switch in Filters shows only favorites.

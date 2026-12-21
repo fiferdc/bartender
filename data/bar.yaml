@@ -456,6 +456,15 @@ bottles:
     links:
       Distiller: https://distiller.com/spirits/pernod-absinthe
 
+  - id: kraken-black-spiced-rum
+    name: The Kraken Black Spiced Rum
+    short: Kraken
+    type: black_spiced_rum
+    abv: 47
+    origin: Caribbean
+    image: images/bottles/kraken-black-spiced-rum.png
+    notes: A black spiced rum, rich with vanilla, cinnamon and clove. Fills in for dark rum, though the spice comes through.
+
   # ---- liqueurs & aperitivi ----
   - id: cointreau
     name: Cointreau
@@ -556,6 +565,26 @@ bottles:
     origin: Tennessee, USA
     image: images/bottles/ole-smoky-apple-pie-250th.png
     notes: A 100-proof limited edition for America's 250th.
+
+  - id: luxardo-maraschino
+    name: Luxardo Maraschino Originale
+    short: Luxardo Maraschino
+    distillery: Luxardo
+    type: maraschino_liqueur
+    abv: 32
+    origin: Veneto, Italy
+    image: images/bottles/luxardo-maraschino.png
+    notes: The classic straw-wrapped maraschino, distilled from marasca cherries. Dry and funky rather than sweet cherry.
+
+  - id: chambord
+    name: Chambord Black Raspberry Liqueur
+    short: Chambord
+    distillery: Chambord
+    type: raspberry_liqueur
+    abv: 16.5
+    origin: Loire Valley, France
+    image: images/bottles/chambord.png
+    notes: Black raspberry liqueur with vanilla and cognac.
 
   # ---- vermouth ----
   - id: gallo-dry-vermouth

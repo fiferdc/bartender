@@ -17,4 +17,4 @@ ingredients:
     application: garnish
     prep: expressed over the glass and twisted
 technique: Build it in the glass, then stir over the ice until chilled.
-source: Mr Black
+source: { brand: Mr Black }

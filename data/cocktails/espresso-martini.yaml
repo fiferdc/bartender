@@ -22,7 +22,7 @@ ingredients:
 technique: "Shake very hard: the foam comes from the coffee's oils. Strain quickly so the crema settles on top."
 notes: |
   Mr Black's own recipe. They suggest Ketel One; any clean, premium vodka works. The Espresso Martini was created by Dick Bradsell in London in the 1980s.
-source: Mr Black
+source: { brand: Mr Black }
 variations:
   - name: Cognac
     description: Cognac in place of vodka, with rich demerara syrup and a little lemon oil.
@@ -50,4 +50,4 @@ variations:
       name: Espresso Martini - 2 ways!
       by: Anders Erickson
       url: https://www.youtube.com/watch?v=q0ebbWwoI10
-      note: Made with the Cognac on hand rather than the Maison Rouge VSOP in the video.
+      note: Made with my own Cognac, not the video's Maison Rouge VSOP.

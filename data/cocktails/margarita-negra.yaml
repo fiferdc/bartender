@@ -23,4 +23,4 @@ ingredients:
     application: garnish
     amount: 1 wheel
 technique: To rim the glass, run a lime wedge around the outside of the rim, then roll it in salt. Mezcal instead of tequila makes it smoky.
-source: Mr Black
+source: { brand: Mr Black }

@@ -384,6 +384,7 @@ body.detail-open { overflow: hidden; } /* the list underneath doesn't scroll */
 .sheet-source a { color: var(--text); text-decoration: none; border-bottom: 1px dotted var(--muted); }
 .sheet-source a:hover, .sheet-source a:focus-visible { color: var(--accent); border-color: var(--accent); }
 .sheet-source .ext { font-size: .75em; color: var(--subtle); }
+.sheet-source .src-desc { color: var(--subtle); }
 .sheet-source .src-note { margin-top: .2rem; font-style: italic; color: var(--subtle); }
 .sheet .drink-name { text-align: center; font-size: clamp(2.6rem, 12vw, 4.2rem); margin-bottom: .25rem; }
 

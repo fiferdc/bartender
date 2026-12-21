@@ -58,6 +58,7 @@ items:
   white_rum:     { name: white rum, kind: spirit, parent: rum }
   aged_rum:      { name: aged rum, kind: spirit, parent: rum }
   dark_rum:      { name: dark rum, kind: spirit, parent: rum }
+  black_spiced_rum: { name: black spiced rum, kind: spirit, parent: dark_rum, examples: [The Kraken] }
   jamaican_rum:  { name: Jamaican rum, kind: spirit, parent: rum }
   demerara_rum:  { name: Demerara rum, kind: spirit, parent: rum }
   overproof_rum: { name: overproof rum, kind: spirit, parent: rum }
@@ -96,6 +97,7 @@ items:
   coffee_liqueur:      { name: coffee liqueur, kind: liqueur, examples: [Kahlúa, Mr Black] }
   amaretto:            { name: amaretto, kind: liqueur }
   creme_de_cassis:     { name: crème de cassis, kind: liqueur }
+  raspberry_liqueur:   { name: raspberry liqueur, kind: liqueur, examples: [Chambord] }
   creme_de_cacao:      { name: crème de cacao, kind: liqueur }
   creme_de_menthe:     { name: crème de menthe, kind: liqueur }
   creme_de_violette:   { name: crème de violette, kind: liqueur }

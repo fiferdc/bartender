@@ -113,7 +113,7 @@
       "type": "string"
     },
     "source": {
-      "description": "Where the recipe came from, shown at the foot of the recipe card. Either one line of text (\"Harry Craddock, The Savoy Cocktail Book, 1930\") or a bare link (a YouTube video, a recipe page), or an object for more detail.",
+      "description": "Where the recipe came from, shown at the foot of the recipe card as one short credit plus a muted descriptor. Either one line of text (\"Harry Craddock, The Savoy Cocktail Book, 1930\": the part before the first comma is the credit), a bare link, or an object. A YouTube link credits `by` (the creator) and keeps `name` (the video title) as a tooltip.",
       "oneOf": [
         { "type": "string", "minLength": 1 },
         {
@@ -123,6 +123,7 @@
           "properties": {
             "name": { "description": "The book, site, show or bar, e.g. \"Difford's Guide\".", "type": "string", "minLength": 1 },
             "by": { "description": "Who wrote or gave you the recipe, e.g. a bartender or author.", "type": "string", "minLength": 1 },
+            "brand": { "description": "A company that published the recipe for its own product, e.g. \"Mr Black\". Shown as \"Mr Black · house recipe\".", "type": "string", "minLength": 1 },
             "url": { "description": "A link to the recipe or video.", "type": "string", "pattern": "^https?://" },
             "note": { "description": "Anything else worth remembering, e.g. \"as Sam made it for me at the bar, March 2026\".", "type": "string", "minLength": 1 }
           }

@@ -420,8 +420,8 @@ function parseSource(s) {
     const t = str(s);
     return isUrl(t) ? { name: '', by: '', url: t, note: '' } : t ? { name: t, by: '', url: '', note: '' } : null;
   }
-  const out = { name: str(s.name), by: str(s.by), url: isUrl(str(s.url)) ? str(s.url) : '', note: str(s.note) };
-  return out.name || out.by || out.url || out.note ? out : null;
+  const out = { name: str(s.name), by: str(s.by), brand: str(s.brand), url: isUrl(str(s.url)) ? str(s.url) : '', note: str(s.note) };
+  return out.name || out.by || out.brand || out.url || out.note ? out : null;
 }
 
 /** A short label for a link with no name: "YouTube", "Difford's Guide", else the site's host. */
@@ -435,14 +435,33 @@ function siteName(url) {
   }
 }
 
+const VIDEO_SITES = new Set(['YouTube']);
+
+/**
+ * A source, shortened to one credit plus a muted descriptor:
+ *   video     → "Anders Erickson · YouTube" (the creator links to the video; its title is the tooltip)
+ *   brand     → "Mr Black · house recipe"
+ *   page      → "Difford's Guide · <by>"
+ *   plain text → "Harry Craddock · The Savoy Cocktail Book, 1930" (split at the first comma)
+ */
+function sourceParts(src) {
+  const site = src.url ? siteName(src.url) : '';
+  if (src.brand) return { main: src.brand, desc: 'house recipe', tip: src.name };
+  if (VIDEO_SITES.has(site)) return { main: src.by || src.name || site, desc: site, tip: src.by ? src.name : '' };
+  if (src.url) return { main: src.name || site, desc: src.by };
+  if (src.by) return { main: src.by, desc: src.name };
+  const [main, ...rest] = src.name.split(/,\s*/);
+  return { main, desc: rest.join(', ') };
+}
+
 /** The "Source" footer at the very bottom of a recipe card. */
 function sourceFooter(src) {
   if (!src) return '';
-  const label = src.name || (src.url ? siteName(src.url) : '');
-  const named = label && src.url
-    ? `<a href="${esc(src.url)}" target="_blank" rel="noopener noreferrer">${esc(label)}<span class="ext" aria-hidden="true"> ↗</span></a>`
-    : esc(label);
-  const line = [named, src.by && `${label ? 'by ' : ''}${esc(src.by)}`].filter(Boolean).join(' ');
+  const { main, desc, tip } = sourceParts(src);
+  const credit = main && src.url
+    ? `<a href="${esc(src.url)}" target="_blank" rel="noopener noreferrer"${tip ? ` title="${esc(tip)}"` : ''}>${esc(main)}<span class="ext" aria-hidden="true"> ↗</span></a>`
+    : esc(main || '');
+  const line = credit ? `${credit}${desc ? ` <span class="src-desc">· ${esc(desc)}</span>` : ''}` : '';
   return `<footer class="sheet-source"><span class="src-label">Source</span>${line ? `<p class="src-line">${line}</p>` : ''}${src.note ? `<p class="src-note">${esc(src.note)}</p>` : ''}</footer>`;
 }
 
@@ -934,7 +953,7 @@ function cocktailHaystack(c) {
   for (const v of c.versions) {
     parts.push(c.versions.length > 1 ? v.label : '', v.description, METHODS[v.method], GLASSES[v.glass]);
     if (v.custom) parts.push('custom', v.basedOn);
-    if (v.source) parts.push(v.source.name, v.source.by, v.source.url && siteName(v.source.url));
+    if (v.source) parts.push(v.source.name, v.source.by, v.source.brand, v.source.url && siteName(v.source.url));
   }
   for (const i of c.allIngs) {
     for (const id of [i.item, ...i.alternatives]) {
