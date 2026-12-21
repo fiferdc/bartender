@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "preparations.schema.json",
+  "title": "House-made preparations",
+  "description": "Recipes for ingredients you make ahead (syrups, batters, infusions), keyed by ingredient id. Recipes that use one show a make-ahead step.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["preparations"],
+  "properties": {
+    "preparations": {
+      "type": "object",
+      "propertyNames": { "pattern": "^[a-z0-9_]+$" },
+      "additionalProperties": { "$ref": "#/$defs/preparation" }
+    }
+  },
+  "$defs": {
+    "preparation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ingredients", "steps"],
+      "properties": {
+        "makes": { "description": "Rough yield, e.g. \"about 1 1/2 cups\".", "type": "string" },
+        "ingredients": {
+          "description": "What goes in, as plain text with amounts.",
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "steps": {
+          "description": "How to make it, in order.",
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "keeps": { "description": "How long it lasts and where.", "type": "string" },
+        "note": { "description": "A variation or tip.", "type": "string" }
+      }
+    }
+  }
+}

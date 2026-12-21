@@ -124,6 +124,24 @@ green_chartreuse: { name: green Chartreuse, kind: liqueur, proprietary: true }
 
 To add an ingredient, add a line here, then use its id.
 
+## House-made preparations
+
+`data/preparations.yaml` holds recipes for anything you make ahead rather than buy: syrups, batters, infusions. Each is keyed by an ingredient id. Every drink that uses that ingredient starts its instructions with a step like **Make the honey syrup ahead**, which opens to show the recipe, so you write each one once.
+
+```yaml
+preparations:
+  honey_syrup:
+    makes: about 1 cup
+    ingredients: [1/2 cup honey, 1/2 cup warm water]
+    steps:
+      - Stir the honey into the warm water until smooth.
+      - Let it cool, then bottle it.
+    keeps: About a month in the fridge.
+    note: Optional variation or tip.
+```
+
+Only `ingredients` and `steps` are required. For a new house-made ingredient, add it to `ingredients.yaml` first, then add its recipe here. Don't put sub-recipes in a drink's `technique`.
+
 ## Bar
 
 ```yaml

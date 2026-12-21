@@ -2,6 +2,8 @@
 
 ## Recipes (data/cocktails/*.yaml)
 
+- **Anything made ahead (syrup, batter, infusion, cordial) gets its recipe in `data/preparations.yaml`**, keyed by its ingredient id. The card shows it as a "Make the … ahead" step. Never put a sub-recipe in a drink's `technique`. When adding a recipe that uses a house-made ingredient with no preparation yet, add one.
+
 - **Bottle callouts (`bottle:`) come from the owner, not inference.** Add one only when:
   - the owner asks for a specific bottle in that recipe (e.g. "use my Woodford Double Oaked for the rye"), or
   - the owner agrees that a craft or bar cocktail was built around a specific spirit and that bottle is part of its identity (e.g. the Revolver and Bulleit Bourbon). Free text is fine when it isn't in the bar.

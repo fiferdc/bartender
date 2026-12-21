@@ -32,6 +32,7 @@ const schemas = {
   cocktail: compile('schemas/cocktail.schema.json'),
   essentials: compile('schemas/essentials.schema.json'),
   families: compile('schemas/families.schema.json'),
+  preparations: compile('schemas/preparations.schema.json'),
 };
 
 function check(validate, data, rel) {
@@ -96,6 +97,14 @@ for (const f of files) {
       warnings.push(`${label}: bottle "${ref}" looks like a bar id but isn't in ${barFile}`);
     }
   });
+}
+
+// ---- preparations ----
+const prepFile = 'data/preparations.yaml';
+const preparations = readYaml(prepFile);
+check(schemas.preparations, preparations, prepFile);
+for (const id of Object.keys(preparations?.preparations ?? {})) {
+  if (!items[id]) errors.push(`${prepFile}: unknown item "${id}"`);
 }
 
 // ---- essentials ----

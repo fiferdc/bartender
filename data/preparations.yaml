@@ -1,0 +1,80 @@
+# yaml-language-server: $schema=../schemas/preparations.schema.json
+#
+# House-made ingredients: syrups, batters, infusions, anything you make ahead rather than buy.
+# Keyed by ingredient id from ingredients.yaml. Any recipe that uses one of these gets a
+# "Make the ... ahead" step at the top of its instructions, which opens to show this recipe.
+#
+#   makes        rough yield ("about 1 1/2 cups", "enough for 8 drinks")
+#   ingredients  what goes in, as plain text with amounts
+#   steps        how to make it, in order
+#   keeps        how long it lasts and where
+#   note         a variation or tip
+
+preparations:
+  simple_syrup:
+    makes: about 1 1/2 cups
+    ingredients: [1 cup sugar, 1 cup water]
+    steps:
+      - Stir the sugar into the water over low heat until it dissolves completely. Don't let it boil.
+      - Let it cool, then bottle it.
+    keeps: About a month in the fridge.
+
+  rich_simple_syrup:
+    makes: about 2 cups
+    ingredients: [2 cups sugar, 1 cup water]
+    steps:
+      - Warm the water and stir in the sugar until it dissolves completely and the syrup is clear.
+      - Let it cool, then bottle it.
+    keeps: Two to three months in the fridge.
+    note: It's twice as sweet as simple syrup by volume, so use about two thirds as much in a recipe that calls for simple.
+
+  demerara_syrup:
+    makes: about 1 1/2 cups
+    ingredients: [1 cup demerara sugar, 1 cup water]
+    steps:
+      - Stir the sugar into the water over low heat until it dissolves completely.
+      - Let it cool, then bottle it.
+    keeps: About a month in the fridge.
+    note: For a rich demerara syrup (2:1), use 2 cups sugar to 1 cup water. It keeps two to three months.
+
+  honey_syrup:
+    makes: about 1 cup
+    ingredients: [1/2 cup honey, 1/2 cup warm water]
+    steps:
+      - Stir the honey into the warm water until smooth.
+      - Let it cool, then bottle it.
+    keeps: About a month in the fridge.
+
+  honey_ginger_syrup:
+    makes: about 1 cup
+    ingredients: [1/2 cup honey, 1/2 cup water, "a 3-inch piece of fresh ginger, peeled and thinly sliced"]
+    steps:
+      - Warm the honey, water and ginger together, stirring until the honey dissolves. Don't let it boil.
+      - Take it off the heat and steep for 20 minutes.
+      - Strain out the ginger, let it cool, then bottle it.
+    keeps: About two weeks in the fridge.
+
+  cinnamon_syrup:
+    makes: about 1 1/2 cups
+    ingredients: [1 cup sugar, 1 cup water, "3 cinnamon sticks, broken up"]
+    steps:
+      - Bring the sugar, water and cinnamon to a simmer, stirring until the sugar dissolves, then simmer gently for 5 minutes.
+      - Take it off the heat and steep for at least an hour, or overnight for more spice.
+      - Strain out the cinnamon, let it cool, then bottle it.
+    keeps: About a month in the fridge.
+
+  tom_and_jerry_batter:
+    makes: enough for about 8 drinks
+    ingredients:
+      - 4 eggs, separated
+      - 1 cup sugar
+      - 1/2 tsp ground cinnamon
+      - 1/2 tsp ground allspice
+      - 1/4 tsp ground cloves
+      - 1/2 tsp vanilla extract
+      - 1 oz rum
+    steps:
+      - Beat the egg whites to stiff peaks.
+      - In a second bowl, beat the yolks with the sugar, spices, vanilla and rum until thick and pale.
+      - Gently fold the whites into the yolks.
+    keeps: A day or two, covered, in the fridge. Stir gently before using.

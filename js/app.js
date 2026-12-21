@@ -11,6 +11,7 @@ const state = {
   byId: new Map(),
   cocktails: [],
   bySlug: new Map(),
+  preps: {},
   tiers: [],
   families: [],
   problems: [],
@@ -289,6 +290,23 @@ async function loadIngredients() {
     if (!it || !it.name) problem(`ingredients.yaml: "${id}" needs a name.`);
     else if (!state.kinds[it.kind]) problem(`ingredients.yaml: "${id}" has unknown kind "${it.kind}".`);
     if (it?.parent && !state.items[it.parent]) problem(`ingredients.yaml: "${id}" has unknown parent "${it.parent}".`);
+  }
+}
+
+/** House-made ingredients (syrups, batters, infusions), keyed by ingredient id. */
+async function loadPreparations() {
+  const doc = window.jsyaml.load(await fetchText('data/preparations.yaml')) || {};
+  const strs = (v) => (Array.isArray(v) ? v : v != null ? [v] : []).map(String);
+  state.preps = {};
+  for (const [id, p] of Object.entries(doc.preparations || {})) {
+    if (!state.items[id]) problem(`preparations.yaml: "${id}" isn't in ingredients.yaml.`);
+    state.preps[id] = {
+      makes: p?.makes ? String(p.makes) : '',
+      ingredients: strs(p?.ingredients),
+      steps: strs(p?.steps),
+      keeps: p?.keeps ? String(p.keeps) : '',
+      note: p?.note ? String(p.note) : '',
+    };
   }
 }
 
@@ -1165,8 +1183,30 @@ function recipeInner(c, v) {
         <h2 class="rc-head">Ingredients</h2>
         <ul class="sheet-ings">${v.ingredients.filter((i) => i.application !== 'garnish').map(ingLine).join('')}</ul>
         <h2 class="rc-head">Instructions</h2>
-        <ol class="sheet-steps">${generateSteps(v).map((s) => `<li>${esc(s)}</li>`).join('')}</ol>
+        <ol class="sheet-steps">${makeAheadSteps(v).join('')}${generateSteps(v).map((s) => `<li>${esc(s)}</li>`).join('')}</ol>
         ${sourceFooter(v.source)}`;
+}
+
+/**
+ * One step per house-made ingredient (preparations.yaml), ahead of the drink's own steps. Each
+ * opens to show how to make it, so a daiquiri's simple syrup doesn't take over the card.
+ */
+function makeAheadSteps(v) {
+  const seen = new Set();
+  return v.ingredients
+    .filter((i) => state.preps[i.item] && !seen.has(i.item) && seen.add(i.item))
+    .map((i) => {
+      const p = state.preps[i.item];
+      return `<li class="step-make"><details>
+          <summary>Make the ${esc(i.name)} ahead${i.optional ? ', if using' : ''}${p.makes ? `<span class="mk-yield"> · makes ${esc(p.makes)}</span>` : ''}</summary>
+          <div class="mk-body">
+            <ul class="mk-ings">${p.ingredients.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>
+            <ol class="mk-steps">${p.steps.map((s) => `<li>${esc(s)}</li>`).join('')}</ol>
+            ${p.keeps ? `<p class="mk-keep">${esc(p.keeps)}</p>` : ''}
+            ${p.note ? `<p class="mk-note">${esc(p.note)}</p>` : ''}
+          </div>
+        </details></li>`;
+    });
 }
 
 /** Tabs under the drink's name, one per version. Versions you can't make are dimmed. */
@@ -1586,6 +1626,7 @@ async function init() {
   }
   const steps = [
     ['data/ingredients.yaml', loadIngredients],
+    ['data/preparations.yaml', loadPreparations],
     ['data/bar.yaml', loadBar],
     ['data/cocktails/index.json', loadCocktails],
     ['data/essentials.yaml', loadEssentials],
