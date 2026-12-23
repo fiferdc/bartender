@@ -212,7 +212,7 @@ const LIQUID_COLORS = {
   coffee_liqueur: [20, 40, 9], amaretto: [25, 75, 32], creme_de_cassis: [320, 55, 20], creme_de_cacao: [25, 45, 25],
   creme_de_menthe: [140, 60, 38], creme_de_violette: [270, 45, 45], falernum: [45, 40, 72], allspice_dram: [10, 70, 22],
   green_chartreuse: [85, 60, 42], yellow_chartreuse: [52, 85, 55], benedictine: [32, 80, 38], drambuie: [36, 85, 42],
-  sloe_gin: [345, 65, 26],
+  sloe_gin: [345, 65, 26], strega: [50, 90, 55], cherry_liqueur: [350, 70, 22], raspberry_liqueur: [335, 65, 22],
   // amari and aperitivi
   bitter_aperitivo: [355, 80, 40], light_aperitivo: [18, 95, 52], gentian_liqueur: [50, 70, 65],
   amaro: [20, 60, 18], amaro_nonino: [26, 75, 36], fernet: [30, 30, 11], amer_picon: [22, 70, 30],

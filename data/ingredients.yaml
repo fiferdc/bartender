@@ -29,6 +29,7 @@ items:
   whiskey:            { name: whiskey, kind: spirit }
   american_whiskey:   { name: American whiskey, kind: spirit, parent: whiskey }
   bourbon:            { name: bourbon, kind: spirit, parent: american_whiskey }
+  wheated_bourbon:    { name: wheated bourbon, kind: spirit, parent: bourbon, examples: [Maker's Mark, Weller, Old Fitzgerald, Larceny] }
   rye_whiskey:        { name: rye whiskey, kind: spirit, parent: american_whiskey }
   tennessee_whiskey:  { name: Tennessee whiskey, kind: spirit, parent: american_whiskey }
   american_single_malt: { name: American single malt, kind: spirit, parent: american_whiskey }
@@ -98,14 +99,17 @@ items:
   amaretto:            { name: amaretto, kind: liqueur }
   creme_de_cassis:     { name: crème de cassis, kind: liqueur }
   raspberry_liqueur:   { name: raspberry liqueur, kind: liqueur, examples: [Chambord] }
+  blackberry_liqueur:  { name: blackberry liqueur, kind: liqueur, examples: [crème de mûre] }
   creme_de_cacao:      { name: crème de cacao, kind: liqueur }
   creme_de_menthe:     { name: crème de menthe, kind: liqueur }
-  creme_de_violette:   { name: crème de violette, kind: liqueur }
+  creme_de_violette:   { name: crème de violette, kind: liqueur, examples: [Rothman & Winter] }
+  cherry_liqueur:      { name: cherry liqueur, kind: liqueur, examples: [Cherry Heering] }
   sloe_gin:            { name: sloe gin, kind: liqueur, examples: [Plymouth Sloe Gin] }
   falernum:            { name: falernum, kind: liqueur, role: sweet, examples: [John D. Taylor's Velvet Falernum] }
   allspice_dram:       { name: allspice dram, kind: liqueur, role: aromatic }
   green_chartreuse:    { name: green Chartreuse, kind: liqueur, proprietary: true }
   yellow_chartreuse:   { name: yellow Chartreuse, kind: liqueur, proprietary: true }
+  strega:              { name: Strega, kind: liqueur, proprietary: true }
   del_santo:           { name: Del Santo, kind: liqueur, proprietary: true }
   benedictine:         { name: Bénédictine, kind: liqueur, proprietary: true }
   drambuie:            { name: Drambuie, kind: liqueur, proprietary: true }
@@ -207,6 +211,7 @@ items:
   lime:            { name: lime, kind: produce }
   orange:          { name: orange, kind: produce }
   grapefruit:      { name: grapefruit, kind: produce }
+  pineapple:       { name: pineapple, kind: produce }
   lemon_peel:      { name: lemon peel, kind: produce }
   orange_peel:     { name: orange peel, kind: produce }
   grapefruit_peel: { name: grapefruit peel, kind: produce }

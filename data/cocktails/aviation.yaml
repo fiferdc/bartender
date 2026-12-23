@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../../schemas/cocktail.schema.json
+name: Aviation
+description: Gin, lemon and maraschino, tinted sky blue with crème de violette.
+family: sour
+method: shake
+glass: coupe
+tags: [classic]
+ingredients:
+  - item: london_dry_gin
+    amount: 2 oz
+  - item: maraschino_liqueur
+    amount: 1/2 oz
+  - item: creme_de_violette
+    amount: 1/4 oz
+  - item: lemon_juice
+    amount: 3/4 oz
+    prep: fresh
+  - item: cocktail_cherry
+    application: garnish
+technique: Go easy on the violette. Too much and the drink tastes of soap.
+notes: From Hugo Ensslin's Recipes for Mixed Drinks (1916). Later books dropped the violette, and the drink was made without it for decades until crème de violette came back to the US in 2007.

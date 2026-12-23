@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=../../schemas/cocktail.schema.json
+name: French Martini
+description: Vodka, pineapple and raspberry liqueur, shaken to a silky foam.
+family: martini_manhattan
+method: shake
+glass: coupe
+tags: [modern classic]
+ingredients:
+  - item: vodka
+    amount: 2 oz
+  - item: raspberry_liqueur
+    amount: 1/2 oz
+  - item: pineapple_juice
+    amount: 1 1/2 oz
+  - item: lemon_peel
+    application: garnish
+    prep: expressed over the drink and discarded
+technique: Shake hard. The pineapple juice gives it a foamy head.
+notes: Popularized in New York bars in the late 1980s, early in the wave of fruity "-tini" drinks.

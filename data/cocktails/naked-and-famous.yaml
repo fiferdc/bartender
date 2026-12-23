@@ -10,6 +10,7 @@ ingredients:
     amount: 3/4 oz
   - item: yellow_chartreuse
     amount: 3/4 oz
+    alternatives: [strega]
   - item: aperol
     amount: 3/4 oz
   - item: lime_juice

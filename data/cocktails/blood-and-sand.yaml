@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../../schemas/cocktail.schema.json
+name: Blood and Sand
+description: Equal parts Scotch, cherry liqueur, sweet vermouth and orange juice.
+family: sour
+method: shake
+glass: coupe
+tags: [classic]
+ingredients:
+  - item: blended_scotch
+    amount: 3/4 oz
+  - item: cherry_liqueur
+    amount: 3/4 oz
+  - item: sweet_vermouth
+    amount: 3/4 oz
+  - item: orange_juice
+    amount: 3/4 oz
+    prep: fresh
+  - item: orange_peel
+    application: garnish
+    prep: expressed over the drink
+technique: Fresh orange juice matters here; it's a quarter of the drink.
+notes: From Harry Craddock's Savoy Cocktail Book (1930), named after the 1922 Rudolph Valentino bullfighting film.

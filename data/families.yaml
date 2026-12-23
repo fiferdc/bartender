@@ -131,6 +131,11 @@ families:
         ingredients: [rye, Bénédictine, Angostura bitters, lemon peel]
         needs: [rye_whiskey, benedictine, angostura_bitters]
         swap: Bénédictine replaces the vermouth
+      - name: Remember the Maine
+        base: [rye]
+        ingredients: [rye, sweet vermouth, cherry liqueur, absinthe, lemon peel]
+        needs: [rye_whiskey, sweet_vermouth, cherry_liqueur, [absinthe, pastis]]
+        swap: cherry liqueur and a little absinthe replace the bitters
 
   - family: negroni
     name: Negroni
@@ -287,6 +292,21 @@ families:
         ingredients: [gin, lime juice, simple syrup or lime cordial]
         needs: [gin]
         swap: gin base; lime
+      - name: Aviation
+        base: [gin]
+        ingredients: [gin, maraschino liqueur, crème de violette, lemon juice]
+        needs: [gin, maraschino_liqueur, creme_de_violette]
+        swap: gin base; maraschino and crème de violette replace the syrup
+      - name: Bramble
+        base: [gin]
+        ingredients: [gin, lemon juice, simple syrup, raspberry or blackberry liqueur, crushed ice]
+        needs: [gin, [raspberry_liqueur, blackberry_liqueur]]
+        swap: gin base over crushed ice; berry liqueur drizzled on top
+      - name: Blood and Sand
+        base: [blended Scotch]
+        ingredients: [blended Scotch, cherry liqueur, sweet vermouth, orange juice]
+        needs: [blended_scotch, cherry_liqueur, sweet_vermouth]
+        swap: Scotch base; orange juice for the citrus; cherry liqueur and sweet vermouth for the sugar
 
   - family: honey_sour
     name: Honey Sour
@@ -410,6 +430,11 @@ families:
         ingredients: [gin, lemon juice, simple syrup, Champagne]
         needs: [gin]
         swap: Champagne instead of soda; served up in a flute
+      - name: Singapore Sling
+        base: [gin]
+        ingredients: [gin, cherry liqueur, Cointreau, Bénédictine, pineapple juice, lime juice, grenadine, Angostura bitters]
+        needs: [gin, cherry_liqueur, orange_liqueur, benedictine, angostura_bitters]
+        swap: pineapple juice instead of soda; cherry liqueur, Cointreau and Bénédictine join in
 
   - family: martini
     name: Martini
@@ -437,6 +462,11 @@ families:
         ingredients: [gin, sloe gin, sweet vermouth, dry vermouth, orange bitters, Angostura, orange peel, cherry]
         needs: [gin, sloe_gin, sweet_vermouth, dry_vermouth, orange_bitters, angostura_bitters]
         swap: half the gin becomes sloe gin, with both vermouths as in a Perfect Martini
+      - name: French Martini
+        base: [vodka]
+        ingredients: [vodka, raspberry liqueur, pineapple juice]
+        needs: [vodka, raspberry_liqueur]
+        swap: vodka base; raspberry liqueur and pineapple juice replace the vermouth; shaken
 
   - family: two_ingredient_digestif
     name: Duos
@@ -496,8 +526,8 @@ families:
         swap: bourbon base; Aperol and Amaro Nonino replace Chartreuse and maraschino
       - name: Naked and Famous
         base: [mezcal]
-        ingredients: [mezcal, yellow Chartreuse, Aperol, lime juice]
-        needs: [mezcal, yellow_chartreuse, aperol]
+        ingredients: [mezcal, yellow Chartreuse or Strega, Aperol, lime juice]
+        needs: [mezcal, [yellow_chartreuse, strega], aperol]
         swap: mezcal base; yellow Chartreuse and Aperol
 
   - family: highball

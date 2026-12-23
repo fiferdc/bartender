@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../../schemas/cocktail.schema.json
+name: Singapore Sling
+description: Gin, cherry liqueur, Bénédictine and pineapple, long over ice.
+family: fizz_collins
+method: shake
+glass: collins
+ice: cubes
+tags: [classic, refreshing]
+ingredients:
+  - item: london_dry_gin
+    amount: 1 1/2 oz
+  - item: cherry_liqueur
+    amount: 1/2 oz
+  - item: orange_liqueur
+    amount: 1/4 oz
+  - item: benedictine
+    amount: 1/4 oz
+  - item: pineapple_juice
+    amount: 2 oz
+  - item: lime_juice
+    amount: 1/2 oz
+    prep: fresh
+  - item: grenadine
+    amount: 1/4 oz
+  - item: angostura_bitters
+    amount: 1 dash
+  - item: pineapple
+    application: garnish
+    amount: 1 wedge
+  - item: cocktail_cherry
+    application: garnish
+technique: Shake hard so the pineapple juice foams.
+notes: Created by Ngiam Tong Boon at the Raffles Hotel in Singapore around 1915. No original recipe survives, so versions vary a lot. This is the common modern one.

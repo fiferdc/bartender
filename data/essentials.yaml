@@ -99,6 +99,7 @@ tiers:
   - name: Level up
     slots:
       - item: mezcal
+        pick: [sacrificio-reposado-mezcal]
         buy: [Del Maguey Vida, Banhez Ensamble, Montelobos Espadín]
         why: Smoky agave for mezcal Negronis and Margaritas.
       - item: islay_scotch
@@ -115,6 +116,10 @@ tiers:
         pick: [luxardo-del-santo]
         buy: [Green Chartreuse]
         why: Last Word, Bijou, Champs-Élysées. Pricey and often scarce. Luxardo Del Santo is a softer, sweeter stand-in.
+      - item: yellow_chartreuse
+        pick: [strega]
+        buy: [Yellow Chartreuse]
+        why: Naked and Famous and the Alaska. Gentler and sweeter than green. Strega, with its saffron and mint, is a common stand-in.
       - item: coffee_liqueur
         pick: [mr-black-cold-brew]
         buy: [Kahlúa, mr-black-cold-brew]

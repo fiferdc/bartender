@@ -49,7 +49,7 @@ bottles:
   - id: bardstown-wheated-bib
     name: Bardstown Bourbon Co. Wheated Bottled in Bond Bourbon
     distillery: Bardstown Bourbon Company
-    type: bourbon
+    type: wheated_bourbon
     origin: Kentucky, USA
     image: images/bottles/bardstown-wheated-bib.png
     links:
@@ -159,7 +159,7 @@ bottles:
   - id: makers-46
     name: Maker's Mark 46 French Oaked
     distillery: "Maker's Mark Distillery"
-    type: bourbon
+    type: wheated_bourbon
     origin: Kentucky, USA
     image: images/bottles/makers-46.png
     links:
@@ -168,7 +168,7 @@ bottles:
   - id: makers-lost-recipe-03
     name: Maker's Mark The Lost Recipe Series Edition 03 (2026)
     distillery: "Maker's Mark Distillery"
-    type: bourbon
+    type: wheated_bourbon
     origin: Kentucky, USA
     image: images/bottles/makers-lost-recipe-03.png
     links:
@@ -177,7 +177,7 @@ bottles:
   - id: old-fitzgerald-7-bib
     name: Old Fitzgerald 7 Year Bottled in Bond
     distillery: Heaven Hill Distillery
-    type: bourbon
+    type: wheated_bourbon
     origin: Kentucky, USA
     image: images/bottles/old-fitzgerald-7-bib.png
     notes: Wheated bourbon. Distiller lists it as wheat whiskey.
@@ -197,7 +197,7 @@ bottles:
   - id: weller-antique-107-barrel-select
     name: Weller Antique 107 (Sazerac Barrel Select)
     distillery: Buffalo Trace Distillery
-    type: bourbon
+    type: wheated_bourbon
     origin: Kentucky, USA
     image: images/bottles/weller-antique-107-barrel-select.png
     links:
@@ -436,6 +436,15 @@ bottles:
     image: images/bottles/jose-cuervo-especial-silver.png
     notes: A mixto, not 100% agave. Fine for Margaritas, but a 100% agave blanco tastes cleaner.
 
+  - id: sacrificio-reposado-mezcal
+    name: Mezcal Sacrificio Reposado
+    short: Sacrificio Reposado
+    type: mezcal
+    abv: 40
+    origin: Mexico
+    image: images/bottles/sacrificio-reposado-mezcal.png
+    notes: A 100% agave mezcal rested in oak, so it's rounder and less smoky than a young mezcal.
+
   - id: hennessy-vsop
     name: Hennessy VSOP Cognac
     short: Hennessy VSOP
@@ -585,6 +594,35 @@ bottles:
     origin: Loire Valley, France
     image: images/bottles/chambord.png
     notes: Black raspberry liqueur with vanilla and cognac.
+
+  - id: strega
+    name: Liquore Strega
+    short: Strega
+    distillery: Strega Alberti
+    type: strega
+    abv: 40
+    origin: Benevento, Italy
+    image: images/bottles/strega.png
+    notes: A golden herbal liqueur coloured with saffron, with mint, fennel and juniper. Sweet and floral, and a good stand-in for yellow Chartreuse.
+
+  - id: rothman-winter-creme-de-violette
+    name: Rothman & Winter Crème de Violette
+    short: Rothman & Winter Violette
+    type: creme_de_violette
+    abv: 20
+    origin: Austria
+    image: images/bottles/rothman-winter-creme-de-violette.png
+    notes: Violet-flower liqueur. A little goes a long way; it's what turns an Aviation sky blue.
+
+  - id: heering-cherry-liqueur
+    name: Heering Cherry Liqueur
+    short: Heering
+    distillery: Peter F. Heering
+    type: cherry_liqueur
+    abv: 24
+    origin: Denmark
+    image: images/bottles/heering-cherry-liqueur.png
+    notes: Dark, rich cherry liqueur with a hint of almond from the crushed stones. The Cherry Heering of the Singapore Sling and Blood and Sand.
 
   # ---- vermouth ----
   - id: gallo-dry-vermouth

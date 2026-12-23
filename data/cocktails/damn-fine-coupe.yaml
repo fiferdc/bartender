@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../../schemas/cocktail.schema.json
+name: Damn Fine Coupe
+description: Wheated bourbon and sweet vermouth, deepened with cherry and coffee liqueurs.
+custom: true
+family: martini_manhattan
+method: stir
+glass: coupe
+ice: none
+tags: [spirit-forward]
+ingredients:
+  - item: wheated_bourbon
+    amount: 2 oz
+    alternatives: [bourbon]
+  - item: sweet_vermouth
+    amount: 1/2 oz
+  - item: cherry_liqueur
+    amount: 1/4 oz
+  - item: coffee_liqueur
+    amount: 1/4 oz
+  - item: angostura_bitters
+    amount: 2 dashes
+  - item: black_walnut_bitters
+    amount: 1 dash
+  - item: cocktail_cherry
+    application: garnish
+    prep: dark
+notes: A wheated bourbon keeps it soft and round, but any bourbon works.
