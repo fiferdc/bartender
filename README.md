@@ -2,7 +2,7 @@
 
 A mobile-first static site for your home bar, hosted on GitHub Pages. It has four views:
 
-- **Cocktails** (the default): compact recipe cards with ingredients and instructions. Search by name, ingredient or brand. The filter button opens a sheet with a "Can make" switch and ingredient sections (spirits, liqueurs, …) where you can pick several ingredients; drinks using any of them are listed, most matches first. Tap a card for the full recipe sheet.
+- **Cocktails** (the default): compact recipe cards with ingredients and instructions. Search by name, ingredient or brand. The filter button opens a sheet with a "Can make" switch and ingredient sections (spirits, liqueurs, …) where you can pick several ingredients; drinks using any of them are listed, most matches first. Tap a card for the full recipe sheet. The link button in its top-right corner copies a link to that recipe (and the version on screen), for whichever site you're on: localhost or GitHub Pages.
 - **Families**: classic cocktails grouped by shared template (Old Fashioned, Negroni, Sidecar…). Each shows a glass icon (set by `glass:` and `garnish:` in the data file). Tap a family to see its variants and what each one swaps. Each variant's dot shows whether your bar can make it, worked out from its `needs:` (ingredient ids) against your bottles. Variants you have a recipe for link to it and use the recipe's ingredients instead.
 - **Bar**: your bottles, grouped by category, with photos, details, your notes, rating links, and suggested cocktails for each bottle.
 - **Essentials**: what a well-stocked bar needs, in tiers (must haves, nice to haves, level up). Each slot shows whether your bar covers it, your preferred bottle, other good buys, and how many cocktails use it.
@@ -70,9 +70,9 @@ Ingredient fields:
 | `prep` | `fresh`, `expressed and discarded`, `on half the rim`… |
 | `optional` | `true` to leave it out of "can I make it". |
 
-For your own drinks or your own versions of classics, add `custom: true` and optionally `based_on: Paper Plane`. They get a "Custom" stamp, and searching "custom" finds them.
+For your own drinks or your own versions of classics, add `custom: true` and optionally `based_on: Paper Plane` (shown as "a riff on Paper Plane") and `inspired_by: Twin Peaks` (shown as "inspired by Twin Peaks"). They get a "Custom" stamp, and searching "custom" finds them.
 
-For fun, `tint: red` (or blue, green, purple, amber) gives a drink's card and recipe a subtle colour wash, and `banner: us_flag` adds a faint, rippled U.S. flag along the bottom of its recipe.
+For fun, `tint: red` (or blue, green, purple, amber) gives a drink's card and recipe a subtle colour wash, and `banner: us_flag` adds a faint, rippled U.S. flag along the bottom of its recipe. `banner: zigzag_floor` adds a black-and-white chevron floor in perspective instead.
 
 **Variations.** Several versions of one drink (a classic and a modern spec, or a swapped spirit) live in the same file instead of as separate cards. The main recipe's `version:` names it on the switch (default "Original"), and each entry under `variations:` inherits every field except `source`, changing only what differs:
 

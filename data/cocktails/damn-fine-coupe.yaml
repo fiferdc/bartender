@@ -2,6 +2,8 @@
 name: Damn Fine Coupe
 description: Wheated bourbon and sweet vermouth, deepened with cherry and coffee liqueurs.
 custom: true
+inspired_by: “Twin Peaks”
+banner: zigzag_floor
 family: martini_manhattan
 method: stir
 glass: coupe

@@ -410,8 +410,9 @@ function parseVersion(file, slug, doc) {
     custom: doc.custom === true,
     favorite: doc.favorite === true,
     tint: TINTS.has(doc.tint) ? doc.tint : '',
-    banner: doc.banner === 'us_flag' ? 'us_flag' : '',
+    banner: BANNERS[doc.banner] ? doc.banner : '',
     basedOn: doc.based_on ? String(doc.based_on) : '',
+    inspiredBy: doc.inspired_by ? String(doc.inspired_by) : '',
     family: doc.family ? String(doc.family) : '',
     method,
     glass: String(doc.glass || 'other'),
@@ -732,6 +733,13 @@ const FLAG_STRIPS = 90;
 const flagBanner = () =>
   `<div class="sheet-banner flag-wave" style="--n:${FLAG_STRIPS}" aria-hidden="true">${Array.from({ length: FLAG_STRIPS }, (_, i) => `<span style="--i:${i}"></span>`).join('')}</div>`;
 
+/** Artwork along the bottom of a recipe card, by the recipe's `banner:` value.
+ *  zigzag_floor: a black-and-white chevron floor in perspective, as in a certain red room. */
+const BANNERS = {
+  us_flag: flagBanner,
+  zigzag_floor: () => '<div class="sheet-banner zigzag-floor" aria-hidden="true"><div></div></div>',
+};
+
 function cocktailCard(c, { featured = false } = {}) {
   const r = readiness(c);
   const unavailable = r.cls === 'need';
@@ -970,7 +978,7 @@ function cocktailHaystack(c) {
   if (c.versions.length > 1) parts.push('versions', 'variations');
   for (const v of c.versions) {
     parts.push(c.versions.length > 1 ? v.label : '', v.description, METHODS[v.method], GLASSES[v.glass]);
-    if (v.custom) parts.push('custom', v.basedOn);
+    if (v.custom) parts.push('custom', v.basedOn, v.inspiredBy);
     if (v.source) parts.push(v.source.name, v.source.by, v.source.brand, v.source.url && siteName(v.source.url));
   }
   for (const i of c.allIngs) {
@@ -1169,7 +1177,8 @@ function renderCocktail(slug, ver = '') {
   showModal(recipeInner(c, v), {
     closeHref: '#/cocktails', closeLabel: 'cocktails', listId: 'drink-list',
     cls: [c.favorite && 'favorite', c.tint && `tint-${c.tint}`].filter(Boolean).join(' '),
-    decor: c.banner === 'us_flag' ? flagBanner() : '',
+    decor: BANNERS[c.banner]?.() || '',
+    share: true,
   });
   bindVersionSwitch(c);
 }
@@ -1179,7 +1188,7 @@ function recipeInner(c, v) {
   return `
         <h1 class="drink-name" id="sheet-title">${esc(c.name)}</h1>
         ${versionSwitch(c, v)}
-        ${v.custom ? `<p class="sheet-custom">Custom${v.basedOn ? ` · a riff on ${esc(v.basedOn)}` : ''}</p>` : ''}
+        ${v.custom ? `<p class="sheet-custom">${['Custom', v.basedOn && `a riff on ${esc(v.basedOn)}`, v.inspiredBy && `inspired by ${esc(v.inspiredBy)}`].filter(Boolean).join(' · ')}</p>` : ''}
         <h2 class="rc-head">Ingredients</h2>
         <ul class="sheet-ings">${v.ingredients.filter((i) => i.application !== 'garnish').map(ingLine).join('')}</ul>
         <h2 class="rc-head">Instructions</h2>
@@ -1249,10 +1258,11 @@ function bindVersionSwitch(c) {
  * A card shown as a modal over a list view. Phones: full-screen. Wider screens: a card whose top
  * lines up with the top of the list (`listId`), over the dimmed list.
  */
-function showModal(inner, { closeHref, closeLabel, listId, cls = '', decor = '' }) {
+function showModal(inner, { closeHref, closeLabel, listId, cls = '', decor = '', share = false }) {
   modalRoot.innerHTML = `
     <div class="modal" id="modal">
     <article class="sheet vintage ${cls}" role="dialog" aria-modal="true" aria-labelledby="sheet-title" tabindex="-1">
+      ${share ? SHARE_BUTTON : ''}
       <a class="sheet-close" id="sheet-close" href="${closeHref}" aria-label="Close and go back to ${esc(closeLabel)}"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1l12 12M13 1L1 13" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/></svg></a>
       ${decor}
       <div class="sheet-inner">${inner}</div>
@@ -1285,6 +1295,46 @@ function showModal(inner, { closeHref, closeLabel, listId, cls = '', decor = '' 
     if (e.target === modal) closeBtn.click();
   });
   modal.querySelector('.sheet').focus({ preventScroll: true });
+  modal.querySelector('.sheet-share')?.addEventListener('click', (e) => copyShareLink(e.currentTarget));
+}
+
+const SHARE_BUTTON = `<button type="button" class="sheet-share" aria-label="Copy a link to this recipe" title="Copy link">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 9.5l3-3M7 4.5l1.2-1.2a2.6 2.6 0 0 1 3.7 3.7L10.7 8.2M9 11.5l-1.2 1.2a2.6 2.6 0 0 1-3.7-3.7L5.3 7.8" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/></svg>
+        <span class="share-msg" role="status"></span>
+      </button>`;
+
+/**
+ * The link to the open recipe, built from wherever the site is served (localhost or GitHub
+ * Pages), so it always points back at the same site. It names the version on screen.
+ */
+function shareUrl() {
+  const parts = location.hash.replace(/^#\/?/, '').split('/');
+  const ver = document.querySelector('#modal .ver-tab[aria-selected="true"]')?.dataset.ver;
+  if (ver && parts.length === 2) parts.push(encodeURIComponent(ver));
+  return `${location.origin}${location.pathname}#/${parts.join('/')}`;
+}
+
+async function copyShareLink(btn) {
+  const url = shareUrl();
+  let ok = false;
+  try {
+    await navigator.clipboard.writeText(url);
+    ok = true;
+  } catch {
+    // The Clipboard API needs a secure page (https or localhost). Elsewhere, fall back to a hidden field.
+    const field = Object.assign(document.createElement('textarea'), { value: url });
+    field.setAttribute('readonly', '');
+    field.style.cssText = 'position:fixed;opacity:0';
+    document.body.append(field);
+    field.select();
+    try { ok = document.execCommand('copy'); } catch { ok = false; }
+    field.remove();
+  }
+  const msg = btn.querySelector('.share-msg');
+  msg.textContent = ok ? 'Link copied' : 'Couldn’t copy';
+  btn.classList.add('shown');
+  clearTimeout(btn._t);
+  btn._t = setTimeout(() => btn.classList.remove('shown'), 1800);
 }
 
 /* ---------- Essentials view ---------- */

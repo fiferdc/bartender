@@ -18,9 +18,9 @@
       "type": "string"
     },
     "banner": {
-      "description": "Artwork along the bottom of the recipe view. us_flag: a faint, rippled U.S. flag.",
+      "description": "Artwork along the bottom of the recipe view. us_flag: a faint, rippled U.S. flag. zigzag_floor: a black-and-white chevron floor in perspective.",
       "type": "string",
-      "enum": ["us_flag"]
+      "enum": ["us_flag", "zigzag_floor"]
     },
     "tint": {
       "description": "A subtle colour wash on the drink's card and recipe view, for fun.",
@@ -39,6 +39,11 @@
     },
     "based_on": {
       "description": "For a custom drink: the cocktail it's a riff on, e.g. \"Paper Plane\".",
+      "type": "string",
+      "minLength": 1
+    },
+    "inspired_by": {
+      "description": "For a custom drink: what inspired it, e.g. \"Twin Peaks\". Shown as \"Custom · inspired by Twin Peaks\".",
       "type": "string",
       "minLength": 1
     },

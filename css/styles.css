@@ -317,6 +317,15 @@ body:has(.filter-sheet[open]) { overflow: hidden; }
   0%, 100% { transform: translateY(0); filter: brightness(.82); }
   50% { transform: translateY(7%); filter: brightness(1.1); }
 }
+/* banner: zigzag_floor. A black-and-white chevron floor (one SVG, rotated 45 degrees, so it has
+   no tile seams), tilted back in perspective so it recedes toward the top of the card. The
+   plane is oversized so its edges stay hidden. */
+.zigzag-floor { perspective: var(--zz-persp, 520px); perspective-origin: 50% 0; }
+.zigzag-floor > div {
+  position: absolute; left: 50%; bottom: 0; width: var(--zz-size, 200%); aspect-ratio: 1;
+  transform: translateX(-50%) rotateX(var(--zz-tilt, 58deg)); transform-origin: 50% 100%;
+  background: url('../images/zigzag-floor.svg') 0 0 / 100% 100% no-repeat;
+}
 /* Favorites: a filled, muted gold frame (quieter than the --accent gold). The inset shadow
    fills the 5px band between the card border and the .vintage inner rule. */
 .drink-card.favorite { border-color: var(--fav); box-shadow: inset 0 0 0 5px #9c835080; }
@@ -357,7 +366,7 @@ body.detail-open { overflow: hidden; } /* the list underneath doesn't scroll */
 /* Dismiss button: a fine-line ×, pinned to the corner while a long recipe scrolls. */
 .sheet-close {
   position: fixed; z-index: 5;
-  top: calc(20px + env(safe-area-inset-top)); right: 20px;
+  top: calc(20px + env(safe-area-inset-top)); left: 20px;
   width: 44px; height: 44px; display: grid; place-items: center;
   color: var(--muted); background: none; border: 0;
   transition: color .15s ease;
@@ -366,6 +375,23 @@ body.detail-open { overflow: hidden; } /* the list underneath doesn't scroll */
 .sheet-close:hover, .sheet-close:focus-visible { color: var(--accent); }
 /* Keyboard users still get a focus ring; taps and clicks don't show it. */
 .sheet-close:focus-visible { outline: 1px solid var(--accent); outline-offset: -6px; border-radius: 4px; }
+/* Share: copies a link to the recipe. Mirrors the close button, in the top-right corner. */
+.sheet-share {
+  position: fixed; z-index: 5;
+  top: calc(20px + env(safe-area-inset-top)); right: 20px;
+  width: 44px; height: 44px; display: grid; place-items: center; padding: 0;
+  color: var(--muted); background: none; border: 0; cursor: pointer;
+  transition: color .15s ease;
+}
+.sheet-share svg { width: 20px; height: 20px; }
+.sheet-share:hover, .sheet-share:focus-visible, .sheet-share.shown { color: var(--accent); }
+.sheet-share:focus-visible { outline: 1px solid var(--accent); outline-offset: -6px; border-radius: 4px; }
+.share-msg {
+  position: absolute; right: 100%; top: 50%; transform: translateY(-50%);
+  white-space: nowrap; font-size: .8rem; letter-spacing: .04em; color: var(--accent);
+  opacity: 0; transition: opacity .2s ease; pointer-events: none;
+}
+.sheet-share.shown .share-msg { opacity: 1; }
 .sheet-inner { max-width: 32rem; margin: 0 auto; }
 /* The source sits at the card's real bottom: on phones the card fills the screen, so the inner
    column stretches and the footer is pushed down past any empty space under the steps. */
@@ -590,7 +616,8 @@ body.detail-open { overflow: hidden; } /* the list underneath doesn't scroll */
   .sheet::after { inset: 10px; }
   .sheet.favorite { border-color: var(--fav); }
   .sheet.favorite::before { border-width: 10px; }
-  .sheet-close { position: absolute; top: 12px; right: 12px; }
+  .sheet-close { position: absolute; top: 12px; left: 12px; }
+  .sheet-share { position: absolute; top: 12px; right: 12px; }
 }
 
 @media (min-width: 820px) {
