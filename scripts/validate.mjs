@@ -85,6 +85,9 @@ for (const f of files) {
   const rel = `${dir}/${f}`;
   const doc = readYaml(rel);
   check(schemas.cocktail, doc, rel);
+  for (const [where, p] of [[rel, doc?.photo], ...(doc?.variations ?? []).map((v) => [`${rel}: variation "${v?.name}"`, v?.photo])]) {
+    if (p && !fs.existsSync(path.join(root, p))) errors.push(`${where}: photo not found: ${p}`);
+  }
   // The main recipe's ingredients, then each variation's own list.
   const lists = [[rel, doc?.ingredients], ...(doc?.variations ?? []).map((v) => [`${rel}: variation "${v?.name}"`, v?.ingredients])];
   for (const [where, list] of lists) (list ?? []).forEach((ing, n) => {

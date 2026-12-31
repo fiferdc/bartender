@@ -105,6 +105,8 @@ source:                                                 # Difford's Guide ↗
 
 Mark a drink you love with `favorite: true`. Its card gets a muted gold border, searching "favorite" finds it, and the **Favorites** switch in Filters shows only favorites.
 
+Add your own photo of a drink as `images/cocktails/<slug>.jpg` and point to it with `photo: images/cocktails/<slug>.jpg`. It shows on the recipe. The **Photos** switch in Filters shows only drinks with photos, as a gallery. Add `?photos` to the address (`https://<user>.github.io/<repo>/?photos`) to open that gallery directly, for sharing.
+
 `strain` and `chilled_glass` have sensible defaults (for example, shaken and served up means double strain and a chilled glass). Set them only to override.
 
 ## Ingredients

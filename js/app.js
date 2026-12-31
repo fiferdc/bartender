@@ -18,7 +18,19 @@ const state = {
 };
 
 // UI state survives navigating into a detail page and back.
-const ui = { barQuery: '', drinkQuery: '', picks: new Set(), canMakeOnly: false, favoriteOnly: false, customOnly: false, barCollapsed: loadCollapsed() };
+const ui = { barQuery: '', drinkQuery: '', picks: new Set(), canMakeOnly: false, favoriteOnly: false, customOnly: false, photosOnly: new URLSearchParams(location.search).has('photos'), barCollapsed: loadCollapsed() };
+
+/**
+ * Only drinks with your own photo, shown as a gallery. It lives in the address (?photos) so a
+ * link to the list of your photos can be shared; turning the filter on or off rewrites it.
+ */
+function setPhotosOnly(on) {
+  ui.photosOnly = on;
+  const url = new URL(location.href);
+  if (on) url.searchParams.set('photos', '');
+  else url.searchParams.delete('photos');
+  history.replaceState(history.state, '', url.toString().replace('?photos=', '?photos').replace('&photos=', '&photos'));
+}
 
 // Which bar sections are collapsed is remembered on this device. Storage can be unavailable
 // (private browsing), so every access is guarded and the page works without it.
@@ -347,15 +359,20 @@ function parseCocktail(file, text) {
   base.label = doc.version ? String(doc.version) : 'Original';
   base.versionId = versionId(base.label);
   base.versions = [base];
-  const { variations, version, source, ...inherited } = doc;
+  // Your own photo (images/cocktails/...) belongs to the version you made, so variations don't inherit it.
+  base.photo = doc.photo ? String(doc.photo) : '';
+  const { variations, version, source, photo, ...inherited } = doc;
   (Array.isArray(variations) ? variations : []).forEach((v, n) => {
     if (!v || typeof v !== 'object' || !v.name) return problem(`${file}: variation ${n + 1} needs a name.`);
     const c = parseVersion(`${file} (${v.name})`, slug, { ...inherited, ...v, name: doc.name });
     c.label = String(v.name);
     c.versionId = versionId(c.label);
+    c.photo = v.photo ? String(v.photo) : '';
     if (base.versions.some((x) => x.versionId === c.versionId)) return problem(`${file}: two versions are called "${c.label}".`);
     base.versions.push(c);
   });
+  // The first version with a photo: the gallery card shows it and opens that version.
+  base.photoVersion = base.versions.find((v) => v.photo) || null;
   return base;
 }
 
@@ -750,15 +767,19 @@ const BANNERS = {
   zigzag_floor: () => '<div class="sheet-banner zigzag-floor" aria-hidden="true"><div></div></div>',
 };
 
-function cocktailCard(c, { featured = false } = {}) {
+function cocktailCard(c, { featured = false, photo = false } = {}) {
   const r = readiness(c);
   const unavailable = r.cls === 'need';
   const spirits = c.shelfIngs
     .filter((i) => !i.optional)
     .map((i) => `<span class="${i.status}">${esc(cap(i.name))}</span>`)
     .join(' · ');
+  const pv = photo ? c.photoVersion : null;
+  const pic = pv ? `<img class="dc-photo" src="${esc(pv.photo)}" alt="" loading="lazy">` : '';
+  const ver = pv && c.versions.length > 1 ? `/${encodeURIComponent(pv.versionId)}` : '';
   return `
-    <a class="drink-card vintage${c.tint ? ` tint-${c.tint}` : ''}${c.favorite ? ' favorite' : ''}${unavailable ? ' unavailable' : ''}" href="#/cocktails/${encodeURIComponent(c.slug)}" title="${esc(r.text)}">
+    <a class="drink-card vintage${pic ? ' with-photo' : ''}${c.tint ? ` tint-${c.tint}` : ''}${c.favorite ? ' favorite' : ''}${unavailable && !pic ? ' unavailable' : ''}" href="#/cocktails/${encodeURIComponent(c.slug)}${ver}" title="${esc(r.text)}">
+      ${pic}
       <h3 class="drink-name">${esc(c.name)}${featured ? ' <span class="star" title="Your pick">★</span>' : ''}${c.custom ? ' <span class="custom-tag">Custom</span>' : ''}${c.versions.length > 1 ? ` <span class="ver-count">${c.versions.length} versions</span>` : ''}</h3>
       <p class="dc-line">
         <span class="sr-only">${esc(r.text)}.</span>
@@ -1042,6 +1063,10 @@ function renderCocktailList() {
             <span><span class="switch-label">My creations</span><span class="switch-hint">Only your custom drinks and riffs</span></span>
             <input type="checkbox" role="switch" id="custom-only"${ui.customOnly ? ' checked' : ''}>
           </label>
+          <label class="switch-row">
+            <span><span class="switch-label">Photos</span><span class="switch-hint">Only drinks you’ve photographed. Add ?photos to the address to share this list</span></span>
+            <input type="checkbox" role="switch" id="photos-only"${ui.photosOnly ? ' checked' : ''}>
+          </label>
           <p class="fs-hint">Pick ingredients to see drinks that use any of them, most matches first.</p>
           ${groups
             .map(
@@ -1074,6 +1099,7 @@ function renderCocktailList() {
   const canMake = document.getElementById('can-make');
   const favoriteOnly = document.getElementById('favorite-only');
   const customOnly = document.getElementById('custom-only');
+  const photosOnly = document.getElementById('photos-only');
 
   const results = () => {
     const tokens = norm(ui.drinkQuery).split(/\s+/).filter(Boolean);
@@ -1081,6 +1107,7 @@ function renderCocktailList() {
       .filter((c) => !ui.canMakeOnly || c.readyWithSwaps)
       .filter((c) => !ui.favoriteOnly || c.favorite)
       .filter((c) => !ui.customOnly || c.versions.some((v) => v.custom))
+      .filter((c) => !ui.photosOnly || c.photoVersion)
       .filter((c) => tokens.every((t) => cocktailHaystack(c).includes(t)))
       .map((c) => ({ c, n: ui.picks.size ? pickMatches(c) : 0 }))
       .filter((r) => !ui.picks.size || r.n > 0)
@@ -1091,10 +1118,11 @@ function renderCocktailList() {
   const draw = () => {
     const shown = results();
     list.innerHTML = shown.length
-      ? shown.map((c) => cocktailCard(c)).join('')
+      ? shown.map((c) => cocktailCard(c, { photo: ui.photosOnly })).join('')
       : emptyState(state.cocktails.length ? 'Nothing matches. Try removing a filter.' : 'No cocktails yet. Add files to <code>data/cocktails/</code>.');
+    list.classList.toggle('gallery', ui.photosOnly);
 
-    const active = ui.picks.size + (ui.canMakeOnly ? 1 : 0) + (ui.favoriteOnly ? 1 : 0) + (ui.customOnly ? 1 : 0);
+    const active = ui.picks.size + (ui.canMakeOnly ? 1 : 0) + (ui.favoriteOnly ? 1 : 0) + (ui.customOnly ? 1 : 0) + (ui.photosOnly ? 1 : 0);
     badge.hidden = !active;
     badge.textContent = active;
     document.getElementById('filter-btn').classList.toggle('on', !!active);
@@ -1102,6 +1130,7 @@ function renderCocktailList() {
     canMake.checked = ui.canMakeOnly;
     favoriteOnly.checked = ui.favoriteOnly;
     customOnly.checked = ui.customOnly;
+    photosOnly.checked = ui.photosOnly;
     for (const b of sheet.querySelectorAll('[data-pick]')) {
       const on = ui.picks.has(b.dataset.pick);
       b.classList.toggle('on', on);
@@ -1131,6 +1160,10 @@ function renderCocktailList() {
     ui.customOnly = customOnly.checked;
     draw();
   });
+  photosOnly.addEventListener('change', () => {
+    setPhotosOnly(photosOnly.checked);
+    draw();
+  });
   sheet.addEventListener('click', (e) => {
     if (e.target === sheet) return sheet.close(); // tap on the dimmed backdrop
     const id = e.target.closest('[data-pick]')?.dataset.pick;
@@ -1143,6 +1176,7 @@ function renderCocktailList() {
     ui.canMakeOnly = false;
     ui.favoriteOnly = false;
     ui.customOnly = false;
+    setPhotosOnly(false);
     draw();
   });
   done.addEventListener('click', () => sheet.close());
@@ -1202,6 +1236,7 @@ function recipeInner(c, v) {
   return `
         <h1 class="drink-name" id="sheet-title">${esc(c.name)}</h1>
         ${versionSwitch(c, v)}
+        ${v.photo ? `<figure class="sheet-photo"><img src="${esc(v.photo)}" alt="${esc(`${c.name}${c.versions.length > 1 ? ` (${v.label})` : ''}, as made at home`)}"></figure>` : ''}
         ${v.custom ? `<p class="sheet-custom">${['Custom', v.basedOn && `a riff on ${esc(v.basedOn)}`, v.inspiredBy && `inspired by ${esc(v.inspiredBy)}`].filter(Boolean).join(' · ')}</p>` : ''}
         <h2 class="rc-head">Ingredients</h2>
         <ul class="sheet-ings">${v.ingredients.filter((i) => i.application !== 'garnish').map(ingLine).join('')}</ul>
@@ -1494,6 +1529,7 @@ document.addEventListener('click', (e) => {
   ui.canMakeOnly = false;
   ui.favoriteOnly = false;
   ui.customOnly = false;
+  if (ui.photosOnly) setPhotosOnly(false);
 });
 
 /* ---------- Families view ---------- */

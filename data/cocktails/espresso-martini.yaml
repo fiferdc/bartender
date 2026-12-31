@@ -26,6 +26,7 @@ source: { brand: Mr Black }
 variations:
   - name: Cognac
     description: Cognac in place of vodka, with rich demerara syrup and a little lemon oil.
+    photo: images/cocktails/espresso-martini-cognac.jpg
     glass: coupe
     ingredients:
       - item: coffee_liqueur

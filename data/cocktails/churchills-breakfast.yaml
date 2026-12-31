@@ -5,6 +5,7 @@ family: old_fashioned
 method: shake
 glass: coupe
 favorite: true
+photo: images/cocktails/churchills-breakfast.jpg
 tags: [modern, coffee, smoky]
 ingredients:
   - item: cinnamon_stick

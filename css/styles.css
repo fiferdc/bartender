@@ -279,6 +279,18 @@ body:has(.filter-sheet[open]) { overflow: hidden; }
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 .dc-spirits { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+/* Your own photos (photo: in the recipe). The Photos filter (?photos) turns the list into a
+   gallery: each card leads with its whole photo, portrait or landscape, uncropped. */
+.cards.gallery { align-items: start; }
+.dc-photo {
+  display: block; width: 100%; height: auto;
+  margin: .25rem 0 .7rem; border-radius: 3px; background: #0006;
+}
+.sheet-photo { margin: 1rem 0 .25rem; }
+.sheet-photo img {
+  display: block; margin: 0 auto; max-width: 100%; max-height: 60vh; object-fit: contain;
+  border-radius: 3px; box-shadow: 0 6px 24px #0008;
+}
 .dc-spirits .need { color: var(--subtle); font-style: italic; }
 /* Can't make it: faded like a disabled control, but still tappable for the recipe. */
 /* Tints: an optional, subtle colour wash on a drink's card and recipe view (tint: in the recipe). */

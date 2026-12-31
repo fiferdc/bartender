@@ -32,6 +32,11 @@
       "type": "boolean",
       "default": false
     },
+    "photo": {
+      "description": "Your own photo of the drink, e.g. images/cocktails/churchills-breakfast.jpg. Shown on its recipe; the Photos filter (?photos in the address) lists only drinks with one.",
+      "type": "string",
+      "pattern": "^images/cocktails/[^/]+\\.(jpe?g|png|webp)$"
+    },
     "custom": {
       "description": "true for your own creation or your own version of a drink, rather than a published recipe.",
       "type": "boolean",
@@ -147,6 +152,7 @@
           "name": { "description": "Its label on the version switch, e.g. Modern or Cognac.", "type": "string", "minLength": 1 },
           "description": { "$ref": "#/properties/description" },
           "custom": { "$ref": "#/properties/custom" },
+          "photo": { "$ref": "#/properties/photo" },
           "method": { "$ref": "#/properties/method" },
           "glass": { "$ref": "#/properties/glass" },
           "ice": { "$ref": "#/properties/ice" },
