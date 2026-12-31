@@ -17,7 +17,6 @@
   --swap: #d8c56a;
   --swap-bg: #d8c56a1f;
   --vintage-rule: #e0a94a3d;
-  --fav: #9c8350;
 
   --radius: 12px;
   --tabbar-h: 60px;
@@ -296,11 +295,6 @@ body:has(.filter-sheet[open]) { overflow: hidden; }
   display: block; width: 100%; height: auto;
   margin: .25rem 0 .7rem; border-radius: 3px; background: #0006;
 }
-.sheet-photo { margin: 1rem 0 .25rem; }
-.sheet-photo img {
-  display: block; margin: 0 auto; max-width: 100%; max-height: 60vh; object-fit: contain;
-  border-radius: 3px; box-shadow: 0 6px 24px #0008;
-}
 .dc-spirits .need { color: var(--subtle); font-style: italic; }
 /* Can't make it: faded like a disabled control, but still tappable for the recipe. */
 /* Tints: an optional, subtle colour wash on a drink's card and recipe view (tint: in the recipe). */
@@ -348,11 +342,6 @@ body:has(.filter-sheet[open]) { overflow: hidden; }
   transform: translateX(-50%) rotateX(var(--zz-tilt, 58deg)); transform-origin: 50% 100%;
   background: url('../images/zigzag-floor.svg') 0 0 / 100% 100% no-repeat;
 }
-/* Favorites: a filled, muted gold frame (quieter than the --accent gold). The inset shadow
-   fills the 5px band between the card border and the .vintage inner rule. */
-.drink-card.favorite { border-color: var(--fav); box-shadow: inset 0 0 0 5px #9c835080; }
-.drink-card.favorite::after { border-color: var(--fav); }
-.drink-card.favorite:hover { border-color: var(--accent); }
 .drink-card.unavailable { opacity: .45; filter: grayscale(.6); }
 .drink-card.unavailable:hover,
 .drink-card.unavailable:focus-visible { opacity: .75; }
@@ -376,14 +365,6 @@ body.detail-open { overflow: hidden; } /* the list underneath doesn't scroll */
   font-family: var(--serif);
 }
 .sheet:focus { outline: none; }
-/* Favorite recipe: the same filled gold band as its card, between the edge and the inner rule. */
-.sheet.favorite::before {
-  content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
-  border: 10px solid #9c835080;
-  border-top-width: max(10px, env(safe-area-inset-top));
-  border-bottom-width: max(10px, env(safe-area-inset-bottom));
-}
-.sheet.favorite::after { border-color: var(--fav); }
 .sheet::after { inset: max(10px, env(safe-area-inset-top)) 10px max(10px, env(safe-area-inset-bottom)); }
 /* Dismiss button: a fine-line ×, pinned to the corner while a long recipe scrolls. */
 .sheet-close {
@@ -638,8 +619,6 @@ body.detail-open { overflow: hidden; } /* the list underneath doesn't scroll */
     padding: 3.5rem 2.25rem 2.5rem;
   }
   .sheet::after { inset: 10px; }
-  .sheet.favorite { border-color: var(--fav); }
-  .sheet.favorite::before { border-width: 10px; }
   .sheet-close { position: absolute; top: 12px; left: 12px; }
   .sheet-share { position: absolute; top: 12px; right: 12px; }
 }

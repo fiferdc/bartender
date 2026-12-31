@@ -28,12 +28,12 @@
       "enum": ["red", "blue", "green", "purple", "amber"]
     },
     "favorite": {
-      "description": "true for one of your favorites. Its card gets a muted gold border.",
+      "description": "true for one of your favorites. Searching \"favorite\" finds it, and the Favorites filter shows only favorites.",
       "type": "boolean",
       "default": false
     },
     "photo": {
-      "description": "Your own photo of the drink, e.g. images/cocktails/churchills-breakfast.jpg. Shown on its recipe; the Photos filter (?photos in the address) lists only drinks with one.",
+      "description": "Your own photo of the drink, e.g. images/cocktails/churchills-breakfast.jpg. Shown only in the photo gallery: the Photos filter (?photos in the address) lists the drinks with one, each card leading with its photo.",
       "type": "string",
       "pattern": "^images/cocktails/[^/]+\\.(jpe?g|png|webp)$"
     },

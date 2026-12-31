@@ -791,7 +791,7 @@ function cocktailCard(c, { featured = false, photo = false } = {}) {
   const pic = pv ? `<img class="dc-photo" src="${esc(pv.photo)}" alt="" loading="lazy">` : '';
   const ver = pv && c.versions.length > 1 ? `/${encodeURIComponent(pv.versionId)}` : '';
   return `
-    <a class="drink-card vintage${pic ? ' with-photo' : ''}${c.tint ? ` tint-${c.tint}` : ''}${c.favorite ? ' favorite' : ''}${unavailable && !pic ? ' unavailable' : ''}" href="#/cocktails/${encodeURIComponent(c.slug)}${ver}" title="${esc(r.text)}">
+    <a class="drink-card vintage${pic ? ' with-photo' : ''}${c.tint ? ` tint-${c.tint}` : ''}${unavailable && !pic ? ' unavailable' : ''}" href="#/cocktails/${encodeURIComponent(c.slug)}${ver}" title="${esc(r.text)}">
       ${pic}
       <h3 class="drink-name">${esc(c.name)}${featured ? ' <span class="star" title="Your pick">★</span>' : ''}${c.custom ? ' <span class="custom-tag">Custom</span>' : ''}${c.versions.length > 1 ? ` <span class="ver-count">${c.versions.length} versions</span>` : ''}</h3>
       <p class="dc-line">
@@ -1244,7 +1244,7 @@ function renderCocktail(slug, ver = '') {
   const v = c.versions.find((x) => x.versionId === ver) || c.best;
   showModal(recipeInner(c, v), {
     closeHref: '#/cocktails', closeLabel: 'cocktails', listId: 'drink-list',
-    cls: [c.favorite && 'favorite', c.tint && `tint-${c.tint}`].filter(Boolean).join(' '),
+    cls: c.tint ? `tint-${c.tint}` : '',
     decor: BANNERS[c.banner]?.() || '',
     share: true,
   });
@@ -1256,7 +1256,6 @@ function recipeInner(c, v) {
   return `
         <h1 class="drink-name" id="sheet-title">${esc(c.name)}</h1>
         ${versionSwitch(c, v)}
-        ${v.photo ? `<figure class="sheet-photo"><img src="${esc(v.photo)}" alt="${esc(`${c.name}${c.versions.length > 1 ? ` (${v.label})` : ''}, as made at home`)}"></figure>` : ''}
         ${v.custom ? `<p class="sheet-custom">${['Custom', v.basedOn && `a riff on ${esc(v.basedOn)}`, v.inspiredBy && `inspired by ${esc(v.inspiredBy)}`].filter(Boolean).join(' · ')}</p>` : ''}
         <h2 class="rc-head">Ingredients</h2>
         <ul class="sheet-ings">${v.ingredients.filter((i) => i.application !== 'garnish').map(ingLine).join('')}</ul>
