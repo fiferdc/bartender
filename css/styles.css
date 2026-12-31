@@ -289,10 +289,10 @@ body:has(.filter-sheet[open]) { overflow: hidden; }
 }
 .dc-spirits { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 /* Your own photos (photo: in the recipe). The Photos filter (?photos) turns the list into a
-   gallery: each card leads with its whole photo, portrait or landscape, uncropped. */
-.cards.gallery { align-items: start; }
+   gallery: each card leads with its photo in the same 2:3 portrait frame (photos are cropped to
+   that shape; anything else is trimmed to fit), and cards in a row stretch to the same height. */
 .dc-photo {
-  display: block; width: 100%; height: auto;
+  display: block; width: 100%; aspect-ratio: 2 / 3; object-fit: cover;
   margin: .25rem 0 .7rem; border-radius: 3px; background: #0006;
 }
 .dc-spirits .need { color: var(--subtle); font-style: italic; }
