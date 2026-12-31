@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../../schemas/cocktail.schema.json
+name: Fallen Star Old Fashioned
+description: Rye and green Chartreuse, with a few dashes of Laphroaig for smoke, topped with a smoldering star anise pod.
+based_on: Old Fashioned
+family: old_fashioned
+method: stir
+glass: rocks
+ice: large_cube
+tags: [spirit-forward, smoky]
+photo: images/cocktails/fallen-star-old-fashioned.jpg
+ingredients:
+  - item: rye_whiskey
+    amount: 1 1/2 oz
+  - item: green_chartreuse
+    amount: 1/2 oz
+    alternatives: [del_santo]
+    bottle: luxardo-del-santo
+  - item: rich_simple_syrup
+    amount: 1 barspoon
+    prep: scant
+  - item: islay_scotch
+    amount: 8 dashes
+    prep: from a dasher bottle
+    bottle: laphroaig-10
+  - item: angostura_bitters
+    amount: 2 dashes
+  - item: star_anise
+    application: garnish
+    prep: flamed until it smolders
+technique: |
+  Flame the star anise pod briefly, just until it smokes, then set it on the ice while it smolders.
+notes: Made here with Luxardo Del Santo in place of the green Chartreuse. It is a touch sweeter, so keep the syrup scant.
