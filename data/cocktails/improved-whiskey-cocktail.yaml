@@ -11,9 +11,9 @@ ingredients:
     amount: 2 oz
     alternatives: [bourbon]
   - item: simple_syrup
-    amount: 1 tsp
+    amount: 1 barspoon
   - item: maraschino_liqueur
-    amount: 1 tsp
+    amount: 1 barspoon
   - item: absinthe
     amount: 1 dash
   - item: angostura_bitters

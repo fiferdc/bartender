@@ -183,7 +183,7 @@
       "default": "mix"
     },
     "amount": {
-      "description": "A number followed by its unit, as written in the recipe: '2 oz', '0.75 oz', '3/4 oz', '1 1/2 oz', '30 ml', '3 dashes', '1 wheel'. A bare number is a count (e.g. 1 egg white).",
+      "description": "A number followed by its unit, as written in the recipe: '2 oz', '3/4 oz', '1 1/2 oz', '1 barspoon', '3 dashes', '1 wheel'. Write oz in quarters or thirds (an oz jigger), or use barspoons. A bare number is a count (e.g. 1 egg white).",
       "anyOf": [
         { "type": "number", "exclusiveMinimum": 0 },
         {

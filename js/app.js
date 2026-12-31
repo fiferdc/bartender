@@ -374,7 +374,7 @@ function parseVersion(file, slug, doc) {
     const application = ing.application || 'mix';
     if (!APPLICATIONS.has(application)) problem(`${label}: unknown application "${application}".`);
     const amount = parseAmount(ing.amount);
-    if (amount?.invalid) problem(`${label}: can't read amount "${amount.text}" (try "0.75 oz", "30 ml", "2 dashes").`);
+    if (amount?.invalid) problem(`${label}: can't read amount "${amount.text}" (try "3/4 oz", "1 barspoon", "2 dashes").`);
     if (!amount && NEEDS_AMOUNT.has(application)) problem(`${label}: "${application}" needs an amount.`);
 
     const bottleRef = ing.bottle != null ? String(ing.bottle) : null;

@@ -7,11 +7,11 @@ ice: large_cube
 tags: [classic, bitter]
 ingredients:
   - item: london_dry_gin
-    amount: 30 ml
+    amount: 1 oz
   - item: sweet_vermouth
-    amount: 30 ml
+    amount: 1 oz
   - item: campari
-    amount: 30 ml
+    amount: 1 oz
   - item: orange_peel
     application: garnish
     prep: expressed over the drink

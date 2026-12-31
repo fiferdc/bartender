@@ -92,6 +92,18 @@ for (const f of files) {
     for (const id of [ing?.item, ...(ing?.alternatives ?? [])]) {
       if (id && !items[id]) errors.push(`${label}: unknown item "${id}"`);
     }
+    // Specs are for an oz jigger: oz in 1/4s or 1/3s, or barspoons. No ml, cl or tsp, except
+    // for butter, which is spooned in pats.
+    const amt = String(ing?.amount ?? '').trim().match(/^(\d+\s+\d+\/\d+|\d+\/\d+|\d+(?:\.\d+)?)\s*([a-z]+)?$/i);
+    const unit = (amt?.[2] ?? '').toLowerCase();
+    if (amt && (unit === 'ml' || unit === 'cl' || (unit === 'tsp' && ing?.item !== 'butter'))) {
+      warnings.push(`${label}: "${ing.amount}" isn't jigger-friendly; use oz (in 1/4s or 1/3s) or barspoons`);
+    } else if (amt && /^oz$/i.test(amt[2] ?? '')) {
+      const oz = amt[1].split(/\s+/).reduce((s, p) => { const [a, b] = p.split('/').map(Number); return s + (b ? a / b : a); }, 0);
+      const fits = (step) => Math.abs(oz / step - Math.round(oz / step)) < 1e-6;
+      if (!fits(1 / 4) && !fits(1 / 3)) warnings.push(`${label}: "${ing.amount}" isn't a multiple of 1/4 or 1/3 oz`);
+      if (/\./.test(amt[1])) warnings.push(`${label}: write "${ing.amount}" as a fraction (e.g. 3/4 oz)`);
+    }
     const ref = ing?.bottle;
     if (typeof ref === 'string' && /^[a-z0-9]+(-[a-z0-9]+)+$/.test(ref) && !bottleIds.has(ref) && !bottleNames.has(ref.toLowerCase())) {
       warnings.push(`${label}: bottle "${ref}" looks like a bar id but isn't in ${barFile}`);

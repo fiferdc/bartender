@@ -62,7 +62,7 @@ Ingredient fields:
 | field | |
 |---|---|
 | `item` | **required.** A generic ingredient id from `data/ingredients.yaml`. |
-| `amount` | Number plus unit, as written: `2 oz`, `3/4 oz`, `1 1/2 oz`, `30 ml`, `3 dashes`, `1 wheel`. A bare number is a count. Required for `mix`, `muddle` and `float`. |
+| `amount` | Number plus unit, as written: `2 oz`, `3/4 oz`, `1 1/2 oz`, `1 barspoon`, `3 dashes`, `1 wheel`. Use oz in quarters or thirds, or barspoons, so it measures with an oz jigger; the validator flags ml, cl, tsp (except butter, in pats) and odd fractions. A bare number is a count. Required for `mix`, `muddle` and `float`. |
 | `application` | `mix` (default), `muddle`, `smoke`, `rim`, `rinse`, `top`, `float`, `garnish`. |
 | `role` | `base`, `sweet`, `sour`, `bitter`, `modifier`, `aromatic`, `lengthener`, `texture`. Defaults from the ingredients file, so set it only to override. |
 | `bottle` | Your recommended bottle: a `bar.yaml` id, which links to it, or free text. Only set it when you want that specific bottle; otherwise your bar is matched to the generic ingredient. |

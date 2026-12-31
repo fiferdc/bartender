@@ -14,7 +14,7 @@ ingredients:
     amount: 2 oz
     alternatives: [cognac]
   - item: simple_syrup
-    amount: 0.25 oz
+    amount: 1/4 oz
   - item: peychauds_bitters
     amount: 3 dashes
   - item: angostura_bitters
