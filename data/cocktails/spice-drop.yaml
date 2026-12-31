@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../../schemas/cocktail.schema.json
+name: The Spice Drop
+description: Bright mint on the nose, black licorice through the mid-palate, and a warm baking spice finish led by cinnamon.
+custom: true
+inspired_by: the six traditional spice drop flavors
+family: old_fashioned
+method: stir
+glass: coupe
+ice: none
+strain: double
+tags: [spirit-forward, rum]
+ingredients:
+  - item: black_spiced_rum
+    amount: 1 1/2 oz
+    bottle: kraken-black-spiced-rum
+  - item: rye_whiskey
+    amount: 1/2 oz
+    bottle: rittenhouse-rye
+  - item: cinnamon_syrup
+    amount: 1/4 oz
+    application: muddle
+  - item: mint
+    amount: 8 leaves
+    application: muddle
+    prep: fresh
+  - item: angostura_bitters
+    amount: 2 dashes
+  - item: absinthe
+    application: rinse
+    bottle: pernod-absinthe
+  - item: granulated_sugar
+    application: rim
+    prep: on the outside of half the rim, stuck on with cinnamon syrup
+  - item: spice_drop_pick
+    application: garnish
+    prep: resting across the unsugared side, above the liquid
+    optional: true
+technique: |
+  Rinse the coupe with absinthe first, then wipe the rim dry before you sugar it, and chill it while you mix.
+  Press the mint into the syrup gently, just 4 or 5 times, so it stays bright rather than grassy.
+  Once the rum, rye and Angostura are in, let it rest for 1 minute before adding ice, then stir until very cold, about 30 seconds.
+  Strain through a Hawthorne and a small tea strainer to catch the mint.
+notes: |
+  A house original inspired by the six traditional spice drop flavors, meant to read as one blend rather than six separate notes.

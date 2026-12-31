@@ -19,7 +19,7 @@ tiers:
         why: The workhorse. Higher proof (50% or more) stands up better in stirred drinks and sours.
       - item: rye_whiskey
         pick: [sazerac-rye]
-        buy: [Rittenhouse Bottled-in-Bond, sazerac-rye, Old Overholt Bottled-in-Bond, Wild Turkey 101 Rye]
+        buy: [rittenhouse-rye, sazerac-rye, Old Overholt Bottled-in-Bond, Wild Turkey 101 Rye]
         why: Spicier than bourbon. The classic choice for a Manhattan or Sazerac.
       - item: london_dry_gin
         pick: [bombay-sapphire]
@@ -125,9 +125,9 @@ tiers:
         buy: [Kahlúa, mr-black-cold-brew]
         why: Espresso Martini, White and Black Russians.
       - item: apple_brandy
-        buy: [Laird's Bottled-in-Bond, Calvados Pays d'Auge]
+        buy: [lairds-bib-apple-brandy, Calvados Pays d'Auge]
         why: Jack Rose and apple brandy Old Fashioneds.
       - item: amaro
         pick: [amaro-nonino]
-        buy: [Averna, Amaro Montenegro, Cynar]
+        buy: [averna, Amaro Montenegro, cynar]
         why: After-dinner sipping and the Black Manhattan.

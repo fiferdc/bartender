@@ -222,6 +222,7 @@ items:
   coffee_beans:    { name: coffee beans, kind: produce }
   nutmeg:          { name: nutmeg, kind: produce }
   cinnamon_stick:  { name: cinnamon stick, kind: produce }
+  spice_drop_pick: { name: spice drop pick, kind: produce }
   salt:            { name: salt, kind: produce }
   celery_stalk:    { name: celery stalk, kind: produce }
   berries:         { name: berries, kind: produce }

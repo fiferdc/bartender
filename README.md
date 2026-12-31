@@ -152,6 +152,7 @@ Only `ingredients` and `steps` are required. For a new house-made ingredient, ad
     abv: 45
     origin: Kentucky, USA
     upc: "012345678905"             # barcode number, quoted
+    status: reserve                 # optional: put away, so it doesn't count toward cocktails
     image: images/bottles/sazerac-rye.jpg
     links:
       Whiskybase: https://www.whiskybase.com/whiskies/whisky/12345

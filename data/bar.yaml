@@ -5,7 +5,7 @@
 #   https://distiller.com/profile/david-fifer/lists/collection
 #
 # Required:  id (unique slug that recipes refer to with "bottle:"), name, type
-# Optional:  short, distillery, abv, origin, upc, image, notes, links
+# Optional:  short, distillery, abv, origin, upc, status, image, notes, links
 #
 # distillery is where the bottle is actually made (Buffalo Trace Distillery), not the parent
 # company that owns the brand (Sazerac, Diageo). For blends, the house that makes the blend (Johnnie Walker);
@@ -16,6 +16,9 @@
 # type is the generic ingredient id from data/ingredients.yaml, e.g. rye_whiskey.
 # image is a photo path, e.g. images/bottles/sazerac-rye.jpg (leave it out to get a placeholder).
 # links are rating/review pages to pin, as label: URL.
+# status: reserve marks a bottle you have but keep put away rather than out on the bar.
+#   It doesn't count toward the cocktails you can make (a drink that needs it says it's in reserve),
+#   but still stocks its Essentials slot. Its card is labelled Reserve.
 
 bottles:
   # ---- bourbon ----
@@ -27,6 +30,16 @@ bottles:
     image: images/bottles/angels-envy-port-finish.png
     links:
       Distiller: https://distiller.com/spirits/angel-s-envy-bourbon
+
+  - id: angels-envy-single-barrel-madeira
+    name: Angel's Envy Single Barrel Madeira Cask Finish
+    distillery: "Angel's Envy Distillery"
+    type: bourbon
+    abv: 55
+    origin: Kentucky, USA
+    status: reserve
+    image: images/bottles/angels-envy-single-barrel-madeira.png
+    notes: A single-barrel Distiller's Pick of Kentucky straight bourbon, finished in Madeira casks and bottled at 110 proof.
 
   - id: bardstown-discovery-2026
     name: Bardstown Bourbon Co. Discovery (2026 Release)
@@ -243,6 +256,16 @@ bottles:
     links:
       Distiller: https://distiller.com/spirits/michter-s-us-1-single-barrel-rye
 
+  - id: rittenhouse-rye
+    name: Rittenhouse Straight Rye Bottled-in-Bond
+    short: Rittenhouse
+    distillery: Heaven Hill Distillery
+    type: rye_whiskey
+    abv: 50
+    origin: Kentucky, USA
+    status: reserve
+    image: images/bottles/rittenhouse-rye.png
+
   - id: sazerac-rye
     name: Sazerac Rye
     short: Sazerac
@@ -317,6 +340,7 @@ bottles:
     distillery: Tamdhu Distillery
     type: single_malt_scotch
     origin: Speyside, Scotland
+    status: reserve
     image: images/bottles/tamdhu-12.png
     links:
       Distiller: https://distiller.com/spirits/tamdhu-12-year
@@ -330,6 +354,15 @@ bottles:
     image: images/bottles/laphroaig-10.png
     links:
       Distiller: https://distiller.com/spirits/laphroaig-10
+
+  - id: lagavulin-16
+    name: Lagavulin 16 Year
+    short: Lagavulin 16
+    distillery: Lagavulin Distillery
+    type: islay_scotch
+    abv: 43
+    origin: Islay, Scotland
+    image: images/bottles/lagavulin-16.png
 
   - id: johnnie-walker-green-15
     name: Johnnie Walker Green Label 15 Year
@@ -455,6 +488,16 @@ bottles:
     links:
       Distiller: https://distiller.com/spirits/hennessy-vsop-cognac
 
+  - id: lairds-bib-apple-brandy
+    name: Laird's Straight Apple Brandy Bottled-in-Bond
+    short: "Laird's Bottled-in-Bond"
+    distillery: Laird & Company
+    type: apple_brandy
+    abv: 50
+    origin: Virginia, USA
+    image: images/bottles/lairds-bib-apple-brandy.png
+    notes: 100-proof straight apple brandy, all apple (Laird's plain Applejack is blended with neutral spirit). The bartender's choice for a Jack Rose.
+
   - id: pernod-absinthe
     name: Pernod Absinthe
     short: Pernod
@@ -564,6 +607,34 @@ bottles:
     type: amaro_nonino
     origin: Friuli, Italy
     image: images/bottles/amaro-nonino.png
+
+  - id: averna
+    name: Amaro Averna Siciliano
+    short: Averna
+    distillery: Fratelli Averna
+    type: averna
+    abv: 29
+    origin: Caltanissetta, Sicily, Italy
+    image: images/bottles/averna.png
+    notes: A rich, round Sicilian amaro with notes of cola, caramel, orange peel and licorice. Easy to sip, and the classic amaro for a Black Manhattan.
+
+  - id: cynar
+    name: Cynar
+    distillery: Cynar
+    type: cynar
+    abv: 16.5
+    origin: Italy
+    image: images/bottles/cynar.png
+    notes: A bittersweet amaro made with artichoke and other herbs. Earthy and vegetal, and good in place of Campari, or long with soda and orange.
+
+  - id: suze
+    name: Suze
+    distillery: Suze
+    type: gentian_liqueur
+    abv: 20
+    origin: France
+    image: images/bottles/suze.png
+    notes: A French aperitif made from wild gentian root. Bright yellow, bitter and earthy, with a citrus edge. The bitter in the White Negroni.
 
   - id: ole-smoky-apple-pie-250th
     name: Ole Smoky America's 250th Birthday Apple Pie Moonshine

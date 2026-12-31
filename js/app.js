@@ -180,6 +180,9 @@ function matchBottle(type, want) {
   return null;
 }
 
+/** A bottle you have but keep put away. It doesn't count toward the drinks you can make. */
+const isReserve = (b) => b.status === 'reserve';
+
 /** Find a bar bottle by id, or by exact (case-insensitive) name. */
 function resolveBottle(ref) {
   if (ref == null || ref === '') return null;
@@ -555,6 +558,7 @@ function analyzeVersion(c) {
     ing.shelf = isShelf(ing.item);
     ing.have = [];
     ing.close = [];
+    ing.reserve = [];
     if (!ing.shelf) {
       ing.status = null;
       continue;
@@ -566,6 +570,10 @@ function analyzeVersion(c) {
       if (results.includes('have')) ing.have.push(b);
       else if (results.includes('close')) ing.close.push(b);
     }
+    // Bottles in reserve are put away: they don't make a drink ready, but are kept to say so.
+    ing.reserve = [...ing.have, ...ing.close].filter(isReserve);
+    ing.have = ing.have.filter((b) => !isReserve(b));
+    ing.close = ing.close.filter((b) => !isReserve(b));
     ing.status = ing.have.length ? 'have' : ing.close.length ? 'close' : 'need';
   }
   const shelfIngs = c.ingredients.filter((i) => i.shelf);
@@ -580,7 +588,7 @@ function cocktailsForBottle(b) {
   return state.cocktails
     .map((c) => {
       const featured = c.allIngs.some((i) => i.recBottle === b);
-      const uses = c.allShelf.some((i) => i.have.includes(b) || i.close.includes(b));
+      const uses = c.allShelf.some((i) => i.have.includes(b) || i.close.includes(b) || i.reserve.includes(b));
       return featured || uses ? { c, featured } : null;
     })
     .filter(Boolean)
@@ -718,7 +726,9 @@ function generateSteps(c) {
 function readiness(c) {
   if (c.ready) return { cls: 'ok', text: 'Ready to make' };
   if (c.readyWithSwaps) return { cls: 'swap', text: `Ready with a swap for ${joinAnd(c.swaps.map((i) => i.name))}` };
-  return { cls: 'need', text: `Need ${joinAnd(c.missing.map((i) => i.name))}` };
+  // "Need rye whiskey (Rittenhouse in reserve)" when the only bottle you have is put away.
+  const need = (i) => (i.reserve.length ? `${i.name} (${joinAnd(i.reserve.map((b) => b.short || b.name))} in reserve)` : i.name);
+  return { cls: 'need', text: `Need ${joinAnd(c.missing.map(need))}` };
 }
 
 /**
@@ -768,13 +778,17 @@ function genericType(type) {
   return id;
 }
 
+/** A bottle you have but keep put away (status: reserve) is labelled so on its card and page. */
+const reservePill = (b) =>
+  isReserve(b) ? '<span class="pill reserve" title="Put away, so it doesn’t count toward drinks you can make">Reserve</span>' : '';
+
 function bottleCard(b) {
   const n = cocktailsForBottle(b).length;
   return `
     <a class="card bottle-card" href="#/bar/${encodeURIComponent(b.id)}" title="${esc(b.name)}">
       <div class="bottle-img">${bottleImg(b, { small: true })}</div>
       <div class="card-body">
-        <span class="pill">${esc(itemName(genericType(b.type)))}</span>
+        <span class="pills"><span class="pill">${esc(itemName(genericType(b.type)))}</span>${reservePill(b)}</span>
         <h3>${esc(b.name)}</h3>
         <p class="muted small">${b.distillery ? esc(b.distillery) : '&nbsp;'}</p>
         <p class="small subtle">${plural(n, 'cocktail')}</p>
@@ -826,7 +840,7 @@ function renderBarList() {
   const draw = () => {
     const tokens = norm(ui.barQuery).split(/\s+/).filter(Boolean);
     const shown = state.bottles.filter((b) => {
-      const hay = norm([b.name, b.distillery, b.origin, b.notes, ...lineage(b.type).map(itemName)].join(' '));
+      const hay = norm([b.name, b.distillery, b.origin, b.notes, b.status, ...lineage(b.type).map(itemName)].join(' '));
       return tokens.every((t) => hay.includes(t));
     });
     if (!shown.length) {
@@ -905,7 +919,7 @@ function renderBottle(id) {
       <div class="bottle-detail">
         <div class="bottle-img large">${bottleImg(b, { small: true })}</div>
         <div class="bottle-info">
-          <span class="pill">${esc(itemName(genericType(b.type)))}</span>
+          <span class="pills"><span class="pill">${esc(itemName(genericType(b.type)))}</span>${reservePill(b)}</span>
           <h1>${esc(b.name)}</h1>
           <dl class="facts">
             ${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}
@@ -1503,7 +1517,7 @@ function variantReadiness(v, c = recipeFor(v.name)) {
   for (const alts of v.needs) {
     const shelfAlts = alts.filter(isShelf);
     if (!shelfAlts.length) continue; // fresh ingredients and mixers are assumed on hand
-    const results = state.bottles.flatMap((b) => shelfAlts.map((want) => matchBottle(b.type, want)));
+    const results = state.bottles.filter((b) => !isReserve(b)).flatMap((b) => shelfAlts.map((want) => matchBottle(b.type, want)));
     if (results.includes('have')) continue;
     (results.includes('close') ? swaps : missing).push(label(shelfAlts));
   }

@@ -45,6 +45,11 @@
           "type": "string",
           "pattern": "^[0-9]{8,14}$"
         },
+        "status": {
+          "description": "reserve: you have the bottle but keep it put away rather than out on the bar. It doesn't count toward the cocktails you can make, but still stocks its Essentials slot. Its card is labelled Reserve.",
+          "type": "string",
+          "enum": ["reserve"]
+        },
         "image": {
           "description": "Path to a photo, e.g. images/bottles/sazerac-rye.jpg.",
           "type": "string"

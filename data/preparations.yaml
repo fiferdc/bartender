@@ -56,12 +56,24 @@ preparations:
 
   cinnamon_syrup:
     makes: about 1 1/2 cups
-    ingredients: [1 cup sugar, 1 cup water, "3 cinnamon sticks, broken up"]
+    ingredients: [1 cup water, 1 cup sugar, 4 cinnamon sticks]
     steps:
-      - Bring the sugar, water and cinnamon to a simmer, stirring until the sugar dissolves, then simmer gently for 5 minutes.
-      - Take it off the heat and steep for at least an hour, or overnight for more spice.
-      - Strain out the cinnamon, let it cool, then bottle it.
-    keeps: About a month in the fridge.
+      - Heat the water, sugar and cinnamon, stirring until the sugar dissolves.
+      - Steep for 10 minutes.
+      - Strain, let it cool, then bottle it.
+    keeps: Up to about 2 weeks in the fridge. Discard it if it turns cloudy or smells off.
+    note: Enough for roughly 45 Spice Drops.
+
+  spice_drop_pick:
+    makes: 1 pick
+    ingredients:
+      - 1 cocktail pick, at least 4 1/2 inches
+      - "6 spice drops, one of each: spearmint, wintergreen, anise, sassafras, cinnamon and clove"
+    steps:
+      - Cut each drop in half from top to bottom with a lightly oiled or wet knife. You'll use one half of each flavor.
+      - "Pair the halves into three two-tone drops: spearmint with wintergreen, anise with sassafras, and cinnamon with clove."
+      - Press the cut sides of each pair together firmly for a few seconds.
+      - Run the pick through both halves of each drop, across the seam.
 
   tom_and_jerry_batter:
     makes: enough for about 8 drinks
