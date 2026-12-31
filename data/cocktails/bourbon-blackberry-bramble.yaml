@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../../schemas/cocktail.schema.json
+name: Bourbon Blackberry Bramble
+description: Wild Turkey 101, lemon and fresh blackberry over crushed ice, with a sloe gin float.
+photo: images/cocktails/bourbon-blackberry-bramble.jpg
+family: sour
+method: shake
+glass: rocks
+ice: crushed
+tags: [refreshing, whiskey]
+ingredients:
+  - item: blackberries
+    amount: 6
+    application: muddle
+  - item: simple_syrup
+    amount: 3/4 oz
+    application: muddle
+  - item: bourbon
+    amount: 2 oz
+    bottle: wild-turkey-101
+  - item: lemon_juice
+    amount: 3/4 oz
+    prep: fresh
+  - item: sloe_gin
+    amount: 1/2 oz
+    application: float
+    bottle: plymouth-sloe-gin
+  - item: rosemary
+    application: garnish
+    amount: 1 sprig
+    prep: lightly slapped between your palms to release the oils
+  - item: blackberries
+    application: garnish
+    amount: 2
+technique: |
+  Muddle the blackberries gently, just until they break open. Shake hard, about 12 seconds, and fine-strain so the seeds stay behind.
+  Drizzle the sloe gin slowly over the top so it bleeds down through the ice. Tuck the rosemary in beside the blackberries.
+notes: |
+  Taste before floating the sloe gin. If your berries are tart, add another 1/4 oz of syrup. If they're very ripe, start with 1/2 oz.

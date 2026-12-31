@@ -135,10 +135,23 @@ function joinAnd(parts) {
   return `${parts.slice(0, -1).join(', ')} and ${parts[parts.length - 1]}`;
 }
 
-async function fetchText(url) {
-  const res = await fetch(url, { cache: 'no-cache' });
-  if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  return res.text();
+/**
+ * Fetch a data file. The cocktail list loads 100+ files at once, and GitHub Pages now and then
+ * answers one with a passing 5xx (503) or the connection drops, so those are retried a few
+ * times, a little later each time. A 404 or other 4xx is real and fails straight away.
+ */
+async function fetchText(url, tries = 3) {
+  for (let n = 1; ; n++) {
+    let res;
+    try {
+      res = await fetch(url, { cache: 'no-cache' });
+    } catch (e) {
+      if (n >= tries) throw e;
+    }
+    if (res?.ok) return res.text();
+    if (res && (res.status < 500 || n >= tries)) throw new Error(`HTTP ${res.status}`);
+    await new Promise((r) => setTimeout(r, 400 * n));
+  }
 }
 
 const safeUrl = (url) => (/^https?:\/\//i.test(String(url)) ? String(url) : null);
@@ -1044,6 +1057,10 @@ function renderCocktailList() {
         <button type="button" class="filter-btn" id="filter-btn" aria-haspopup="dialog" aria-controls="filters">
           ${ICON_FILTER}<span class="sr-only">Filters</span><span class="badge" id="filter-badge" hidden></span>
         </button>
+        <button type="button" class="filter-btn gallery-share" id="gallery-share" aria-label="Copy a link to your photo gallery" title="Copy gallery link" hidden>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 9.5l3-3M7 4.5l1.2-1.2a2.6 2.6 0 0 1 3.7 3.7L10.7 8.2M9 11.5l-1.2 1.2a2.6 2.6 0 0 1-3.7-3.7L5.3 7.8" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/></svg>
+          <span class="share-msg" role="status"></span>
+        </button>
       </div>
       <div class="cards" id="drink-list"></div>
 
@@ -1121,6 +1138,7 @@ function renderCocktailList() {
       ? shown.map((c) => cocktailCard(c, { photo: ui.photosOnly })).join('')
       : emptyState(state.cocktails.length ? 'Nothing matches. Try removing a filter.' : 'No cocktails yet. Add files to <code>data/cocktails/</code>.');
     list.classList.toggle('gallery', ui.photosOnly);
+    document.getElementById('gallery-share').hidden = !ui.photosOnly;
 
     const active = ui.picks.size + (ui.canMakeOnly ? 1 : 0) + (ui.favoriteOnly ? 1 : 0) + (ui.customOnly ? 1 : 0) + (ui.photosOnly ? 1 : 0);
     badge.hidden = !active;
@@ -1148,6 +1166,8 @@ function renderCocktailList() {
     draw();
   });
   document.getElementById('filter-btn').addEventListener('click', () => sheet.showModal());
+  // In the gallery, a button copies the link to it: this site's address with ?photos.
+  document.getElementById('gallery-share').addEventListener('click', (e) => copyShareLink(e.currentTarget, `${location.origin}${location.pathname}?photos`));
   canMake.addEventListener('change', () => {
     ui.canMakeOnly = canMake.checked;
     draw();
@@ -1363,8 +1383,7 @@ function shareUrl() {
   return `${location.origin}${location.pathname}#/${parts.join('/')}`;
 }
 
-async function copyShareLink(btn) {
-  const url = shareUrl();
+async function copyShareLink(btn, url = shareUrl()) {
   let ok = false;
   try {
     await navigator.clipboard.writeText(url);

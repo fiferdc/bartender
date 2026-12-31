@@ -141,6 +141,16 @@ main { max-width: 1240px; margin: 0 auto; padding: 1rem 16px calc(var(--tabbar-h
   font-size: .7rem; font-weight: 700; background: var(--accent); color: var(--accent-ink);
 }
 .badge[hidden] { display: none; }
+/* Copy-link button beside Filters, shown only in the photo gallery (?photos). */
+.gallery-share[hidden] { display: none; }
+.gallery-share svg { width: 20px; height: 20px; }
+.gallery-share:hover, .gallery-share.shown { color: var(--accent); }
+.gallery-share .share-msg {
+  position: absolute; right: calc(100% + .5rem); top: 50%; transform: translateY(-50%);
+  white-space: nowrap; font-size: .8rem; letter-spacing: .04em; color: var(--accent);
+  opacity: 0; transition: opacity .2s ease; pointer-events: none;
+}
+.gallery-share.shown .share-msg { opacity: 1; }
 
 /* Bottom sheet. No padding on the dialog itself, so a click whose target is the dialog
    is always a click on the backdrop. */

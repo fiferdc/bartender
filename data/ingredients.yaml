@@ -226,3 +226,5 @@ items:
   salt:            { name: salt, kind: produce }
   celery_stalk:    { name: celery stalk, kind: produce }
   berries:         { name: berries, kind: produce }
+  blackberries:    { name: blackberries, kind: produce, parent: berries }
+  rosemary:        { name: rosemary, kind: produce }
